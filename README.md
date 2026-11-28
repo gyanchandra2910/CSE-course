@@ -38,10 +38,6 @@ Follow the numbered subjects in each track. Open a subject for its lecture order
 1. [General Aptitude](04-aptitude/01-general-aptitude/README.md)
 2. [Verbal Aptitude](04-aptitude/02-verbal-aptitude/README.md)
 
-## [Projects](05-projects/README.md)
-
-1. [WellNest](05-projects/01-wellnest/README.md)
-
 ## Standalone subject repositories
 
 - [Interactive Computer Graphics](https://github.com/gyanchandra2910/Interactive-computer-graphics)
