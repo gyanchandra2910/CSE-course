@@ -32,3 +32,7 @@ Open notebooks from their lab directories. The encoding lab includes its housing
 
 - [End Semester Syllabus](03-practice/end-semester-syllabus.pdf)
 - [Statistics and Percentile Exercises](03-practice/statistics-and-percentile-exercises.pdf)
+
+## Companion coursework
+
+Build on the preprocessing and clustering notebooks with data mining labs, a cricket analytics project, and Python and Spark benchmarks. [Big Data](https://github.com/gyanchandra2910/Big-Data)
