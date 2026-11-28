@@ -43,8 +43,3 @@ Match each numbered lecture and lab to its topic. Run notebooks or scripts from 
 - [End Semester Revision](03-revision/end-semester-revision.pdf)
 - [Mid Semester Handwritten Notes](03-revision/mid-semester-handwritten-notes.pdf)
 - [Reconstruction and Restoration Revision](03-revision/reconstruction-and-restoration-revision.pdf)
-
-## Companion coursework
-
-- Apply filtering and segmentation in OpenCV, then work through stereo matching and feature recognition. [Computer Vision](https://github.com/gyanchandra2910/Computer-vision)
-- Practice drawing, geometric transformations, and clipping in C++ and OpenGL. [Interactive Computer Graphics](https://github.com/gyanchandra2910/Interactive-computer-graphics)

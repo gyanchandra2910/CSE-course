@@ -2,7 +2,7 @@
 
 Follow the numbered subjects in each track. Open a subject for its lecture order, labs, and revision material.
 
-[Companion repositories](#companion-repositories)
+[Standalone subject repositories](#standalone-subject-repositories)
 
 ## [Foundations](01-foundations/README.md)
 
@@ -42,12 +42,9 @@ Follow the numbered subjects in each track. Open a subject for its lecture order
 
 1. [WellNest](05-projects/01-wellnest/README.md)
 
-## Companion repositories
+## Standalone subject repositories
 
-| Related CSE material | What to practice | GitHub repository |
-| --- | --- | --- |
-| [Computer Organization and Architecture](02-core-cs/03-computer-organization-and-architecture/README.md) | Cache simulation, cache coherence, and instruction decoding | [Computer Architecture](https://github.com/gyanchandra2910/Computer-Architecture) |
-| [Data Science](03-applied-computing/01-data-science/README.md) | Data mining labs, Python and Spark benchmarks, and analytics projects | [Big Data](https://github.com/gyanchandra2910/Big-Data) |
-| [Pattern Recognition and Machine Learning](03-applied-computing/03-pattern-recognition-and-machine-learning/README.md) | CS3007 labs and worked examples on classifiers and dimensionality reduction | [PRML](https://github.com/gyanchandra2910/PRML) |
-| [Digital Image Processing](03-applied-computing/06-digital-image-processing/README.md) | OpenCV labs on filtering, segmentation, stereo matching, and feature recognition | [Computer Vision](https://github.com/gyanchandra2910/Computer-vision) |
-| [Geometric Transformations](03-applied-computing/06-digital-image-processing/01-lectures/06-geometric-transformations.pdf) | C++ and OpenGL labs on drawing, transformations, clipping, and curves | [Interactive Computer Graphics](https://github.com/gyanchandra2910/Interactive-computer-graphics) |
+- [Interactive Computer Graphics](https://github.com/gyanchandra2910/Interactive-computer-graphics)
+- [Big Data](https://github.com/gyanchandra2910/Big-Data)
+- [Computer Vision](https://github.com/gyanchandra2910/Computer-vision)
+- [Computer Architecture](https://github.com/gyanchandra2910/Computer-Architecture)

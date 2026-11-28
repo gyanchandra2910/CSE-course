@@ -14,10 +14,6 @@ Review Digital Logic first. The Hinglish review guide and its ReportLab source a
 - [Cache Memory](01-lectures/06-cache-memory)
 - [Secondary Memory and I/O](01-lectures/07-secondary-memory-and-io)
 
-## Companion labs
-
-Try the cache simulators after the cache memory lectures and the Golden Cove decoding lab after machine instructions. [Computer Architecture](https://github.com/gyanchandra2910/Computer-Architecture)
-
 ## Revision
 
 - [Gate Coa Complete Hinglish Guide 2027](02-revision/gate-coa-complete-hinglish-guide-2027.pdf)
