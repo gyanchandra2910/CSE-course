@@ -1,0 +1,18 @@
+# Local tooling and generated files
+/.cse-audit/
+/tmp/
+.DS_Store
+Thumbs.db
+.vscode/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+*.exe
+*.pdb
+*.o
+*.obj
+~$*
+.env
+.env.*
