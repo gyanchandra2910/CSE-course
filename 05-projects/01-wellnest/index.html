@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WellNest Poster - Gyan Chandra</title>
+    <style>
+        /* A3 Landscape Format Strict Lock - Safe Zone */
+        @page {
+            size: A3 landscape;
+            margin: 0 !important; 
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+            color-adjust: exact !important;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, sans-serif;
+            background-color: #f0f7f7;
+            color: #1a252c;
+            width: 420mm;
+            /* Safe zone height to completely prevent 2nd page spill */
+            height: 294mm; 
+            display: flex;
+            flex-direction: column;
+            overflow: hidden !important; 
+        }
+        
+        /* Hides citations visually for a clean print */
+        .cite-hide {
+            display: none !important;
+        }
+        
+        /* Header Section */
+        header {
+            background-color: #004d55;
+            color: white;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 6px solid #a8e6cf;
+            height: 100px; 
+            flex-shrink: 0;
+        }
+        .title-sec h1 {
+            font-size: 44px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #ffffff;
+            margin-bottom: 2px;
+        }
+        .title-sec h2 {
+            font-size: 20px;
+            font-weight: 400;
+            color: #a8e6cf;
+        }
+        .author-sec {
+            text-align: right;
+            background: rgba(255,255,255,0.1);
+            padding: 8px 16px;
+            border-radius: 8px;
+        }
+        .author-sec h3 {
+            font-size: 20px;
+            color: #ffd3b6;
+            margin-bottom: 2px;
+        }
+        .author-sec p {
+            font-size: 14px;
+            margin-bottom: 2px;
+        }
+        
+        /* Main 3-Column Layout */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr 1fr; 
+            gap: 15px; /* Reduced gap to save vertical space */
+            padding: 18px 30px;
+            height: calc(294mm - 100px); 
+        }
+        
+        .col {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            height: 100%;
+        }
+        
+        .box {
+            background: white;
+            padding: 15px; /* Reduced padding to fit perfectly */
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+            border-top: 5px solid #005662;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .box-auto { flex: 0 0 auto; }
+        .box-fill { 
+            flex: 1 1 auto; 
+            display: flex; 
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        h4 {
+            color: #005662;
+            font-size: 19px;
+            margin-bottom: 8px;
+            border-bottom: 2px solid #a8e6cf;
+            padding-bottom: 4px;
+            text-transform: uppercase;
+        }
+        
+        p, li {
+            font-size: 14px;
+            line-height: 1.4;
+            margin-bottom: 6px;
+        }
+        ul {
+            margin-top: 4px;
+            padding-left: 20px;
+        }
+        
+        /* Image Container Logic */
+        .img-container {
+            width: 100%;
+            flex-grow: 1; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 0; 
+            margin-top: 8px;
+        }
+        .img-container img {
+            max-width: 100%;
+            max-height: 100%; 
+            object-fit: contain; 
+            border-radius: 6px;
+        }
+        .hero-img {
+            border: 3px solid #005662;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        
+        .highlight {
+            background-color: #e8f4f4;
+            padding: 10px;
+            border-left: 5px solid #005662;
+            margin-bottom: 8px;
+            border-radius: 0 6px 6px 0;
+        }
+        
+        .references {
+            background: #f9f9f9;
+            padding: 8px;
+            border-radius: 6px;
+            margin-top: auto;
+        }
+        .references p {
+            font-size: 11px;
+            color: #555;
+            margin-bottom: 2px;
+            line-height: 1.2;
+        }
+        
+        /* Strict Print Rules */
+        @media print {
+            body {
+                overflow: hidden !important;
+                page-break-after: avoid !important;
+                page-break-before: avoid !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="title-sec">
+            <h1>WellNest</h1>
+            <h2>Smart Mental Health Capsules for Student Well-being</h2>
+        </div>
+        <div class="author-sec">
+            <h3>Gyan Chandra</h3>
+            <p>Roll No: cs23i1053</p>
+            <p>IIITDM Kancheepuram</p>
+        </div>
+    </header>
+
+    <div class="main-content">
+        <div class="col">
+            <div class="box box-auto">
+                <h4>Abstract</h4>
+                <p>The WellNest project aims to address student mental health issues by developing smart capsules that provide private, technology-assisted relaxation spaces<span class="cite-hide">[cite: 226]</span>. It integrates AI, IoT, VR, and biofeedback to create an environment tailored to individual stress levels<span class="cite-hide">[cite: 227]</span>.</p>
+            </div>
+
+            <div class="box box-fill">
+                <div class="text-content">
+                    <h4>Define the Problem & Relevance</h4>
+                    <p>In shared hostel environments, students often struggle with mental health challenges due to the lack of personal, quiet spaces<span class="cite-hide">[cite: 289]</span>.</p>
+                    <ul>
+                        <li>60% of hostel students report persistent stress, anxiety, or burnout<span class="cite-hide">[cite: 344]</span>.</li>
+                        <li>Hostel noise often exceeds 70 dB, making focused relaxation impossible<span class="cite-hide">[cite: 345]</span>.</li>
+                        <li>High-stress students have a 0.5 point lower GPA and face higher drop-out risks<span class="cite-hide">[cite: 349, 350]</span>.</li>
+                    </ul>
+                </div>
+                <div class="img-container">
+                    <img src="data_chart.png" alt="GPA vs Stress Graph">
+                </div>
+            </div>
+            
+            <div class="box box-auto">
+                <h4>Customers & Market</h4>
+                <ul>
+                    <li><strong>Target Audience:</strong> Students undergoing high academic pressure, and individuals facing emotional burnout<span class="cite-hide">[cite: 295, 296]</span>.</li>
+                    <li><strong>Revenue/Cost:</strong> Initial setup cost is Approx. ₹1.2 Lakh per capsule<span class="cite-hide">[cite: 327]</span>. Educational institutions and CSR initiatives can fund these as part of wellness programs<span class="cite-hide">[cite: 329]</span>.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="box box-fill" style="border-top-color: #d84b6b;">
+                <div class="text-content">
+                    <h4>Your Business Idea & Objectives</h4>
+                    <p>WellNest is a smart mental health pod designed to provide students with a private space for relaxation<span class="cite-hide">[cite: 300]</span>. These soundproof capsules integrate cutting-edge technology to create a calming environment based on individual preferences<span class="cite-hide">[cite: 301]</span>.</p>
+                </div>
+                <div class="img-container">
+                    <img src="capsule_3d.png" alt="WellNest 3D Capsule" class="hero-img">
+                </div>
+            </div>
+
+            <div class="box box-fill">
+                <div class="text-content">
+                    <h4>Methodology: User Journey</h4>
+                    <p>The system evaluates biofeedback every 30s to tweak visuals and environment, maintaining a calm state in a seamless feedback loop<span class="cite-hide">[cite: 379]</span>:</p>
+                </div>
+                <div class="img-container">
+                    <img src="flow_diagram.png" alt="System Flowchart">
+                </div>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="box box-auto">
+                <h4>Unique Selling Proposition (USP)</h4>
+                <div class="highlight">
+                    <p><strong>AI-Driven Mood Personalization:</strong> AI algorithms analyze user inputs and customize the capsule's lighting, temperature, and soundscapes accordingly<span class="cite-hide">[cite: 306]</span>.</p>
+                </div>
+                <div class="highlight">
+                    <p><strong>Privacy-First Data Model:</strong> Mood-related data is processed on-device and not stored externally, ensuring student confidentiality<span class="cite-hide">[cite: 338]</span>.</p>
+                </div>
+            </div>
+
+            <div class="box box-fill">
+                <div class="text-content">
+                    <h4>System Architecture</h4>
+                    <p>WellNest capsules are modular, self-contained spaces equipped with advanced sensors and AI-based decision-making systems<span class="cite-hide">[cite: 231]</span>:</p>
+                </div>
+                <div class="img-container">
+                    <img src="system_architecture.png" alt="System Architecture">
+                </div>
+            </div>
+
+            <div class="box box-auto">
+                <h4>Conclusion & References</h4>
+                <p>WellNest provides a scalable, cost-effective solution to improve student mental well-being in hostels<span class="cite-hide">[cite: 271]</span>.</p>
+                <div class="references">
+                    <p><strong>References:</strong></p>
+                    <p>1. National Institute of Mental Health (2022). Technology-Based Mental Health Interventions<span class="cite-hide">[cite: 277]</span>.</p>
+                    <p>2. Goyal, M., et al. (2014). Meditation Programs for Psychological Stress. JAMA Internal Medicine<span class="cite-hide">[cite: 278, 279]</span>.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
