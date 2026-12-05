@@ -1,0 +1,40 @@
+# Local archives, Git histories and private lab inputs
+/.local/
+/labs/lab-05/data/
+/labs/lab-05/results/preprocessed_retail_dataset.csv
+
+# Local Python and Spark environments
+.venv/
+venv/
+.work/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+spark-warehouse/
+
+# Generated lab results and report build files
+advanced_visualization_outputs/
+normalization_binning_outputs/
+NPCI_Task2_Outputs/
+*.aux
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# Local configuration and editor state
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/
+.DS_Store
+Desktop.ini
+Thumbs.db

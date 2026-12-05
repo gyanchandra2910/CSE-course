@@ -1,0 +1,12 @@
+* text=auto
+
+# Keep dataset and submission checksums stable across checkouts.
+/labs/data/** -text
+/labs/lab-10/** -text
+*.ipynb -text
+
+*.pdf binary
+*.xlsx binary
+*.twbx binary
+*.npy binary
+*.png binary
