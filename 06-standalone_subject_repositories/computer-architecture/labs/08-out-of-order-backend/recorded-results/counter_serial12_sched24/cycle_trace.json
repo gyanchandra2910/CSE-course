@@ -1,0 +1,4438 @@
+[
+  {
+    "cycle": 0,
+    "scheduler_before_selection": [],
+    "occupied_before_selection": 0,
+    "ready_ids": [],
+    "eligible_ids": [],
+    "waiting_ids": [],
+    "selected_ids": [],
+    "issued_ids": [],
+    "ready_unselected": [],
+    "wakeup_used": 0,
+    "wakeup_available": 6,
+    "pending_notifications_after": 0,
+    "issue_used": 0,
+    "issue_remaining": 6,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 0,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [],
+    "completed_ids": [],
+    "dispatched_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "scheduler_end_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "scheduler_occupancy_end": 6,
+    "ready_end": 1,
+    "waiting_end": 5,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  },
+  {
+    "cycle": 1,
+    "scheduler_before_selection": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "occupied_before_selection": 6,
+    "ready_ids": [
+      0
+    ],
+    "eligible_ids": [
+      0
+    ],
+    "waiting_ids": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "selected_ids": [
+      0
+    ],
+    "issued_ids": [
+      0
+    ],
+    "ready_unselected": [],
+    "wakeup_used": 0,
+    "wakeup_available": 6,
+    "pending_notifications_after": 0,
+    "issue_used": 1,
+    "issue_remaining": 5,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 1,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [
+        0
+      ],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 0,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [
+      0
+    ],
+    "completed_ids": [],
+    "dispatched_ids": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "scheduler_end_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "scheduler_occupancy_end": 11,
+    "ready_end": 0,
+    "waiting_end": 11,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  },
+  {
+    "cycle": 2,
+    "scheduler_before_selection": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "occupied_before_selection": 11,
+    "ready_ids": [],
+    "eligible_ids": [],
+    "waiting_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "selected_ids": [],
+    "issued_ids": [],
+    "ready_unselected": [],
+    "wakeup_used": 0,
+    "wakeup_available": 6,
+    "pending_notifications_after": 0,
+    "issue_used": 0,
+    "issue_remaining": 6,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 0,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [
+      0
+    ],
+    "completed_ids": [],
+    "dispatched_ids": [],
+    "scheduler_end_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "scheduler_occupancy_end": 11,
+    "ready_end": 0,
+    "waiting_end": 11,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  },
+  {
+    "cycle": 3,
+    "scheduler_before_selection": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "occupied_before_selection": 11,
+    "ready_ids": [],
+    "eligible_ids": [],
+    "waiting_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "selected_ids": [],
+    "issued_ids": [],
+    "ready_unselected": [],
+    "wakeup_used": 0,
+    "wakeup_available": 6,
+    "pending_notifications_after": 0,
+    "issue_used": 0,
+    "issue_remaining": 6,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 0,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [
+      0
+    ],
+    "completed_ids": [],
+    "dispatched_ids": [],
+    "scheduler_end_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "scheduler_occupancy_end": 11,
+    "ready_end": 0,
+    "waiting_end": 11,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  },
+  {
+    "cycle": 4,
+    "scheduler_before_selection": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "occupied_before_selection": 11,
+    "ready_ids": [],
+    "eligible_ids": [],
+    "waiting_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "selected_ids": [],
+    "issued_ids": [],
+    "ready_unselected": [],
+    "wakeup_used": 0,
+    "wakeup_available": 6,
+    "pending_notifications_after": 0,
+    "issue_used": 0,
+    "issue_remaining": 6,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 0,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [
+      0
+    ],
+    "completed_ids": [],
+    "dispatched_ids": [],
+    "scheduler_end_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "scheduler_occupancy_end": 11,
+    "ready_end": 0,
+    "waiting_end": 11,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  },
+  {
+    "cycle": 5,
+    "scheduler_before_selection": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "occupied_before_selection": 11,
+    "ready_ids": [
+      1
+    ],
+    "eligible_ids": [
+      1
+    ],
+    "waiting_ids": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "selected_ids": [
+      1
+    ],
+    "issued_ids": [
+      1
+    ],
+    "ready_unselected": [],
+    "wakeup_used": 1,
+    "wakeup_available": 5,
+    "pending_notifications_after": 0,
+    "issue_used": 1,
+    "issue_remaining": 5,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 1,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [
+        1
+      ],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 0,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [
+      1
+    ],
+    "completed_ids": [
+      0
+    ],
+    "dispatched_ids": [],
+    "scheduler_end_ids": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "scheduler_occupancy_end": 10,
+    "ready_end": 0,
+    "waiting_end": 10,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  },
+  {
+    "cycle": 6,
+    "scheduler_before_selection": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "occupied_before_selection": 10,
+    "ready_ids": [],
+    "eligible_ids": [],
+    "waiting_ids": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "selected_ids": [],
+    "issued_ids": [],
+    "ready_unselected": [],
+    "wakeup_used": 0,
+    "wakeup_available": 6,
+    "pending_notifications_after": 0,
+    "issue_used": 0,
+    "issue_remaining": 6,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 0,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [
+      1
+    ],
+    "completed_ids": [],
+    "dispatched_ids": [],
+    "scheduler_end_ids": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "scheduler_occupancy_end": 10,
+    "ready_end": 0,
+    "waiting_end": 10,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  },
+  {
+    "cycle": 7,
+    "scheduler_before_selection": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "occupied_before_selection": 10,
+    "ready_ids": [],
+    "eligible_ids": [],
+    "waiting_ids": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "selected_ids": [],
+    "issued_ids": [],
+    "ready_unselected": [],
+    "wakeup_used": 0,
+    "wakeup_available": 6,
+    "pending_notifications_after": 0,
+    "issue_used": 0,
+    "issue_remaining": 6,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 0,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [
+      1
+    ],
+    "completed_ids": [],
+    "dispatched_ids": [],
+    "scheduler_end_ids": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "scheduler_occupancy_end": 10,
+    "ready_end": 0,
+    "waiting_end": 10,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  },
+  {
+    "cycle": 8,
+    "scheduler_before_selection": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "occupied_before_selection": 10,
+    "ready_ids": [],
+    "eligible_ids": [],
+    "waiting_ids": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "selected_ids": [],
+    "issued_ids": [],
+    "ready_unselected": [],
+    "wakeup_used": 0,
+    "wakeup_available": 6,
+    "pending_notifications_after": 0,
+    "issue_used": 0,
+    "issue_remaining": 6,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 0,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [
+      1
+    ],
+    "completed_ids": [],
+    "dispatched_ids": [],
+    "scheduler_end_ids": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "scheduler_occupancy_end": 10,
+    "ready_end": 0,
+    "waiting_end": 10,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  },
+  {
+    "cycle": 9,
+    "scheduler_before_selection": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "occupied_before_selection": 10,
+    "ready_ids": [
+      2
+    ],
+    "eligible_ids": [
+      2
+    ],
+    "waiting_ids": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "selected_ids": [
+      2
+    ],
+    "issued_ids": [
+      2
+    ],
+    "ready_unselected": [],
+    "wakeup_used": 1,
+    "wakeup_available": 5,
+    "pending_notifications_after": 0,
+    "issue_used": 1,
+    "issue_remaining": 5,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 1,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [
+        2
+      ],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 0,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [
+      2
+    ],
+    "completed_ids": [
+      1
+    ],
+    "dispatched_ids": [],
+    "scheduler_end_ids": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "scheduler_occupancy_end": 9,
+    "ready_end": 0,
+    "waiting_end": 9,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  },
+  {
+    "cycle": 10,
+    "scheduler_before_selection": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "occupied_before_selection": 9,
+    "ready_ids": [],
+    "eligible_ids": [],
+    "waiting_ids": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "selected_ids": [],
+    "issued_ids": [],
+    "ready_unselected": [],
+    "wakeup_used": 0,
+    "wakeup_available": 6,
+    "pending_notifications_after": 0,
+    "issue_used": 0,
+    "issue_remaining": 6,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 0,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [
+      2
+    ],
+    "completed_ids": [],
+    "dispatched_ids": [],
+    "scheduler_end_ids": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "scheduler_occupancy_end": 9,
+    "ready_end": 0,
+    "waiting_end": 9,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  },
+  {
+    "cycle": 11,
+    "scheduler_before_selection": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "occupied_before_selection": 9,
+    "ready_ids": [],
+    "eligible_ids": [],
+    "waiting_ids": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "selected_ids": [],
+    "issued_ids": [],
+    "ready_unselected": [],
+    "wakeup_used": 0,
+    "wakeup_available": 6,
+    "pending_notifications_after": 0,
+    "issue_used": 0,
+    "issue_remaining": 6,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 0,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [
+      2
+    ],
+    "completed_ids": [],
+    "dispatched_ids": [],
+    "scheduler_end_ids": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "scheduler_occupancy_end": 9,
+    "ready_end": 0,
+    "waiting_end": 9,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  },
+  {
+    "cycle": 12,
+    "scheduler_before_selection": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "occupied_before_selection": 9,
+    "ready_ids": [],
+    "eligible_ids": [],
+    "waiting_ids": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "selected_ids": [],
+    "issued_ids": [],
+    "ready_unselected": [],
+    "wakeup_used": 0,
+    "wakeup_available": 6,
+    "pending_notifications_after": 0,
+    "issue_used": 0,
+    "issue_remaining": 6,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 0,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [
+      2
+    ],
+    "completed_ids": [],
+    "dispatched_ids": [],
+    "scheduler_end_ids": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "scheduler_occupancy_end": 9,
+    "ready_end": 0,
+    "waiting_end": 9,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  },
+  {
+    "cycle": 13,
+    "scheduler_before_selection": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "occupied_before_selection": 9,
+    "ready_ids": [
+      3
+    ],
+    "eligible_ids": [
+      3
+    ],
+    "waiting_ids": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "selected_ids": [
+      3
+    ],
+    "issued_ids": [
+      3
+    ],
+    "ready_unselected": [],
+    "wakeup_used": 1,
+    "wakeup_available": 5,
+    "pending_notifications_after": 0,
+    "issue_used": 1,
+    "issue_remaining": 5,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 1,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [
+        3
+      ],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 0,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [
+      3
+    ],
+    "completed_ids": [
+      2
+    ],
+    "dispatched_ids": [],
+    "scheduler_end_ids": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "scheduler_occupancy_end": 8,
+    "ready_end": 0,
+    "waiting_end": 8,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  },
+  {
+    "cycle": 14,
+    "scheduler_before_selection": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "occupied_before_selection": 8,
+    "ready_ids": [],
+    "eligible_ids": [],
+    "waiting_ids": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "selected_ids": [],
+    "issued_ids": [],
+    "ready_unselected": [],
+    "wakeup_used": 0,
+    "wakeup_available": 6,
+    "pending_notifications_after": 0,
+    "issue_used": 0,
+    "issue_remaining": 6,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 0,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [
+      3
+    ],
+    "completed_ids": [],
+    "dispatched_ids": [],
+    "scheduler_end_ids": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "scheduler_occupancy_end": 8,
+    "ready_end": 0,
+    "waiting_end": 8,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  },
+  {
+    "cycle": 15,
+    "scheduler_before_selection": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "occupied_before_selection": 8,
+    "ready_ids": [],
+    "eligible_ids": [],
+    "waiting_ids": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "selected_ids": [],
+    "issued_ids": [],
+    "ready_unselected": [],
+    "wakeup_used": 0,
+    "wakeup_available": 6,
+    "pending_notifications_after": 0,
+    "issue_used": 0,
+    "issue_remaining": 6,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 0,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [
+      3
+    ],
+    "completed_ids": [],
+    "dispatched_ids": [],
+    "scheduler_end_ids": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "scheduler_occupancy_end": 8,
+    "ready_end": 0,
+    "waiting_end": 8,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  },
+  {
+    "cycle": 16,
+    "scheduler_before_selection": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "occupied_before_selection": 8,
+    "ready_ids": [],
+    "eligible_ids": [],
+    "waiting_ids": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "selected_ids": [],
+    "issued_ids": [],
+    "ready_unselected": [],
+    "wakeup_used": 0,
+    "wakeup_available": 6,
+    "pending_notifications_after": 0,
+    "issue_used": 0,
+    "issue_remaining": 6,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 0,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [
+      3
+    ],
+    "completed_ids": [],
+    "dispatched_ids": [],
+    "scheduler_end_ids": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "scheduler_occupancy_end": 8,
+    "ready_end": 0,
+    "waiting_end": 8,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  },
+  {
+    "cycle": 17,
+    "scheduler_before_selection": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "occupied_before_selection": 8,
+    "ready_ids": [
+      4
+    ],
+    "eligible_ids": [
+      4
+    ],
+    "waiting_ids": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "selected_ids": [
+      4
+    ],
+    "issued_ids": [
+      4
+    ],
+    "ready_unselected": [],
+    "wakeup_used": 1,
+    "wakeup_available": 5,
+    "pending_notifications_after": 0,
+    "issue_used": 1,
+    "issue_remaining": 5,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 1,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [
+        4
+      ],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 0,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [
+      4
+    ],
+    "completed_ids": [
+      3
+    ],
+    "dispatched_ids": [],
+    "scheduler_end_ids": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "scheduler_occupancy_end": 7,
+    "ready_end": 0,
+    "waiting_end": 7,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  },
+  {
+    "cycle": 18,
+    "scheduler_before_selection": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "occupied_before_selection": 7,
+    "ready_ids": [],
+    "eligible_ids": [],
+    "waiting_ids": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "selected_ids": [],
+    "issued_ids": [],
+    "ready_unselected": [],
+    "wakeup_used": 0,
+    "wakeup_available": 6,
+    "pending_notifications_after": 0,
+    "issue_used": 0,
+    "issue_remaining": 6,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 0,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [
+      4
+    ],
+    "completed_ids": [],
+    "dispatched_ids": [],
+    "scheduler_end_ids": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "scheduler_occupancy_end": 7,
+    "ready_end": 0,
+    "waiting_end": 7,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  },
+  {
+    "cycle": 19,
+    "scheduler_before_selection": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "occupied_before_selection": 7,
+    "ready_ids": [],
+    "eligible_ids": [],
+    "waiting_ids": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "selected_ids": [],
+    "issued_ids": [],
+    "ready_unselected": [],
+    "wakeup_used": 0,
+    "wakeup_available": 6,
+    "pending_notifications_after": 0,
+    "issue_used": 0,
+    "issue_remaining": 6,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 0,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [
+      4
+    ],
+    "completed_ids": [],
+    "dispatched_ids": [],
+    "scheduler_end_ids": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "scheduler_occupancy_end": 7,
+    "ready_end": 0,
+    "waiting_end": 7,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  },
+  {
+    "cycle": 20,
+    "scheduler_before_selection": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "occupied_before_selection": 7,
+    "ready_ids": [],
+    "eligible_ids": [],
+    "waiting_ids": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "selected_ids": [],
+    "issued_ids": [],
+    "ready_unselected": [],
+    "wakeup_used": 0,
+    "wakeup_available": 6,
+    "pending_notifications_after": 0,
+    "issue_used": 0,
+    "issue_remaining": 6,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 0,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [
+      4
+    ],
+    "completed_ids": [],
+    "dispatched_ids": [],
+    "scheduler_end_ids": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "scheduler_occupancy_end": 7,
+    "ready_end": 0,
+    "waiting_end": 7,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  },
+  {
+    "cycle": 21,
+    "scheduler_before_selection": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "occupied_before_selection": 7,
+    "ready_ids": [
+      5
+    ],
+    "eligible_ids": [
+      5
+    ],
+    "waiting_ids": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "selected_ids": [
+      5
+    ],
+    "issued_ids": [
+      5
+    ],
+    "ready_unselected": [],
+    "wakeup_used": 1,
+    "wakeup_available": 5,
+    "pending_notifications_after": 0,
+    "issue_used": 1,
+    "issue_remaining": 5,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 1,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [
+        5
+      ],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 0,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [
+      5
+    ],
+    "completed_ids": [
+      4
+    ],
+    "dispatched_ids": [],
+    "scheduler_end_ids": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "scheduler_occupancy_end": 6,
+    "ready_end": 0,
+    "waiting_end": 6,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  },
+  {
+    "cycle": 22,
+    "scheduler_before_selection": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "occupied_before_selection": 6,
+    "ready_ids": [],
+    "eligible_ids": [],
+    "waiting_ids": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "selected_ids": [],
+    "issued_ids": [],
+    "ready_unselected": [],
+    "wakeup_used": 0,
+    "wakeup_available": 6,
+    "pending_notifications_after": 0,
+    "issue_used": 0,
+    "issue_remaining": 6,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 0,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [
+      5
+    ],
+    "completed_ids": [],
+    "dispatched_ids": [],
+    "scheduler_end_ids": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "scheduler_occupancy_end": 6,
+    "ready_end": 0,
+    "waiting_end": 6,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  },
+  {
+    "cycle": 23,
+    "scheduler_before_selection": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "occupied_before_selection": 6,
+    "ready_ids": [],
+    "eligible_ids": [],
+    "waiting_ids": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "selected_ids": [],
+    "issued_ids": [],
+    "ready_unselected": [],
+    "wakeup_used": 0,
+    "wakeup_available": 6,
+    "pending_notifications_after": 0,
+    "issue_used": 0,
+    "issue_remaining": 6,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 0,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [
+      5
+    ],
+    "completed_ids": [],
+    "dispatched_ids": [],
+    "scheduler_end_ids": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "scheduler_occupancy_end": 6,
+    "ready_end": 0,
+    "waiting_end": 6,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  },
+  {
+    "cycle": 24,
+    "scheduler_before_selection": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "occupied_before_selection": 6,
+    "ready_ids": [],
+    "eligible_ids": [],
+    "waiting_ids": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "selected_ids": [],
+    "issued_ids": [],
+    "ready_unselected": [],
+    "wakeup_used": 0,
+    "wakeup_available": 6,
+    "pending_notifications_after": 0,
+    "issue_used": 0,
+    "issue_remaining": 6,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 0,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [
+      5
+    ],
+    "completed_ids": [],
+    "dispatched_ids": [],
+    "scheduler_end_ids": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "scheduler_occupancy_end": 6,
+    "ready_end": 0,
+    "waiting_end": 6,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  },
+  {
+    "cycle": 25,
+    "scheduler_before_selection": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "occupied_before_selection": 6,
+    "ready_ids": [
+      6
+    ],
+    "eligible_ids": [
+      6
+    ],
+    "waiting_ids": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "selected_ids": [
+      6
+    ],
+    "issued_ids": [
+      6
+    ],
+    "ready_unselected": [],
+    "wakeup_used": 1,
+    "wakeup_available": 5,
+    "pending_notifications_after": 0,
+    "issue_used": 1,
+    "issue_remaining": 5,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 1,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [
+        6
+      ],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 0,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [
+      6
+    ],
+    "completed_ids": [
+      5
+    ],
+    "dispatched_ids": [],
+    "scheduler_end_ids": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "scheduler_occupancy_end": 5,
+    "ready_end": 0,
+    "waiting_end": 5,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  },
+  {
+    "cycle": 26,
+    "scheduler_before_selection": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "occupied_before_selection": 5,
+    "ready_ids": [],
+    "eligible_ids": [],
+    "waiting_ids": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "selected_ids": [],
+    "issued_ids": [],
+    "ready_unselected": [],
+    "wakeup_used": 0,
+    "wakeup_available": 6,
+    "pending_notifications_after": 0,
+    "issue_used": 0,
+    "issue_remaining": 6,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 0,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [
+      6
+    ],
+    "completed_ids": [],
+    "dispatched_ids": [],
+    "scheduler_end_ids": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "scheduler_occupancy_end": 5,
+    "ready_end": 0,
+    "waiting_end": 5,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  },
+  {
+    "cycle": 27,
+    "scheduler_before_selection": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "occupied_before_selection": 5,
+    "ready_ids": [],
+    "eligible_ids": [],
+    "waiting_ids": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "selected_ids": [],
+    "issued_ids": [],
+    "ready_unselected": [],
+    "wakeup_used": 0,
+    "wakeup_available": 6,
+    "pending_notifications_after": 0,
+    "issue_used": 0,
+    "issue_remaining": 6,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 0,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [
+      6
+    ],
+    "completed_ids": [],
+    "dispatched_ids": [],
+    "scheduler_end_ids": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "scheduler_occupancy_end": 5,
+    "ready_end": 0,
+    "waiting_end": 5,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  },
+  {
+    "cycle": 28,
+    "scheduler_before_selection": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "occupied_before_selection": 5,
+    "ready_ids": [],
+    "eligible_ids": [],
+    "waiting_ids": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "selected_ids": [],
+    "issued_ids": [],
+    "ready_unselected": [],
+    "wakeup_used": 0,
+    "wakeup_available": 6,
+    "pending_notifications_after": 0,
+    "issue_used": 0,
+    "issue_remaining": 6,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 0,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [
+      6
+    ],
+    "completed_ids": [],
+    "dispatched_ids": [],
+    "scheduler_end_ids": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "scheduler_occupancy_end": 5,
+    "ready_end": 0,
+    "waiting_end": 5,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  },
+  {
+    "cycle": 29,
+    "scheduler_before_selection": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "occupied_before_selection": 5,
+    "ready_ids": [
+      7
+    ],
+    "eligible_ids": [
+      7
+    ],
+    "waiting_ids": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "selected_ids": [
+      7
+    ],
+    "issued_ids": [
+      7
+    ],
+    "ready_unselected": [],
+    "wakeup_used": 1,
+    "wakeup_available": 5,
+    "pending_notifications_after": 0,
+    "issue_used": 1,
+    "issue_remaining": 5,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 1,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [
+        7
+      ],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 0,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [
+      7
+    ],
+    "completed_ids": [
+      6
+    ],
+    "dispatched_ids": [],
+    "scheduler_end_ids": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "scheduler_occupancy_end": 4,
+    "ready_end": 0,
+    "waiting_end": 4,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  },
+  {
+    "cycle": 30,
+    "scheduler_before_selection": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "occupied_before_selection": 4,
+    "ready_ids": [],
+    "eligible_ids": [],
+    "waiting_ids": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "selected_ids": [],
+    "issued_ids": [],
+    "ready_unselected": [],
+    "wakeup_used": 0,
+    "wakeup_available": 6,
+    "pending_notifications_after": 0,
+    "issue_used": 0,
+    "issue_remaining": 6,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 0,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [
+      7
+    ],
+    "completed_ids": [],
+    "dispatched_ids": [],
+    "scheduler_end_ids": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "scheduler_occupancy_end": 4,
+    "ready_end": 0,
+    "waiting_end": 4,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  },
+  {
+    "cycle": 31,
+    "scheduler_before_selection": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "occupied_before_selection": 4,
+    "ready_ids": [],
+    "eligible_ids": [],
+    "waiting_ids": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "selected_ids": [],
+    "issued_ids": [],
+    "ready_unselected": [],
+    "wakeup_used": 0,
+    "wakeup_available": 6,
+    "pending_notifications_after": 0,
+    "issue_used": 0,
+    "issue_remaining": 6,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 0,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [
+      7
+    ],
+    "completed_ids": [],
+    "dispatched_ids": [],
+    "scheduler_end_ids": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "scheduler_occupancy_end": 4,
+    "ready_end": 0,
+    "waiting_end": 4,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  },
+  {
+    "cycle": 32,
+    "scheduler_before_selection": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "occupied_before_selection": 4,
+    "ready_ids": [],
+    "eligible_ids": [],
+    "waiting_ids": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "selected_ids": [],
+    "issued_ids": [],
+    "ready_unselected": [],
+    "wakeup_used": 0,
+    "wakeup_available": 6,
+    "pending_notifications_after": 0,
+    "issue_used": 0,
+    "issue_remaining": 6,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 0,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [
+      7
+    ],
+    "completed_ids": [],
+    "dispatched_ids": [],
+    "scheduler_end_ids": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "scheduler_occupancy_end": 4,
+    "ready_end": 0,
+    "waiting_end": 4,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  },
+  {
+    "cycle": 33,
+    "scheduler_before_selection": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "occupied_before_selection": 4,
+    "ready_ids": [
+      8
+    ],
+    "eligible_ids": [
+      8
+    ],
+    "waiting_ids": [
+      9,
+      10,
+      11
+    ],
+    "selected_ids": [
+      8
+    ],
+    "issued_ids": [
+      8
+    ],
+    "ready_unselected": [],
+    "wakeup_used": 1,
+    "wakeup_available": 5,
+    "pending_notifications_after": 0,
+    "issue_used": 1,
+    "issue_remaining": 5,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 1,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [
+        8
+      ],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 0,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [
+      8
+    ],
+    "completed_ids": [
+      7
+    ],
+    "dispatched_ids": [],
+    "scheduler_end_ids": [
+      9,
+      10,
+      11
+    ],
+    "scheduler_occupancy_end": 3,
+    "ready_end": 0,
+    "waiting_end": 3,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  },
+  {
+    "cycle": 34,
+    "scheduler_before_selection": [
+      9,
+      10,
+      11
+    ],
+    "occupied_before_selection": 3,
+    "ready_ids": [],
+    "eligible_ids": [],
+    "waiting_ids": [
+      9,
+      10,
+      11
+    ],
+    "selected_ids": [],
+    "issued_ids": [],
+    "ready_unselected": [],
+    "wakeup_used": 0,
+    "wakeup_available": 6,
+    "pending_notifications_after": 0,
+    "issue_used": 0,
+    "issue_remaining": 6,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 0,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [
+      8
+    ],
+    "completed_ids": [],
+    "dispatched_ids": [],
+    "scheduler_end_ids": [
+      9,
+      10,
+      11
+    ],
+    "scheduler_occupancy_end": 3,
+    "ready_end": 0,
+    "waiting_end": 3,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  },
+  {
+    "cycle": 35,
+    "scheduler_before_selection": [
+      9,
+      10,
+      11
+    ],
+    "occupied_before_selection": 3,
+    "ready_ids": [],
+    "eligible_ids": [],
+    "waiting_ids": [
+      9,
+      10,
+      11
+    ],
+    "selected_ids": [],
+    "issued_ids": [],
+    "ready_unselected": [],
+    "wakeup_used": 0,
+    "wakeup_available": 6,
+    "pending_notifications_after": 0,
+    "issue_used": 0,
+    "issue_remaining": 6,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 0,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [
+      8
+    ],
+    "completed_ids": [],
+    "dispatched_ids": [],
+    "scheduler_end_ids": [
+      9,
+      10,
+      11
+    ],
+    "scheduler_occupancy_end": 3,
+    "ready_end": 0,
+    "waiting_end": 3,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  },
+  {
+    "cycle": 36,
+    "scheduler_before_selection": [
+      9,
+      10,
+      11
+    ],
+    "occupied_before_selection": 3,
+    "ready_ids": [],
+    "eligible_ids": [],
+    "waiting_ids": [
+      9,
+      10,
+      11
+    ],
+    "selected_ids": [],
+    "issued_ids": [],
+    "ready_unselected": [],
+    "wakeup_used": 0,
+    "wakeup_available": 6,
+    "pending_notifications_after": 0,
+    "issue_used": 0,
+    "issue_remaining": 6,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 0,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [
+      8
+    ],
+    "completed_ids": [],
+    "dispatched_ids": [],
+    "scheduler_end_ids": [
+      9,
+      10,
+      11
+    ],
+    "scheduler_occupancy_end": 3,
+    "ready_end": 0,
+    "waiting_end": 3,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  },
+  {
+    "cycle": 37,
+    "scheduler_before_selection": [
+      9,
+      10,
+      11
+    ],
+    "occupied_before_selection": 3,
+    "ready_ids": [
+      9
+    ],
+    "eligible_ids": [
+      9
+    ],
+    "waiting_ids": [
+      10,
+      11
+    ],
+    "selected_ids": [
+      9
+    ],
+    "issued_ids": [
+      9
+    ],
+    "ready_unselected": [],
+    "wakeup_used": 1,
+    "wakeup_available": 5,
+    "pending_notifications_after": 0,
+    "issue_used": 1,
+    "issue_remaining": 5,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 1,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [
+        9
+      ],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 0,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [
+      9
+    ],
+    "completed_ids": [
+      8
+    ],
+    "dispatched_ids": [],
+    "scheduler_end_ids": [
+      10,
+      11
+    ],
+    "scheduler_occupancy_end": 2,
+    "ready_end": 0,
+    "waiting_end": 2,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  },
+  {
+    "cycle": 38,
+    "scheduler_before_selection": [
+      10,
+      11
+    ],
+    "occupied_before_selection": 2,
+    "ready_ids": [],
+    "eligible_ids": [],
+    "waiting_ids": [
+      10,
+      11
+    ],
+    "selected_ids": [],
+    "issued_ids": [],
+    "ready_unselected": [],
+    "wakeup_used": 0,
+    "wakeup_available": 6,
+    "pending_notifications_after": 0,
+    "issue_used": 0,
+    "issue_remaining": 6,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 0,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [
+      9
+    ],
+    "completed_ids": [],
+    "dispatched_ids": [],
+    "scheduler_end_ids": [
+      10,
+      11
+    ],
+    "scheduler_occupancy_end": 2,
+    "ready_end": 0,
+    "waiting_end": 2,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  },
+  {
+    "cycle": 39,
+    "scheduler_before_selection": [
+      10,
+      11
+    ],
+    "occupied_before_selection": 2,
+    "ready_ids": [],
+    "eligible_ids": [],
+    "waiting_ids": [
+      10,
+      11
+    ],
+    "selected_ids": [],
+    "issued_ids": [],
+    "ready_unselected": [],
+    "wakeup_used": 0,
+    "wakeup_available": 6,
+    "pending_notifications_after": 0,
+    "issue_used": 0,
+    "issue_remaining": 6,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 0,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [
+      9
+    ],
+    "completed_ids": [],
+    "dispatched_ids": [],
+    "scheduler_end_ids": [
+      10,
+      11
+    ],
+    "scheduler_occupancy_end": 2,
+    "ready_end": 0,
+    "waiting_end": 2,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  },
+  {
+    "cycle": 40,
+    "scheduler_before_selection": [
+      10,
+      11
+    ],
+    "occupied_before_selection": 2,
+    "ready_ids": [],
+    "eligible_ids": [],
+    "waiting_ids": [
+      10,
+      11
+    ],
+    "selected_ids": [],
+    "issued_ids": [],
+    "ready_unselected": [],
+    "wakeup_used": 0,
+    "wakeup_available": 6,
+    "pending_notifications_after": 0,
+    "issue_used": 0,
+    "issue_remaining": 6,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 0,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [
+      9
+    ],
+    "completed_ids": [],
+    "dispatched_ids": [],
+    "scheduler_end_ids": [
+      10,
+      11
+    ],
+    "scheduler_occupancy_end": 2,
+    "ready_end": 0,
+    "waiting_end": 2,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  },
+  {
+    "cycle": 41,
+    "scheduler_before_selection": [
+      10,
+      11
+    ],
+    "occupied_before_selection": 2,
+    "ready_ids": [
+      10
+    ],
+    "eligible_ids": [
+      10
+    ],
+    "waiting_ids": [
+      11
+    ],
+    "selected_ids": [
+      10
+    ],
+    "issued_ids": [
+      10
+    ],
+    "ready_unselected": [],
+    "wakeup_used": 1,
+    "wakeup_available": 5,
+    "pending_notifications_after": 0,
+    "issue_used": 1,
+    "issue_remaining": 5,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 1,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [
+        10
+      ],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 0,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [
+      10
+    ],
+    "completed_ids": [
+      9
+    ],
+    "dispatched_ids": [],
+    "scheduler_end_ids": [
+      11
+    ],
+    "scheduler_occupancy_end": 1,
+    "ready_end": 0,
+    "waiting_end": 1,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  },
+  {
+    "cycle": 42,
+    "scheduler_before_selection": [
+      11
+    ],
+    "occupied_before_selection": 1,
+    "ready_ids": [],
+    "eligible_ids": [],
+    "waiting_ids": [
+      11
+    ],
+    "selected_ids": [],
+    "issued_ids": [],
+    "ready_unselected": [],
+    "wakeup_used": 0,
+    "wakeup_available": 6,
+    "pending_notifications_after": 0,
+    "issue_used": 0,
+    "issue_remaining": 6,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 0,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [
+      10
+    ],
+    "completed_ids": [],
+    "dispatched_ids": [],
+    "scheduler_end_ids": [
+      11
+    ],
+    "scheduler_occupancy_end": 1,
+    "ready_end": 0,
+    "waiting_end": 1,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  },
+  {
+    "cycle": 43,
+    "scheduler_before_selection": [
+      11
+    ],
+    "occupied_before_selection": 1,
+    "ready_ids": [],
+    "eligible_ids": [],
+    "waiting_ids": [
+      11
+    ],
+    "selected_ids": [],
+    "issued_ids": [],
+    "ready_unselected": [],
+    "wakeup_used": 0,
+    "wakeup_available": 6,
+    "pending_notifications_after": 0,
+    "issue_used": 0,
+    "issue_remaining": 6,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 0,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [
+      10
+    ],
+    "completed_ids": [],
+    "dispatched_ids": [],
+    "scheduler_end_ids": [
+      11
+    ],
+    "scheduler_occupancy_end": 1,
+    "ready_end": 0,
+    "waiting_end": 1,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  },
+  {
+    "cycle": 44,
+    "scheduler_before_selection": [
+      11
+    ],
+    "occupied_before_selection": 1,
+    "ready_ids": [],
+    "eligible_ids": [],
+    "waiting_ids": [
+      11
+    ],
+    "selected_ids": [],
+    "issued_ids": [],
+    "ready_unselected": [],
+    "wakeup_used": 0,
+    "wakeup_available": 6,
+    "pending_notifications_after": 0,
+    "issue_used": 0,
+    "issue_remaining": 6,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 0,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [
+      10
+    ],
+    "completed_ids": [],
+    "dispatched_ids": [],
+    "scheduler_end_ids": [
+      11
+    ],
+    "scheduler_occupancy_end": 1,
+    "ready_end": 0,
+    "waiting_end": 1,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  },
+  {
+    "cycle": 45,
+    "scheduler_before_selection": [
+      11
+    ],
+    "occupied_before_selection": 1,
+    "ready_ids": [
+      11
+    ],
+    "eligible_ids": [
+      11
+    ],
+    "waiting_ids": [],
+    "selected_ids": [
+      11
+    ],
+    "issued_ids": [
+      11
+    ],
+    "ready_unselected": [],
+    "wakeup_used": 1,
+    "wakeup_available": 5,
+    "pending_notifications_after": 0,
+    "issue_used": 1,
+    "issue_remaining": 5,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 1,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [
+        11
+      ],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 0,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [
+      11
+    ],
+    "completed_ids": [
+      10
+    ],
+    "dispatched_ids": [],
+    "scheduler_end_ids": [],
+    "scheduler_occupancy_end": 0,
+    "ready_end": 0,
+    "waiting_end": 0,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  },
+  {
+    "cycle": 46,
+    "scheduler_before_selection": [],
+    "occupied_before_selection": 0,
+    "ready_ids": [],
+    "eligible_ids": [],
+    "waiting_ids": [],
+    "selected_ids": [],
+    "issued_ids": [],
+    "ready_unselected": [],
+    "wakeup_used": 0,
+    "wakeup_available": 6,
+    "pending_notifications_after": 0,
+    "issue_used": 0,
+    "issue_remaining": 6,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 0,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [
+      11
+    ],
+    "completed_ids": [],
+    "dispatched_ids": [],
+    "scheduler_end_ids": [],
+    "scheduler_occupancy_end": 0,
+    "ready_end": 0,
+    "waiting_end": 0,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  },
+  {
+    "cycle": 47,
+    "scheduler_before_selection": [],
+    "occupied_before_selection": 0,
+    "ready_ids": [],
+    "eligible_ids": [],
+    "waiting_ids": [],
+    "selected_ids": [],
+    "issued_ids": [],
+    "ready_unselected": [],
+    "wakeup_used": 0,
+    "wakeup_available": 6,
+    "pending_notifications_after": 0,
+    "issue_used": 0,
+    "issue_remaining": 6,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 0,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [
+      11
+    ],
+    "completed_ids": [],
+    "dispatched_ids": [],
+    "scheduler_end_ids": [],
+    "scheduler_occupancy_end": 0,
+    "ready_end": 0,
+    "waiting_end": 0,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  },
+  {
+    "cycle": 48,
+    "scheduler_before_selection": [],
+    "occupied_before_selection": 0,
+    "ready_ids": [],
+    "eligible_ids": [],
+    "waiting_ids": [],
+    "selected_ids": [],
+    "issued_ids": [],
+    "ready_unselected": [],
+    "wakeup_used": 0,
+    "wakeup_available": 6,
+    "pending_notifications_after": 0,
+    "issue_used": 0,
+    "issue_remaining": 6,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 0,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [
+      11
+    ],
+    "completed_ids": [],
+    "dispatched_ids": [],
+    "scheduler_end_ids": [],
+    "scheduler_occupancy_end": 0,
+    "ready_end": 0,
+    "waiting_end": 0,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  },
+  {
+    "cycle": 49,
+    "scheduler_before_selection": [],
+    "occupied_before_selection": 0,
+    "ready_ids": [],
+    "eligible_ids": [],
+    "waiting_ids": [],
+    "selected_ids": [],
+    "issued_ids": [],
+    "ready_unselected": [],
+    "wakeup_used": 0,
+    "wakeup_available": 6,
+    "pending_notifications_after": 0,
+    "issue_used": 0,
+    "issue_remaining": 6,
+    "resource_available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "resource_used": {
+      "ALU": 0,
+      "IMUL": 0,
+      "FP_ADD": 0,
+      "FP_MUL": 0,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0,
+      "BRANCH": 0
+    },
+    "resource_users": {
+      "ALU": [],
+      "IMUL": [],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "resource_available_after_selection": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "executing_ids": [],
+    "completed_ids": [
+      11
+    ],
+    "dispatched_ids": [],
+    "scheduler_end_ids": [],
+    "scheduler_occupancy_end": 0,
+    "ready_end": 0,
+    "waiting_end": 0,
+    "dispatch_full": false,
+    "dispatch_stalled": false
+  }
+]

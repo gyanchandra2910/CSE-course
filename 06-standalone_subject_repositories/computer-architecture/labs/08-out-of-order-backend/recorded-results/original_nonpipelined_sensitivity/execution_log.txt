@@ -1,0 +1,285 @@
+C000: dispatch U00 ADD R20, R1, R2; producers=[-1, -1]; entry=0
+C000: dispatch U01 ADD R21, R3, R4; producers=[-1, -1]; entry=1
+C000: dispatch U02 LOAD R10, [R20 + 0]; producers=[0]; entry=2
+C000: dispatch U03 LOAD R11, [R21 + 0]; producers=[1]; entry=3
+C000: dispatch U04 FMUL F10, F2, F3; producers=[-1, -1]; entry=4
+C000: dispatch U05 FADD F11, F4, F5; producers=[-1, -1]; entry=5
+C001: select U00 using {'ALU': 0}
+C001: select U01 using {'ALU': 1}
+C001: select U04 using {'FP_MUL': 0}
+C001: select U05 using {'FP_ADD': 0}
+C001: issue U00 ADD; completion due C2
+C001: issue U01 ADD; completion due C2
+C001: issue U04 FMUL; completion due C5
+C001: issue U05 FADD; completion due C4
+C001: dispatch U06 ADD R22, R20, R6; producers=[0, -1]; entry=0
+C001: dispatch U07 IMUL R23, R22, R7; producers=[6, -1]; entry=1
+C001: dispatch U08 ADD R24, R8, R9; producers=[-1, -1]; entry=4
+C001: dispatch U09 LOAD R12, [R24 + 0]; producers=[8]; entry=5
+C001: dispatch U10 FMUL F12, F10, F6; producers=[4, -1]; entry=6
+C001: dispatch U11 FADD F13, F11, F7; producers=[5, -1]; entry=7
+C002: complete U00 ADD
+C002: complete U01 ADD
+C002: wakeup U02 source 0 from U00
+C002: wakeup U03 source 0 from U01
+C002: wakeup U06 source 0 from U00
+C002: select U02 using {'LOAD_AGU': 0}
+C002: select U03 using {'LOAD_AGU': 1}
+C002: select U06 using {'ALU': 0}
+C002: select U08 using {'ALU': 1}
+C002: issue U02 LOAD; completion due C7
+C002: issue U03 LOAD; completion due C7
+C002: issue U06 ADD; completion due C3
+C002: issue U08 ADD; completion due C3
+C002: dispatch U12 ADD R25, R22, R26; producers=[6, -1]; entry=0
+C002: dispatch U13 LOAD R14, [R25 + 0]; producers=[12]; entry=2
+C002: dispatch U14 IMUL R27, R25, R28; producers=[12, -1]; entry=3
+C002: dispatch U15 ADD R29, R27, R30; producers=[14, -1]; entry=4
+C002: dispatch U16 LOAD R15, [R29 + 0]; producers=[15]; entry=8
+C002: dispatch U17 FMUL F14, F12, F8; producers=[10, -1]; entry=9
+C003: complete U06 ADD
+C003: complete U08 ADD
+C003: wakeup U07 source 0 from U06
+C003: wakeup U09 source 0 from U08
+C003: wakeup U12 source 0 from U06
+C003: select U07 using {'IMUL': 0}
+C003: ready but unselected U09: LOAD_AGU compatible slots unavailable; earlier selected []; unit next-accept cycles [7, 7]
+C003: select U12 using {'ALU': 0}
+C003: issue U07 IMUL; completion due C7
+C003: issue U12 ADD; completion due C4
+C003: dispatch U18 FADD F15, F13, F9; producers=[11, -1]; entry=0
+C003: dispatch U19 ADD R31, R15, R32; producers=[16, -1]; entry=1
+C003: dispatch U20 LOAD R16, [R31 + 0]; producers=[19]; entry=10
+C003: dispatch U21 IMUL R33, R31, R34; producers=[19, -1]; entry=11
+C003: dispatch U22 ADD R35, R33, R36; producers=[21, -1]; entry=12
+C003: dispatch U23 FADD F16, F14, F15; producers=[17, 18]; entry=13
+C004: complete U05 FADD
+C004: complete U12 ADD
+C004: wakeup U11 source 0 from U05
+C004: wakeup U13 source 0 from U12
+C004: wakeup U14 source 0 from U12
+C004: ready but unselected U09: LOAD_AGU compatible slots unavailable; earlier selected []; unit next-accept cycles [7, 7]
+C004: select U11 using {'FP_ADD': 0}
+C004: ready but unselected U13: LOAD_AGU compatible slots unavailable; earlier selected []; unit next-accept cycles [7, 7]
+C004: ready but unselected U14: IMUL compatible slots unavailable; earlier selected []; unit next-accept cycles [7]
+C004: issue U11 FADD; completion due C7
+C004: dispatch U24 LOAD R17, [R35 + 0]; producers=[22]; entry=7
+C004: dispatch U25 FMUL F17, F16, F10; producers=[23, 4]; entry=14
+C004: dispatch U26 ADD R37, R35, R38; producers=[22, -1]; entry=15
+C004: dispatch U27 LOAD R18, [R37 + 0]; producers=[26]; entry=16
+C004: dispatch U28 FADD F18, F17, F11; producers=[25, 5]; entry=17
+C004: dispatch U29 IMUL R39, R37, R40; producers=[26, -1]; entry=18
+C005: complete U04 FMUL
+C005: wakeup U10 source 0 from U04
+C005: wakeup U25 source 1 from U04
+C005: ready but unselected U09: LOAD_AGU compatible slots unavailable; earlier selected []; unit next-accept cycles [7, 7]
+C005: select U10 using {'FP_MUL': 0}
+C005: ready but unselected U13: LOAD_AGU compatible slots unavailable; earlier selected []; unit next-accept cycles [7, 7]
+C005: ready but unselected U14: IMUL compatible slots unavailable; earlier selected []; unit next-accept cycles [7]
+C005: issue U10 FMUL; completion due C9
+C005: dispatch U30 ADD R41, R39, R42; producers=[29, -1]; entry=6
+C005: dispatch U31 STORE [R41 + 0], R18; producers=[30, 27]; entry=19
+C005: dispatch U32 ADD R43, R20, R44; producers=[0, -1]; entry=20
+C005: dispatch U33 ADD R45, R24, R46; producers=[8, -1]; entry=21
+C005: dispatch U34 LOAD R19, [R43 + 0]; producers=[32]; entry=22
+C005: dispatch U35 LOAD R20, [R45 + 0]; producers=[33]; entry=23
+C006: ready but unselected U09: LOAD_AGU compatible slots unavailable; earlier selected []; unit next-accept cycles [7, 7]
+C006: ready but unselected U13: LOAD_AGU compatible slots unavailable; earlier selected []; unit next-accept cycles [7, 7]
+C006: ready but unselected U14: IMUL compatible slots unavailable; earlier selected []; unit next-accept cycles [7]
+C006: select U32 using {'ALU': 0}
+C006: select U33 using {'ALU': 1}
+C006: issue U32 ADD; completion due C7
+C006: issue U33 ADD; completion due C7
+C006: dispatch U36 FMUL F19, F18, F12; producers=[28, 10]; entry=20
+C006: dispatch U37 FADD F20, F19, F16; producers=[36, 23]; entry=21
+C007: complete U02 LOAD
+C007: complete U03 LOAD
+C007: complete U07 IMUL
+C007: complete U11 FADD
+C007: complete U32 ADD
+C007: complete U33 ADD
+C007: wakeup U18 source 0 from U11
+C007: wakeup U34 source 0 from U32
+C007: wakeup U35 source 0 from U33
+C007: select U09 using {'LOAD_AGU': 0}
+C007: select U13 using {'LOAD_AGU': 1}
+C007: select U14 using {'IMUL': 0}
+C007: select U18 using {'FP_ADD': 0}
+C007: ready but unselected U34: LOAD_AGU compatible slots unavailable; earlier selected [9, 13]; unit next-accept cycles [12, 12]
+C007: ready but unselected U35: LOAD_AGU compatible slots unavailable; earlier selected [9, 13]; unit next-accept cycles [12, 12]
+C007: issue U09 LOAD; completion due C12
+C007: issue U13 LOAD; completion due C12
+C007: issue U14 IMUL; completion due C11
+C007: issue U18 FADD; completion due C10
+C007: dispatch U38 ADD R47, R43, R48; producers=[32, -1]; entry=0
+C007: dispatch U39 IMUL R49, R47, R50; producers=[38, -1]; entry=2
+C007: dispatch U40 LOAD R21, [R49 + 0]; producers=[39]; entry=3
+C007: dispatch U41 FADD F21, F20, F17; producers=[37, 25]; entry=5
+C008: ready but unselected U34: LOAD_AGU compatible slots unavailable; earlier selected []; unit next-accept cycles [12, 12]
+C008: ready but unselected U35: LOAD_AGU compatible slots unavailable; earlier selected []; unit next-accept cycles [12, 12]
+C008: select U38 using {'ALU': 0}
+C008: issue U38 ADD; completion due C9
+C008: dispatch U42 ADD R51, R49, R52; producers=[39, -1]; entry=0
+C009: complete U10 FMUL
+C009: complete U38 ADD
+C009: wakeup U17 source 0 from U10
+C009: wakeup U36 source 1 from U10
+C009: wakeup U39 source 0 from U38
+C009: select U17 using {'FP_MUL': 0}
+C009: ready but unselected U34: LOAD_AGU compatible slots unavailable; earlier selected []; unit next-accept cycles [12, 12]
+C009: ready but unselected U35: LOAD_AGU compatible slots unavailable; earlier selected []; unit next-accept cycles [12, 12]
+C009: ready but unselected U39: IMUL compatible slots unavailable; earlier selected []; unit next-accept cycles [11]
+C009: issue U17 FMUL; completion due C13
+C009: dispatch U43 LOAD R22, [R51 + 0]; producers=[42]; entry=9
+C010: complete U18 FADD
+C010: wakeup U23 source 1 from U18
+C010: ready but unselected U34: LOAD_AGU compatible slots unavailable; earlier selected []; unit next-accept cycles [12, 12]
+C010: ready but unselected U35: LOAD_AGU compatible slots unavailable; earlier selected []; unit next-accept cycles [12, 12]
+C010: ready but unselected U39: IMUL compatible slots unavailable; earlier selected []; unit next-accept cycles [11]
+C011: complete U14 IMUL
+C011: wakeup U15 source 0 from U14
+C011: select U15 using {'ALU': 0}
+C011: ready but unselected U34: LOAD_AGU compatible slots unavailable; earlier selected []; unit next-accept cycles [12, 12]
+C011: ready but unselected U35: LOAD_AGU compatible slots unavailable; earlier selected []; unit next-accept cycles [12, 12]
+C011: select U39 using {'IMUL': 0}
+C011: issue U15 ADD; completion due C12
+C011: issue U39 IMUL; completion due C15
+C011: dispatch U44 FMUL F22, F21, F19; producers=[41, 36]; entry=2
+C011: dispatch U45 ADD R53, R51, R54; producers=[42, -1]; entry=4
+C012: complete U09 LOAD
+C012: complete U13 LOAD
+C012: complete U15 ADD
+C012: wakeup U16 source 0 from U15
+C012: select U16 using {'LOAD_AGU': 0}
+C012: select U34 using {'LOAD_AGU': 1}
+C012: ready but unselected U35: LOAD_AGU compatible slots unavailable; earlier selected [16, 34]; unit next-accept cycles [17, 17]
+C012: issue U16 LOAD; completion due C17
+C012: issue U34 LOAD; completion due C17
+C012: dispatch U46 STORE [R53 + 0], R22; producers=[45, 43]; entry=8
+C012: dispatch U47 ADD R55, R55, R56; producers=[-1, -1]; entry=22
+C013: complete U17 FMUL
+C013: wakeup U23 source 0 from U17
+C013: select U23 using {'FP_ADD': 0}
+C013: ready but unselected U35: LOAD_AGU compatible slots unavailable; earlier selected []; unit next-accept cycles [17, 17]
+C013: select U47 using {'ALU': 0}
+C013: issue U23 FADD; completion due C16
+C013: issue U47 ADD; completion due C14
+C014: complete U47 ADD
+C014: ready but unselected U35: LOAD_AGU compatible slots unavailable; earlier selected []; unit next-accept cycles [17, 17]
+C015: complete U39 IMUL
+C015: wakeup U40 source 0 from U39
+C015: wakeup U42 source 0 from U39
+C015: ready but unselected U35: LOAD_AGU compatible slots unavailable; earlier selected []; unit next-accept cycles [17, 17]
+C015: ready but unselected U40: LOAD_AGU compatible slots unavailable; earlier selected []; unit next-accept cycles [17, 17]
+C015: select U42 using {'ALU': 0}
+C015: issue U42 ADD; completion due C16
+C016: complete U23 FADD
+C016: complete U42 ADD
+C016: wakeup U25 source 0 from U23
+C016: wakeup U37 source 1 from U23
+C016: wakeup U43 source 0 from U42
+C016: wakeup U45 source 0 from U42
+C016: select U25 using {'FP_MUL': 0}
+C016: ready but unselected U35: LOAD_AGU compatible slots unavailable; earlier selected []; unit next-accept cycles [17, 17]
+C016: ready but unselected U40: LOAD_AGU compatible slots unavailable; earlier selected []; unit next-accept cycles [17, 17]
+C016: ready but unselected U43: LOAD_AGU compatible slots unavailable; earlier selected []; unit next-accept cycles [17, 17]
+C016: select U45 using {'ALU': 0}
+C016: issue U25 FMUL; completion due C20
+C016: issue U45 ADD; completion due C17
+C017: complete U16 LOAD
+C017: complete U34 LOAD
+C017: complete U45 ADD
+C017: wakeup U19 source 0 from U16
+C017: wakeup U46 source 0 from U45
+C017: select U19 using {'ALU': 0}
+C017: select U35 using {'LOAD_AGU': 0}
+C017: select U40 using {'LOAD_AGU': 1}
+C017: ready but unselected U43: LOAD_AGU compatible slots unavailable; earlier selected [35, 40]; unit next-accept cycles [22, 22]
+C017: issue U19 ADD; completion due C18
+C017: issue U35 LOAD; completion due C22
+C017: issue U40 LOAD; completion due C22
+C018: complete U19 ADD
+C018: wakeup U20 source 0 from U19
+C018: wakeup U21 source 0 from U19
+C018: ready but unselected U20: LOAD_AGU compatible slots unavailable; earlier selected []; unit next-accept cycles [22, 22]
+C018: select U21 using {'IMUL': 0}
+C018: ready but unselected U43: LOAD_AGU compatible slots unavailable; earlier selected []; unit next-accept cycles [22, 22]
+C018: issue U21 IMUL; completion due C22
+C019: ready but unselected U20: LOAD_AGU compatible slots unavailable; earlier selected []; unit next-accept cycles [22, 22]
+C019: ready but unselected U43: LOAD_AGU compatible slots unavailable; earlier selected []; unit next-accept cycles [22, 22]
+C020: complete U25 FMUL
+C020: wakeup U28 source 0 from U25
+C020: wakeup U41 source 1 from U25
+C020: ready but unselected U20: LOAD_AGU compatible slots unavailable; earlier selected []; unit next-accept cycles [22, 22]
+C020: select U28 using {'FP_ADD': 0}
+C020: ready but unselected U43: LOAD_AGU compatible slots unavailable; earlier selected []; unit next-accept cycles [22, 22]
+C020: issue U28 FADD; completion due C23
+C021: ready but unselected U20: LOAD_AGU compatible slots unavailable; earlier selected []; unit next-accept cycles [22, 22]
+C021: ready but unselected U43: LOAD_AGU compatible slots unavailable; earlier selected []; unit next-accept cycles [22, 22]
+C022: complete U21 IMUL
+C022: complete U35 LOAD
+C022: complete U40 LOAD
+C022: wakeup U22 source 0 from U21
+C022: select U20 using {'LOAD_AGU': 0}
+C022: select U22 using {'ALU': 0}
+C022: select U43 using {'LOAD_AGU': 1}
+C022: issue U20 LOAD; completion due C27
+C022: issue U22 ADD; completion due C23
+C022: issue U43 LOAD; completion due C27
+C023: complete U22 ADD
+C023: complete U28 FADD
+C023: wakeup U24 source 0 from U22
+C023: wakeup U26 source 0 from U22
+C023: wakeup U36 source 0 from U28
+C023: ready but unselected U24: LOAD_AGU compatible slots unavailable; earlier selected []; unit next-accept cycles [27, 27]
+C023: select U26 using {'ALU': 0}
+C023: select U36 using {'FP_MUL': 0}
+C023: issue U26 ADD; completion due C24
+C023: issue U36 FMUL; completion due C27
+C024: complete U26 ADD
+C024: wakeup U27 source 0 from U26
+C024: wakeup U29 source 0 from U26
+C024: ready but unselected U24: LOAD_AGU compatible slots unavailable; earlier selected []; unit next-accept cycles [27, 27]
+C024: ready but unselected U27: LOAD_AGU compatible slots unavailable; earlier selected []; unit next-accept cycles [27, 27]
+C024: select U29 using {'IMUL': 0}
+C024: issue U29 IMUL; completion due C28
+C025: ready but unselected U24: LOAD_AGU compatible slots unavailable; earlier selected []; unit next-accept cycles [27, 27]
+C025: ready but unselected U27: LOAD_AGU compatible slots unavailable; earlier selected []; unit next-accept cycles [27, 27]
+C026: ready but unselected U24: LOAD_AGU compatible slots unavailable; earlier selected []; unit next-accept cycles [27, 27]
+C026: ready but unselected U27: LOAD_AGU compatible slots unavailable; earlier selected []; unit next-accept cycles [27, 27]
+C027: complete U20 LOAD
+C027: complete U36 FMUL
+C027: complete U43 LOAD
+C027: wakeup U37 source 0 from U36
+C027: wakeup U44 source 1 from U36
+C027: wakeup U46 source 1 from U43
+C027: select U24 using {'LOAD_AGU': 0}
+C027: select U27 using {'LOAD_AGU': 1}
+C027: select U37 using {'FP_ADD': 0}
+C027: select U46 using {'STORE_ADDR': 0, 'STORE_DATA': 0}
+C027: issue U24 LOAD; completion due C32
+C027: issue U27 LOAD; completion due C32
+C027: issue U37 FADD; completion due C30
+C027: issue U46 STORE; completion due C28
+C028: complete U29 IMUL
+C028: complete U46 STORE
+C028: wakeup U30 source 0 from U29
+C028: select U30 using {'ALU': 0}
+C028: issue U30 ADD; completion due C29
+C029: complete U30 ADD
+C029: wakeup U31 source 0 from U30
+C030: complete U37 FADD
+C030: wakeup U41 source 0 from U37
+C030: select U41 using {'FP_ADD': 0}
+C030: issue U41 FADD; completion due C33
+C032: complete U24 LOAD
+C032: complete U27 LOAD
+C032: wakeup U31 source 1 from U27
+C032: select U31 using {'STORE_ADDR': 0, 'STORE_DATA': 0}
+C032: issue U31 STORE; completion due C33
+C033: complete U31 STORE
+C033: complete U41 FADD
+C033: wakeup U44 source 0 from U41
+C033: select U44 using {'FP_MUL': 0}
+C033: issue U44 FMUL; completion due C37
+C037: complete U44 FMUL

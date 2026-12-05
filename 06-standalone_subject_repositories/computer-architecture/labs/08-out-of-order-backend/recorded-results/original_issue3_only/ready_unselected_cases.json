@@ -1,0 +1,247 @@
+[
+  {
+    "cycle": 1,
+    "uop": 5,
+    "op": "FADD",
+    "required_resources": [
+      "FP_ADD"
+    ],
+    "causes": [
+      "ISSUE_WIDTH"
+    ],
+    "selected_before": [
+      0,
+      1,
+      4
+    ],
+    "resource_users_before": {
+      "ALU": [
+        0,
+        1
+      ],
+      "IMUL": [],
+      "FP_ADD": [],
+      "FP_MUL": [
+        4
+      ],
+      "LOAD_AGU": [],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "available_at_attempt": {
+      "ALU": 1,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 1,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "issue_used_at_attempt": 3,
+    "issue_width": 3,
+    "wakeup_used": 0,
+    "wakeup_width": 6,
+    "pending_notifications": [],
+    "producer_dependencies": [
+      -1,
+      -1
+    ],
+    "reason": "3/3 issue slots reserved by [0, 1, 4]"
+  },
+  {
+    "cycle": 2,
+    "uop": 6,
+    "op": "ADD",
+    "required_resources": [
+      "ALU"
+    ],
+    "causes": [
+      "ISSUE_WIDTH"
+    ],
+    "selected_before": [
+      2,
+      3,
+      5
+    ],
+    "resource_users_before": {
+      "ALU": [],
+      "IMUL": [],
+      "FP_ADD": [
+        5
+      ],
+      "FP_MUL": [],
+      "LOAD_AGU": [
+        2,
+        3
+      ],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "available_at_attempt": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 1,
+      "FP_MUL": 2,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "issue_used_at_attempt": 3,
+    "issue_width": 3,
+    "wakeup_used": 3,
+    "wakeup_width": 6,
+    "pending_notifications": [],
+    "producer_dependencies": [
+      0,
+      -1
+    ],
+    "reason": "3/3 issue slots reserved by [2, 3, 5]"
+  },
+  {
+    "cycle": 2,
+    "uop": 8,
+    "op": "ADD",
+    "required_resources": [
+      "ALU"
+    ],
+    "causes": [
+      "ISSUE_WIDTH"
+    ],
+    "selected_before": [
+      2,
+      3,
+      5
+    ],
+    "resource_users_before": {
+      "ALU": [],
+      "IMUL": [],
+      "FP_ADD": [
+        5
+      ],
+      "FP_MUL": [],
+      "LOAD_AGU": [
+        2,
+        3
+      ],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "available_at_attempt": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 1,
+      "FP_MUL": 2,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "issue_used_at_attempt": 3,
+    "issue_width": 3,
+    "wakeup_used": 3,
+    "wakeup_width": 6,
+    "pending_notifications": [],
+    "producer_dependencies": [
+      -1,
+      -1
+    ],
+    "reason": "3/3 issue slots reserved by [2, 3, 5]"
+  },
+  {
+    "cycle": 5,
+    "uop": 14,
+    "op": "IMUL",
+    "required_resources": [
+      "IMUL"
+    ],
+    "causes": [
+      "ISSUE_WIDTH"
+    ],
+    "selected_before": [
+      10,
+      11,
+      13
+    ],
+    "resource_users_before": {
+      "ALU": [],
+      "IMUL": [],
+      "FP_ADD": [
+        11
+      ],
+      "FP_MUL": [
+        10
+      ],
+      "LOAD_AGU": [
+        13
+      ],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "available_at_attempt": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 1,
+      "FP_MUL": 1,
+      "LOAD_AGU": 1,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "issue_used_at_attempt": 3,
+    "issue_width": 3,
+    "wakeup_used": 6,
+    "wakeup_width": 6,
+    "pending_notifications": [],
+    "producer_dependencies": [
+      12,
+      -1
+    ],
+    "reason": "3/3 issue slots reserved by [10, 11, 13]"
+  }
+]

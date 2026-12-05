@@ -1,0 +1,59 @@
+C000: dispatch U00 IMUL R60, R60, R2; producers=[-1, -1]; entry=0
+C000: dispatch U01 IMUL R60, R60, R2; producers=[0, -1]; entry=1
+C000: dispatch U02 IMUL R60, R60, R2; producers=[1, -1]; entry=2
+C000: dispatch U03 IMUL R60, R60, R2; producers=[2, -1]; entry=3
+C000: dispatch U04 IMUL R60, R60, R2; producers=[3, -1]; entry=4
+C000: dispatch U05 IMUL R60, R60, R2; producers=[4, -1]; entry=5
+C001: select U00 using {'IMUL': 0}
+C001: issue U00 IMUL; completion due C5
+C001: dispatch U06 IMUL R60, R60, R2; producers=[5, -1]; entry=0
+C001: dispatch U07 IMUL R60, R60, R2; producers=[6, -1]; entry=6
+C001: dispatch U08 IMUL R60, R60, R2; producers=[7, -1]; entry=7
+C001: dispatch U09 IMUL R60, R60, R2; producers=[8, -1]; entry=8
+C001: dispatch U10 IMUL R60, R60, R2; producers=[9, -1]; entry=9
+C001: dispatch U11 IMUL R60, R60, R2; producers=[10, -1]; entry=10
+C005: complete U00 IMUL
+C005: wakeup U01 source 0 from U00
+C005: select U01 using {'IMUL': 0}
+C005: issue U01 IMUL; completion due C9
+C009: complete U01 IMUL
+C009: wakeup U02 source 0 from U01
+C009: select U02 using {'IMUL': 0}
+C009: issue U02 IMUL; completion due C13
+C013: complete U02 IMUL
+C013: wakeup U03 source 0 from U02
+C013: select U03 using {'IMUL': 0}
+C013: issue U03 IMUL; completion due C17
+C017: complete U03 IMUL
+C017: wakeup U04 source 0 from U03
+C017: select U04 using {'IMUL': 0}
+C017: issue U04 IMUL; completion due C21
+C021: complete U04 IMUL
+C021: wakeup U05 source 0 from U04
+C021: select U05 using {'IMUL': 0}
+C021: issue U05 IMUL; completion due C25
+C025: complete U05 IMUL
+C025: wakeup U06 source 0 from U05
+C025: select U06 using {'IMUL': 0}
+C025: issue U06 IMUL; completion due C29
+C029: complete U06 IMUL
+C029: wakeup U07 source 0 from U06
+C029: select U07 using {'IMUL': 0}
+C029: issue U07 IMUL; completion due C33
+C033: complete U07 IMUL
+C033: wakeup U08 source 0 from U07
+C033: select U08 using {'IMUL': 0}
+C033: issue U08 IMUL; completion due C37
+C037: complete U08 IMUL
+C037: wakeup U09 source 0 from U08
+C037: select U09 using {'IMUL': 0}
+C037: issue U09 IMUL; completion due C41
+C041: complete U09 IMUL
+C041: wakeup U10 source 0 from U09
+C041: select U10 using {'IMUL': 0}
+C041: issue U10 IMUL; completion due C45
+C045: complete U10 IMUL
+C045: wakeup U11 source 0 from U10
+C045: select U11 using {'IMUL': 0}
+C045: issue U11 IMUL; completion due C49
+C049: complete U11 IMUL

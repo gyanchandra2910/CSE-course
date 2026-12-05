@@ -1,0 +1,96 @@
+C000: dispatch U00 ADD R100, R1, R2; producers=[-1, -1]; entry=0
+C000: dispatch U01 ADD R101, R1, R2; producers=[-1, -1]; entry=1
+C000: dispatch U02 LOAD R102, [R1 + 0]; producers=[-1]; entry=2
+C000: dispatch U03 LOAD R103, [R1 + 0]; producers=[-1]; entry=3
+C000: dispatch U04 FMUL F104, F1, F2; producers=[-1, -1]; entry=4
+C000: dispatch U05 FADD F105, F1, F2; producers=[-1, -1]; entry=5
+C001: select U00 using {'ALU': 0}
+C001: select U01 using {'ALU': 1}
+C001: select U02 using {'LOAD_AGU': 0}
+C001: select U03 using {'LOAD_AGU': 1}
+C001: select U04 using {'FP_MUL': 0}
+C001: select U05 using {'FP_ADD': 0}
+C001: issue U00 ADD; completion due C2
+C001: issue U01 ADD; completion due C2
+C001: issue U02 LOAD; completion due C6
+C001: issue U03 LOAD; completion due C6
+C001: issue U04 FMUL; completion due C5
+C001: issue U05 FADD; completion due C4
+C001: dispatch U06 ADD R106, R1, R2; producers=[-1, -1]; entry=0
+C001: dispatch U07 IMUL R107, R1, R2; producers=[-1, -1]; entry=1
+C001: dispatch U08 ADD R108, R1, R2; producers=[-1, -1]; entry=2
+C001: dispatch U09 LOAD R109, [R1 + 0]; producers=[-1]; entry=3
+C001: dispatch U10 FMUL F110, F1, F2; producers=[-1, -1]; entry=4
+C001: dispatch U11 FADD F111, F1, F2; producers=[-1, -1]; entry=5
+C002: complete U00 ADD
+C002: complete U01 ADD
+C002: select U06 using {'ALU': 0}
+C002: select U07 using {'IMUL': 0}
+C002: select U08 using {'ALU': 1}
+C002: select U09 using {'LOAD_AGU': 0}
+C002: select U10 using {'FP_MUL': 0}
+C002: select U11 using {'FP_ADD': 0}
+C002: issue U06 ADD; completion due C3
+C002: issue U07 IMUL; completion due C6
+C002: issue U08 ADD; completion due C3
+C002: issue U09 LOAD; completion due C7
+C002: issue U10 FMUL; completion due C6
+C002: issue U11 FADD; completion due C5
+C002: dispatch U12 ADD R112, R1, R2; producers=[-1, -1]; entry=0
+C002: dispatch U13 LOAD R113, [R1 + 0]; producers=[-1]; entry=1
+C002: dispatch U14 IMUL R114, R1, R2; producers=[-1, -1]; entry=2
+C002: dispatch U15 ADD R115, R1, R2; producers=[-1, -1]; entry=3
+C002: dispatch U16 LOAD R116, [R1 + 0]; producers=[-1]; entry=4
+C002: dispatch U17 FMUL F117, F1, F2; producers=[-1, -1]; entry=5
+C003: complete U06 ADD
+C003: complete U08 ADD
+C003: select U12 using {'ALU': 0}
+C003: select U13 using {'LOAD_AGU': 0}
+C003: select U14 using {'IMUL': 0}
+C003: select U15 using {'ALU': 1}
+C003: select U16 using {'LOAD_AGU': 1}
+C003: select U17 using {'FP_MUL': 0}
+C003: issue U12 ADD; completion due C4
+C003: issue U13 LOAD; completion due C8
+C003: issue U14 IMUL; completion due C7
+C003: issue U15 ADD; completion due C4
+C003: issue U16 LOAD; completion due C8
+C003: issue U17 FMUL; completion due C7
+C003: dispatch U18 FADD F118, F1, F2; producers=[-1, -1]; entry=0
+C003: dispatch U19 ADD R119, R1, R2; producers=[-1, -1]; entry=1
+C003: dispatch U20 LOAD R120, [R1 + 0]; producers=[-1]; entry=2
+C003: dispatch U21 IMUL R121, R1, R2; producers=[-1, -1]; entry=3
+C003: dispatch U22 ADD R122, R1, R2; producers=[-1, -1]; entry=4
+C003: dispatch U23 FADD F123, F1, F2; producers=[-1, -1]; entry=5
+C004: complete U05 FADD
+C004: complete U12 ADD
+C004: complete U15 ADD
+C004: select U18 using {'FP_ADD': 0}
+C004: select U19 using {'ALU': 0}
+C004: select U20 using {'LOAD_AGU': 0}
+C004: select U21 using {'IMUL': 0}
+C004: select U22 using {'ALU': 1}
+C004: select U23 using {'FP_ADD': 1}
+C004: issue U18 FADD; completion due C7
+C004: issue U19 ADD; completion due C5
+C004: issue U20 LOAD; completion due C9
+C004: issue U21 IMUL; completion due C8
+C004: issue U22 ADD; completion due C5
+C004: issue U23 FADD; completion due C7
+C005: complete U04 FMUL
+C005: complete U11 FADD
+C005: complete U19 ADD
+C005: complete U22 ADD
+C006: complete U02 LOAD
+C006: complete U03 LOAD
+C006: complete U07 IMUL
+C006: complete U10 FMUL
+C007: complete U09 LOAD
+C007: complete U14 IMUL
+C007: complete U17 FMUL
+C007: complete U18 FADD
+C007: complete U23 FADD
+C008: complete U13 LOAD
+C008: complete U16 LOAD
+C008: complete U21 IMUL
+C009: complete U20 LOAD

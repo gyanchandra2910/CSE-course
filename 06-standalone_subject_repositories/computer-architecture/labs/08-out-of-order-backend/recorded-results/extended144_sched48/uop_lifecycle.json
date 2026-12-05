@@ -1,0 +1,4514 @@
+[
+  {
+    "uop": 0,
+    "instruction": "ADD R20_b0, R1_b0, R2_b0",
+    "op": "ADD",
+    "sources": [
+      "R1_b0",
+      "R2_b0"
+    ],
+    "destination": "R20_b0",
+    "producer_dependencies": [
+      -1,
+      -1
+    ],
+    "scheduler_entry": 0,
+    "required_resources": [
+      "ALU"
+    ],
+    "dispatch_cycle": 0,
+    "operand_ready_cycle": 0,
+    "wakeup_ready_cycle": 0,
+    "source_wakeup_cycles": [
+      0,
+      0
+    ],
+    "selection_cycle": 1,
+    "issue_cycle": 1,
+    "completion_cycle": 2,
+    "latency": 1,
+    "units": {
+      "ALU": 0
+    }
+  },
+  {
+    "uop": 1,
+    "instruction": "ADD R21_b0, R3_b0, R4_b0",
+    "op": "ADD",
+    "sources": [
+      "R3_b0",
+      "R4_b0"
+    ],
+    "destination": "R21_b0",
+    "producer_dependencies": [
+      -1,
+      -1
+    ],
+    "scheduler_entry": 1,
+    "required_resources": [
+      "ALU"
+    ],
+    "dispatch_cycle": 0,
+    "operand_ready_cycle": 0,
+    "wakeup_ready_cycle": 0,
+    "source_wakeup_cycles": [
+      0,
+      0
+    ],
+    "selection_cycle": 1,
+    "issue_cycle": 1,
+    "completion_cycle": 2,
+    "latency": 1,
+    "units": {
+      "ALU": 1
+    }
+  },
+  {
+    "uop": 2,
+    "instruction": "LOAD R10_b0, [R20_b0 + 0]",
+    "op": "LOAD",
+    "sources": [
+      "R20_b0"
+    ],
+    "destination": "R10_b0",
+    "producer_dependencies": [
+      0
+    ],
+    "scheduler_entry": 2,
+    "required_resources": [
+      "LOAD_AGU"
+    ],
+    "dispatch_cycle": 0,
+    "operand_ready_cycle": 2,
+    "wakeup_ready_cycle": 2,
+    "source_wakeup_cycles": [
+      2
+    ],
+    "selection_cycle": 2,
+    "issue_cycle": 2,
+    "completion_cycle": 7,
+    "latency": 5,
+    "units": {
+      "LOAD_AGU": 0
+    }
+  },
+  {
+    "uop": 3,
+    "instruction": "LOAD R11_b0, [R21_b0 + 0]",
+    "op": "LOAD",
+    "sources": [
+      "R21_b0"
+    ],
+    "destination": "R11_b0",
+    "producer_dependencies": [
+      1
+    ],
+    "scheduler_entry": 3,
+    "required_resources": [
+      "LOAD_AGU"
+    ],
+    "dispatch_cycle": 0,
+    "operand_ready_cycle": 2,
+    "wakeup_ready_cycle": 2,
+    "source_wakeup_cycles": [
+      2
+    ],
+    "selection_cycle": 2,
+    "issue_cycle": 2,
+    "completion_cycle": 7,
+    "latency": 5,
+    "units": {
+      "LOAD_AGU": 1
+    }
+  },
+  {
+    "uop": 4,
+    "instruction": "FMUL F10_b0, F2_b0, F3_b0",
+    "op": "FMUL",
+    "sources": [
+      "F2_b0",
+      "F3_b0"
+    ],
+    "destination": "F10_b0",
+    "producer_dependencies": [
+      -1,
+      -1
+    ],
+    "scheduler_entry": 4,
+    "required_resources": [
+      "FP_MUL"
+    ],
+    "dispatch_cycle": 0,
+    "operand_ready_cycle": 0,
+    "wakeup_ready_cycle": 0,
+    "source_wakeup_cycles": [
+      0,
+      0
+    ],
+    "selection_cycle": 1,
+    "issue_cycle": 1,
+    "completion_cycle": 5,
+    "latency": 4,
+    "units": {
+      "FP_MUL": 0
+    }
+  },
+  {
+    "uop": 5,
+    "instruction": "FADD F11_b0, F4_b0, F5_b0",
+    "op": "FADD",
+    "sources": [
+      "F4_b0",
+      "F5_b0"
+    ],
+    "destination": "F11_b0",
+    "producer_dependencies": [
+      -1,
+      -1
+    ],
+    "scheduler_entry": 5,
+    "required_resources": [
+      "FP_ADD"
+    ],
+    "dispatch_cycle": 0,
+    "operand_ready_cycle": 0,
+    "wakeup_ready_cycle": 0,
+    "source_wakeup_cycles": [
+      0,
+      0
+    ],
+    "selection_cycle": 1,
+    "issue_cycle": 1,
+    "completion_cycle": 4,
+    "latency": 3,
+    "units": {
+      "FP_ADD": 0
+    }
+  },
+  {
+    "uop": 6,
+    "instruction": "ADD R22_b0, R20_b0, R6_b0",
+    "op": "ADD",
+    "sources": [
+      "R20_b0",
+      "R6_b0"
+    ],
+    "destination": "R22_b0",
+    "producer_dependencies": [
+      0,
+      -1
+    ],
+    "scheduler_entry": 0,
+    "required_resources": [
+      "ALU"
+    ],
+    "dispatch_cycle": 1,
+    "operand_ready_cycle": 2,
+    "wakeup_ready_cycle": 2,
+    "source_wakeup_cycles": [
+      2,
+      1
+    ],
+    "selection_cycle": 2,
+    "issue_cycle": 2,
+    "completion_cycle": 3,
+    "latency": 1,
+    "units": {
+      "ALU": 0
+    }
+  },
+  {
+    "uop": 7,
+    "instruction": "IMUL R23_b0, R22_b0, R7_b0",
+    "op": "IMUL",
+    "sources": [
+      "R22_b0",
+      "R7_b0"
+    ],
+    "destination": "R23_b0",
+    "producer_dependencies": [
+      6,
+      -1
+    ],
+    "scheduler_entry": 1,
+    "required_resources": [
+      "IMUL"
+    ],
+    "dispatch_cycle": 1,
+    "operand_ready_cycle": 3,
+    "wakeup_ready_cycle": 3,
+    "source_wakeup_cycles": [
+      3,
+      1
+    ],
+    "selection_cycle": 3,
+    "issue_cycle": 3,
+    "completion_cycle": 7,
+    "latency": 4,
+    "units": {
+      "IMUL": 0
+    }
+  },
+  {
+    "uop": 8,
+    "instruction": "ADD R24_b0, R8_b0, R9_b0",
+    "op": "ADD",
+    "sources": [
+      "R8_b0",
+      "R9_b0"
+    ],
+    "destination": "R24_b0",
+    "producer_dependencies": [
+      -1,
+      -1
+    ],
+    "scheduler_entry": 4,
+    "required_resources": [
+      "ALU"
+    ],
+    "dispatch_cycle": 1,
+    "operand_ready_cycle": 1,
+    "wakeup_ready_cycle": 1,
+    "source_wakeup_cycles": [
+      1,
+      1
+    ],
+    "selection_cycle": 2,
+    "issue_cycle": 2,
+    "completion_cycle": 3,
+    "latency": 1,
+    "units": {
+      "ALU": 1
+    }
+  },
+  {
+    "uop": 9,
+    "instruction": "LOAD R12_b0, [R24_b0 + 0]",
+    "op": "LOAD",
+    "sources": [
+      "R24_b0"
+    ],
+    "destination": "R12_b0",
+    "producer_dependencies": [
+      8
+    ],
+    "scheduler_entry": 5,
+    "required_resources": [
+      "LOAD_AGU"
+    ],
+    "dispatch_cycle": 1,
+    "operand_ready_cycle": 3,
+    "wakeup_ready_cycle": 3,
+    "source_wakeup_cycles": [
+      3
+    ],
+    "selection_cycle": 3,
+    "issue_cycle": 3,
+    "completion_cycle": 8,
+    "latency": 5,
+    "units": {
+      "LOAD_AGU": 0
+    }
+  },
+  {
+    "uop": 10,
+    "instruction": "FMUL F12_b0, F10_b0, F6_b0",
+    "op": "FMUL",
+    "sources": [
+      "F10_b0",
+      "F6_b0"
+    ],
+    "destination": "F12_b0",
+    "producer_dependencies": [
+      4,
+      -1
+    ],
+    "scheduler_entry": 6,
+    "required_resources": [
+      "FP_MUL"
+    ],
+    "dispatch_cycle": 1,
+    "operand_ready_cycle": 5,
+    "wakeup_ready_cycle": 5,
+    "source_wakeup_cycles": [
+      5,
+      1
+    ],
+    "selection_cycle": 5,
+    "issue_cycle": 5,
+    "completion_cycle": 9,
+    "latency": 4,
+    "units": {
+      "FP_MUL": 0
+    }
+  },
+  {
+    "uop": 11,
+    "instruction": "FADD F13_b0, F11_b0, F7_b0",
+    "op": "FADD",
+    "sources": [
+      "F11_b0",
+      "F7_b0"
+    ],
+    "destination": "F13_b0",
+    "producer_dependencies": [
+      5,
+      -1
+    ],
+    "scheduler_entry": 7,
+    "required_resources": [
+      "FP_ADD"
+    ],
+    "dispatch_cycle": 1,
+    "operand_ready_cycle": 4,
+    "wakeup_ready_cycle": 4,
+    "source_wakeup_cycles": [
+      4,
+      1
+    ],
+    "selection_cycle": 4,
+    "issue_cycle": 4,
+    "completion_cycle": 7,
+    "latency": 3,
+    "units": {
+      "FP_ADD": 0
+    }
+  },
+  {
+    "uop": 12,
+    "instruction": "ADD R25_b0, R22_b0, R26_b0",
+    "op": "ADD",
+    "sources": [
+      "R22_b0",
+      "R26_b0"
+    ],
+    "destination": "R25_b0",
+    "producer_dependencies": [
+      6,
+      -1
+    ],
+    "scheduler_entry": 0,
+    "required_resources": [
+      "ALU"
+    ],
+    "dispatch_cycle": 2,
+    "operand_ready_cycle": 3,
+    "wakeup_ready_cycle": 3,
+    "source_wakeup_cycles": [
+      3,
+      2
+    ],
+    "selection_cycle": 3,
+    "issue_cycle": 3,
+    "completion_cycle": 4,
+    "latency": 1,
+    "units": {
+      "ALU": 0
+    }
+  },
+  {
+    "uop": 13,
+    "instruction": "LOAD R14_b0, [R25_b0 + 0]",
+    "op": "LOAD",
+    "sources": [
+      "R25_b0"
+    ],
+    "destination": "R14_b0",
+    "producer_dependencies": [
+      12
+    ],
+    "scheduler_entry": 2,
+    "required_resources": [
+      "LOAD_AGU"
+    ],
+    "dispatch_cycle": 2,
+    "operand_ready_cycle": 4,
+    "wakeup_ready_cycle": 4,
+    "source_wakeup_cycles": [
+      4
+    ],
+    "selection_cycle": 4,
+    "issue_cycle": 4,
+    "completion_cycle": 9,
+    "latency": 5,
+    "units": {
+      "LOAD_AGU": 0
+    }
+  },
+  {
+    "uop": 14,
+    "instruction": "IMUL R27_b0, R25_b0, R28_b0",
+    "op": "IMUL",
+    "sources": [
+      "R25_b0",
+      "R28_b0"
+    ],
+    "destination": "R27_b0",
+    "producer_dependencies": [
+      12,
+      -1
+    ],
+    "scheduler_entry": 3,
+    "required_resources": [
+      "IMUL"
+    ],
+    "dispatch_cycle": 2,
+    "operand_ready_cycle": 4,
+    "wakeup_ready_cycle": 4,
+    "source_wakeup_cycles": [
+      4,
+      2
+    ],
+    "selection_cycle": 4,
+    "issue_cycle": 4,
+    "completion_cycle": 8,
+    "latency": 4,
+    "units": {
+      "IMUL": 0
+    }
+  },
+  {
+    "uop": 15,
+    "instruction": "ADD R29_b0, R27_b0, R30_b0",
+    "op": "ADD",
+    "sources": [
+      "R27_b0",
+      "R30_b0"
+    ],
+    "destination": "R29_b0",
+    "producer_dependencies": [
+      14,
+      -1
+    ],
+    "scheduler_entry": 4,
+    "required_resources": [
+      "ALU"
+    ],
+    "dispatch_cycle": 2,
+    "operand_ready_cycle": 8,
+    "wakeup_ready_cycle": 8,
+    "source_wakeup_cycles": [
+      8,
+      2
+    ],
+    "selection_cycle": 8,
+    "issue_cycle": 8,
+    "completion_cycle": 9,
+    "latency": 1,
+    "units": {
+      "ALU": 0
+    }
+  },
+  {
+    "uop": 16,
+    "instruction": "LOAD R15_b0, [R29_b0 + 0]",
+    "op": "LOAD",
+    "sources": [
+      "R29_b0"
+    ],
+    "destination": "R15_b0",
+    "producer_dependencies": [
+      15
+    ],
+    "scheduler_entry": 8,
+    "required_resources": [
+      "LOAD_AGU"
+    ],
+    "dispatch_cycle": 2,
+    "operand_ready_cycle": 9,
+    "wakeup_ready_cycle": 9,
+    "source_wakeup_cycles": [
+      9
+    ],
+    "selection_cycle": 9,
+    "issue_cycle": 9,
+    "completion_cycle": 14,
+    "latency": 5,
+    "units": {
+      "LOAD_AGU": 0
+    }
+  },
+  {
+    "uop": 17,
+    "instruction": "FMUL F14_b0, F12_b0, F8_b0",
+    "op": "FMUL",
+    "sources": [
+      "F12_b0",
+      "F8_b0"
+    ],
+    "destination": "F14_b0",
+    "producer_dependencies": [
+      10,
+      -1
+    ],
+    "scheduler_entry": 9,
+    "required_resources": [
+      "FP_MUL"
+    ],
+    "dispatch_cycle": 2,
+    "operand_ready_cycle": 9,
+    "wakeup_ready_cycle": 9,
+    "source_wakeup_cycles": [
+      9,
+      2
+    ],
+    "selection_cycle": 9,
+    "issue_cycle": 9,
+    "completion_cycle": 13,
+    "latency": 4,
+    "units": {
+      "FP_MUL": 0
+    }
+  },
+  {
+    "uop": 18,
+    "instruction": "FADD F15_b0, F13_b0, F9_b0",
+    "op": "FADD",
+    "sources": [
+      "F13_b0",
+      "F9_b0"
+    ],
+    "destination": "F15_b0",
+    "producer_dependencies": [
+      11,
+      -1
+    ],
+    "scheduler_entry": 0,
+    "required_resources": [
+      "FP_ADD"
+    ],
+    "dispatch_cycle": 3,
+    "operand_ready_cycle": 7,
+    "wakeup_ready_cycle": 7,
+    "source_wakeup_cycles": [
+      7,
+      3
+    ],
+    "selection_cycle": 7,
+    "issue_cycle": 7,
+    "completion_cycle": 10,
+    "latency": 3,
+    "units": {
+      "FP_ADD": 0
+    }
+  },
+  {
+    "uop": 19,
+    "instruction": "ADD R31_b0, R15_b0, R32_b0",
+    "op": "ADD",
+    "sources": [
+      "R15_b0",
+      "R32_b0"
+    ],
+    "destination": "R31_b0",
+    "producer_dependencies": [
+      16,
+      -1
+    ],
+    "scheduler_entry": 1,
+    "required_resources": [
+      "ALU"
+    ],
+    "dispatch_cycle": 3,
+    "operand_ready_cycle": 14,
+    "wakeup_ready_cycle": 14,
+    "source_wakeup_cycles": [
+      14,
+      3
+    ],
+    "selection_cycle": 14,
+    "issue_cycle": 14,
+    "completion_cycle": 15,
+    "latency": 1,
+    "units": {
+      "ALU": 0
+    }
+  },
+  {
+    "uop": 20,
+    "instruction": "LOAD R16_b0, [R31_b0 + 0]",
+    "op": "LOAD",
+    "sources": [
+      "R31_b0"
+    ],
+    "destination": "R16_b0",
+    "producer_dependencies": [
+      19
+    ],
+    "scheduler_entry": 5,
+    "required_resources": [
+      "LOAD_AGU"
+    ],
+    "dispatch_cycle": 3,
+    "operand_ready_cycle": 15,
+    "wakeup_ready_cycle": 15,
+    "source_wakeup_cycles": [
+      15
+    ],
+    "selection_cycle": 15,
+    "issue_cycle": 15,
+    "completion_cycle": 20,
+    "latency": 5,
+    "units": {
+      "LOAD_AGU": 0
+    }
+  },
+  {
+    "uop": 21,
+    "instruction": "IMUL R33_b0, R31_b0, R34_b0",
+    "op": "IMUL",
+    "sources": [
+      "R31_b0",
+      "R34_b0"
+    ],
+    "destination": "R33_b0",
+    "producer_dependencies": [
+      19,
+      -1
+    ],
+    "scheduler_entry": 10,
+    "required_resources": [
+      "IMUL"
+    ],
+    "dispatch_cycle": 3,
+    "operand_ready_cycle": 15,
+    "wakeup_ready_cycle": 15,
+    "source_wakeup_cycles": [
+      15,
+      3
+    ],
+    "selection_cycle": 15,
+    "issue_cycle": 15,
+    "completion_cycle": 19,
+    "latency": 4,
+    "units": {
+      "IMUL": 0
+    }
+  },
+  {
+    "uop": 22,
+    "instruction": "ADD R35_b0, R33_b0, R36_b0",
+    "op": "ADD",
+    "sources": [
+      "R33_b0",
+      "R36_b0"
+    ],
+    "destination": "R35_b0",
+    "producer_dependencies": [
+      21,
+      -1
+    ],
+    "scheduler_entry": 11,
+    "required_resources": [
+      "ALU"
+    ],
+    "dispatch_cycle": 3,
+    "operand_ready_cycle": 19,
+    "wakeup_ready_cycle": 19,
+    "source_wakeup_cycles": [
+      19,
+      3
+    ],
+    "selection_cycle": 19,
+    "issue_cycle": 19,
+    "completion_cycle": 20,
+    "latency": 1,
+    "units": {
+      "ALU": 0
+    }
+  },
+  {
+    "uop": 23,
+    "instruction": "FADD F16_b0, F14_b0, F15_b0",
+    "op": "FADD",
+    "sources": [
+      "F14_b0",
+      "F15_b0"
+    ],
+    "destination": "F16_b0",
+    "producer_dependencies": [
+      17,
+      18
+    ],
+    "scheduler_entry": 12,
+    "required_resources": [
+      "FP_ADD"
+    ],
+    "dispatch_cycle": 3,
+    "operand_ready_cycle": 13,
+    "wakeup_ready_cycle": 13,
+    "source_wakeup_cycles": [
+      13,
+      10
+    ],
+    "selection_cycle": 13,
+    "issue_cycle": 13,
+    "completion_cycle": 16,
+    "latency": 3,
+    "units": {
+      "FP_ADD": 0
+    }
+  },
+  {
+    "uop": 24,
+    "instruction": "LOAD R17_b0, [R35_b0 + 0]",
+    "op": "LOAD",
+    "sources": [
+      "R35_b0"
+    ],
+    "destination": "R17_b0",
+    "producer_dependencies": [
+      22
+    ],
+    "scheduler_entry": 2,
+    "required_resources": [
+      "LOAD_AGU"
+    ],
+    "dispatch_cycle": 4,
+    "operand_ready_cycle": 20,
+    "wakeup_ready_cycle": 20,
+    "source_wakeup_cycles": [
+      20
+    ],
+    "selection_cycle": 20,
+    "issue_cycle": 20,
+    "completion_cycle": 25,
+    "latency": 5,
+    "units": {
+      "LOAD_AGU": 0
+    }
+  },
+  {
+    "uop": 25,
+    "instruction": "FMUL F17_b0, F16_b0, F10_b0",
+    "op": "FMUL",
+    "sources": [
+      "F16_b0",
+      "F10_b0"
+    ],
+    "destination": "F17_b0",
+    "producer_dependencies": [
+      23,
+      4
+    ],
+    "scheduler_entry": 3,
+    "required_resources": [
+      "FP_MUL"
+    ],
+    "dispatch_cycle": 4,
+    "operand_ready_cycle": 16,
+    "wakeup_ready_cycle": 16,
+    "source_wakeup_cycles": [
+      16,
+      5
+    ],
+    "selection_cycle": 16,
+    "issue_cycle": 16,
+    "completion_cycle": 20,
+    "latency": 4,
+    "units": {
+      "FP_MUL": 0
+    }
+  },
+  {
+    "uop": 26,
+    "instruction": "ADD R37_b0, R35_b0, R38_b0",
+    "op": "ADD",
+    "sources": [
+      "R35_b0",
+      "R38_b0"
+    ],
+    "destination": "R37_b0",
+    "producer_dependencies": [
+      22,
+      -1
+    ],
+    "scheduler_entry": 7,
+    "required_resources": [
+      "ALU"
+    ],
+    "dispatch_cycle": 4,
+    "operand_ready_cycle": 20,
+    "wakeup_ready_cycle": 20,
+    "source_wakeup_cycles": [
+      20,
+      4
+    ],
+    "selection_cycle": 20,
+    "issue_cycle": 20,
+    "completion_cycle": 21,
+    "latency": 1,
+    "units": {
+      "ALU": 0
+    }
+  },
+  {
+    "uop": 27,
+    "instruction": "LOAD R18_b0, [R37_b0 + 0]",
+    "op": "LOAD",
+    "sources": [
+      "R37_b0"
+    ],
+    "destination": "R18_b0",
+    "producer_dependencies": [
+      26
+    ],
+    "scheduler_entry": 13,
+    "required_resources": [
+      "LOAD_AGU"
+    ],
+    "dispatch_cycle": 4,
+    "operand_ready_cycle": 21,
+    "wakeup_ready_cycle": 21,
+    "source_wakeup_cycles": [
+      21
+    ],
+    "selection_cycle": 21,
+    "issue_cycle": 21,
+    "completion_cycle": 26,
+    "latency": 5,
+    "units": {
+      "LOAD_AGU": 0
+    }
+  },
+  {
+    "uop": 28,
+    "instruction": "FADD F18_b0, F17_b0, F11_b0",
+    "op": "FADD",
+    "sources": [
+      "F17_b0",
+      "F11_b0"
+    ],
+    "destination": "F18_b0",
+    "producer_dependencies": [
+      25,
+      5
+    ],
+    "scheduler_entry": 14,
+    "required_resources": [
+      "FP_ADD"
+    ],
+    "dispatch_cycle": 4,
+    "operand_ready_cycle": 20,
+    "wakeup_ready_cycle": 20,
+    "source_wakeup_cycles": [
+      20,
+      4
+    ],
+    "selection_cycle": 20,
+    "issue_cycle": 20,
+    "completion_cycle": 23,
+    "latency": 3,
+    "units": {
+      "FP_ADD": 0
+    }
+  },
+  {
+    "uop": 29,
+    "instruction": "IMUL R39_b0, R37_b0, R40_b0",
+    "op": "IMUL",
+    "sources": [
+      "R37_b0",
+      "R40_b0"
+    ],
+    "destination": "R39_b0",
+    "producer_dependencies": [
+      26,
+      -1
+    ],
+    "scheduler_entry": 15,
+    "required_resources": [
+      "IMUL"
+    ],
+    "dispatch_cycle": 4,
+    "operand_ready_cycle": 21,
+    "wakeup_ready_cycle": 21,
+    "source_wakeup_cycles": [
+      21,
+      4
+    ],
+    "selection_cycle": 21,
+    "issue_cycle": 21,
+    "completion_cycle": 25,
+    "latency": 4,
+    "units": {
+      "IMUL": 0
+    }
+  },
+  {
+    "uop": 30,
+    "instruction": "ADD R41_b0, R39_b0, R42_b0",
+    "op": "ADD",
+    "sources": [
+      "R39_b0",
+      "R42_b0"
+    ],
+    "destination": "R41_b0",
+    "producer_dependencies": [
+      29,
+      -1
+    ],
+    "scheduler_entry": 6,
+    "required_resources": [
+      "ALU"
+    ],
+    "dispatch_cycle": 5,
+    "operand_ready_cycle": 25,
+    "wakeup_ready_cycle": 25,
+    "source_wakeup_cycles": [
+      25,
+      5
+    ],
+    "selection_cycle": 25,
+    "issue_cycle": 25,
+    "completion_cycle": 26,
+    "latency": 1,
+    "units": {
+      "ALU": 0
+    }
+  },
+  {
+    "uop": 31,
+    "instruction": "STORE [R41_b0 + 0], R18_b0",
+    "op": "STORE",
+    "sources": [
+      "R41_b0",
+      "R18_b0"
+    ],
+    "destination": "",
+    "producer_dependencies": [
+      30,
+      27
+    ],
+    "scheduler_entry": 16,
+    "required_resources": [
+      "STORE_ADDR",
+      "STORE_DATA"
+    ],
+    "dispatch_cycle": 5,
+    "operand_ready_cycle": 26,
+    "wakeup_ready_cycle": 26,
+    "source_wakeup_cycles": [
+      26,
+      26
+    ],
+    "selection_cycle": 26,
+    "issue_cycle": 26,
+    "completion_cycle": 27,
+    "latency": 1,
+    "units": {
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0
+    }
+  },
+  {
+    "uop": 32,
+    "instruction": "ADD R43_b0, R20_b0, R44_b0",
+    "op": "ADD",
+    "sources": [
+      "R20_b0",
+      "R44_b0"
+    ],
+    "destination": "R43_b0",
+    "producer_dependencies": [
+      0,
+      -1
+    ],
+    "scheduler_entry": 17,
+    "required_resources": [
+      "ALU"
+    ],
+    "dispatch_cycle": 5,
+    "operand_ready_cycle": 5,
+    "wakeup_ready_cycle": 5,
+    "source_wakeup_cycles": [
+      5,
+      5
+    ],
+    "selection_cycle": 6,
+    "issue_cycle": 6,
+    "completion_cycle": 7,
+    "latency": 1,
+    "units": {
+      "ALU": 0
+    }
+  },
+  {
+    "uop": 33,
+    "instruction": "ADD R45_b0, R24_b0, R46_b0",
+    "op": "ADD",
+    "sources": [
+      "R24_b0",
+      "R46_b0"
+    ],
+    "destination": "R45_b0",
+    "producer_dependencies": [
+      8,
+      -1
+    ],
+    "scheduler_entry": 18,
+    "required_resources": [
+      "ALU"
+    ],
+    "dispatch_cycle": 5,
+    "operand_ready_cycle": 5,
+    "wakeup_ready_cycle": 5,
+    "source_wakeup_cycles": [
+      5,
+      5
+    ],
+    "selection_cycle": 6,
+    "issue_cycle": 6,
+    "completion_cycle": 7,
+    "latency": 1,
+    "units": {
+      "ALU": 1
+    }
+  },
+  {
+    "uop": 34,
+    "instruction": "LOAD R19_b0, [R43_b0 + 0]",
+    "op": "LOAD",
+    "sources": [
+      "R43_b0"
+    ],
+    "destination": "R19_b0",
+    "producer_dependencies": [
+      32
+    ],
+    "scheduler_entry": 19,
+    "required_resources": [
+      "LOAD_AGU"
+    ],
+    "dispatch_cycle": 5,
+    "operand_ready_cycle": 7,
+    "wakeup_ready_cycle": 7,
+    "source_wakeup_cycles": [
+      7
+    ],
+    "selection_cycle": 7,
+    "issue_cycle": 7,
+    "completion_cycle": 12,
+    "latency": 5,
+    "units": {
+      "LOAD_AGU": 0
+    }
+  },
+  {
+    "uop": 35,
+    "instruction": "LOAD R20_b0, [R45_b0 + 0]",
+    "op": "LOAD",
+    "sources": [
+      "R45_b0"
+    ],
+    "destination": "R20_b0",
+    "producer_dependencies": [
+      33
+    ],
+    "scheduler_entry": 20,
+    "required_resources": [
+      "LOAD_AGU"
+    ],
+    "dispatch_cycle": 5,
+    "operand_ready_cycle": 7,
+    "wakeup_ready_cycle": 7,
+    "source_wakeup_cycles": [
+      7
+    ],
+    "selection_cycle": 7,
+    "issue_cycle": 7,
+    "completion_cycle": 12,
+    "latency": 5,
+    "units": {
+      "LOAD_AGU": 1
+    }
+  },
+  {
+    "uop": 36,
+    "instruction": "FMUL F19_b0, F18_b0, F12_b0",
+    "op": "FMUL",
+    "sources": [
+      "F18_b0",
+      "F12_b0"
+    ],
+    "destination": "F19_b0",
+    "producer_dependencies": [
+      28,
+      10
+    ],
+    "scheduler_entry": 17,
+    "required_resources": [
+      "FP_MUL"
+    ],
+    "dispatch_cycle": 6,
+    "operand_ready_cycle": 23,
+    "wakeup_ready_cycle": 23,
+    "source_wakeup_cycles": [
+      23,
+      9
+    ],
+    "selection_cycle": 23,
+    "issue_cycle": 23,
+    "completion_cycle": 27,
+    "latency": 4,
+    "units": {
+      "FP_MUL": 0
+    }
+  },
+  {
+    "uop": 37,
+    "instruction": "FADD F20_b0, F19_b0, F16_b0",
+    "op": "FADD",
+    "sources": [
+      "F19_b0",
+      "F16_b0"
+    ],
+    "destination": "F20_b0",
+    "producer_dependencies": [
+      36,
+      23
+    ],
+    "scheduler_entry": 18,
+    "required_resources": [
+      "FP_ADD"
+    ],
+    "dispatch_cycle": 6,
+    "operand_ready_cycle": 27,
+    "wakeup_ready_cycle": 27,
+    "source_wakeup_cycles": [
+      27,
+      16
+    ],
+    "selection_cycle": 27,
+    "issue_cycle": 27,
+    "completion_cycle": 30,
+    "latency": 3,
+    "units": {
+      "FP_ADD": 0
+    }
+  },
+  {
+    "uop": 38,
+    "instruction": "ADD R47_b0, R43_b0, R48_b0",
+    "op": "ADD",
+    "sources": [
+      "R43_b0",
+      "R48_b0"
+    ],
+    "destination": "R47_b0",
+    "producer_dependencies": [
+      32,
+      -1
+    ],
+    "scheduler_entry": 21,
+    "required_resources": [
+      "ALU"
+    ],
+    "dispatch_cycle": 6,
+    "operand_ready_cycle": 7,
+    "wakeup_ready_cycle": 7,
+    "source_wakeup_cycles": [
+      7,
+      6
+    ],
+    "selection_cycle": 7,
+    "issue_cycle": 7,
+    "completion_cycle": 8,
+    "latency": 1,
+    "units": {
+      "ALU": 0
+    }
+  },
+  {
+    "uop": 39,
+    "instruction": "IMUL R49_b0, R47_b0, R50_b0",
+    "op": "IMUL",
+    "sources": [
+      "R47_b0",
+      "R50_b0"
+    ],
+    "destination": "R49_b0",
+    "producer_dependencies": [
+      38,
+      -1
+    ],
+    "scheduler_entry": 22,
+    "required_resources": [
+      "IMUL"
+    ],
+    "dispatch_cycle": 6,
+    "operand_ready_cycle": 8,
+    "wakeup_ready_cycle": 8,
+    "source_wakeup_cycles": [
+      8,
+      6
+    ],
+    "selection_cycle": 8,
+    "issue_cycle": 8,
+    "completion_cycle": 12,
+    "latency": 4,
+    "units": {
+      "IMUL": 0
+    }
+  },
+  {
+    "uop": 40,
+    "instruction": "LOAD R21_b0, [R49_b0 + 0]",
+    "op": "LOAD",
+    "sources": [
+      "R49_b0"
+    ],
+    "destination": "R21_b0",
+    "producer_dependencies": [
+      39
+    ],
+    "scheduler_entry": 23,
+    "required_resources": [
+      "LOAD_AGU"
+    ],
+    "dispatch_cycle": 6,
+    "operand_ready_cycle": 12,
+    "wakeup_ready_cycle": 12,
+    "source_wakeup_cycles": [
+      12
+    ],
+    "selection_cycle": 12,
+    "issue_cycle": 12,
+    "completion_cycle": 17,
+    "latency": 5,
+    "units": {
+      "LOAD_AGU": 0
+    }
+  },
+  {
+    "uop": 41,
+    "instruction": "FADD F21_b0, F20_b0, F17_b0",
+    "op": "FADD",
+    "sources": [
+      "F20_b0",
+      "F17_b0"
+    ],
+    "destination": "F21_b0",
+    "producer_dependencies": [
+      37,
+      25
+    ],
+    "scheduler_entry": 24,
+    "required_resources": [
+      "FP_ADD"
+    ],
+    "dispatch_cycle": 6,
+    "operand_ready_cycle": 30,
+    "wakeup_ready_cycle": 30,
+    "source_wakeup_cycles": [
+      30,
+      20
+    ],
+    "selection_cycle": 30,
+    "issue_cycle": 30,
+    "completion_cycle": 33,
+    "latency": 3,
+    "units": {
+      "FP_ADD": 0
+    }
+  },
+  {
+    "uop": 42,
+    "instruction": "ADD R51_b0, R49_b0, R52_b0",
+    "op": "ADD",
+    "sources": [
+      "R49_b0",
+      "R52_b0"
+    ],
+    "destination": "R51_b0",
+    "producer_dependencies": [
+      39,
+      -1
+    ],
+    "scheduler_entry": 0,
+    "required_resources": [
+      "ALU"
+    ],
+    "dispatch_cycle": 7,
+    "operand_ready_cycle": 12,
+    "wakeup_ready_cycle": 12,
+    "source_wakeup_cycles": [
+      12,
+      7
+    ],
+    "selection_cycle": 12,
+    "issue_cycle": 12,
+    "completion_cycle": 13,
+    "latency": 1,
+    "units": {
+      "ALU": 0
+    }
+  },
+  {
+    "uop": 43,
+    "instruction": "LOAD R22_b0, [R51_b0 + 0]",
+    "op": "LOAD",
+    "sources": [
+      "R51_b0"
+    ],
+    "destination": "R22_b0",
+    "producer_dependencies": [
+      42
+    ],
+    "scheduler_entry": 19,
+    "required_resources": [
+      "LOAD_AGU"
+    ],
+    "dispatch_cycle": 7,
+    "operand_ready_cycle": 13,
+    "wakeup_ready_cycle": 13,
+    "source_wakeup_cycles": [
+      13
+    ],
+    "selection_cycle": 13,
+    "issue_cycle": 13,
+    "completion_cycle": 18,
+    "latency": 5,
+    "units": {
+      "LOAD_AGU": 0
+    }
+  },
+  {
+    "uop": 44,
+    "instruction": "FMUL F22_b0, F21_b0, F19_b0",
+    "op": "FMUL",
+    "sources": [
+      "F21_b0",
+      "F19_b0"
+    ],
+    "destination": "F22_b0",
+    "producer_dependencies": [
+      41,
+      36
+    ],
+    "scheduler_entry": 20,
+    "required_resources": [
+      "FP_MUL"
+    ],
+    "dispatch_cycle": 7,
+    "operand_ready_cycle": 33,
+    "wakeup_ready_cycle": 33,
+    "source_wakeup_cycles": [
+      33,
+      27
+    ],
+    "selection_cycle": 33,
+    "issue_cycle": 33,
+    "completion_cycle": 37,
+    "latency": 4,
+    "units": {
+      "FP_MUL": 0
+    }
+  },
+  {
+    "uop": 45,
+    "instruction": "ADD R53_b0, R51_b0, R54_b0",
+    "op": "ADD",
+    "sources": [
+      "R51_b0",
+      "R54_b0"
+    ],
+    "destination": "R53_b0",
+    "producer_dependencies": [
+      42,
+      -1
+    ],
+    "scheduler_entry": 21,
+    "required_resources": [
+      "ALU"
+    ],
+    "dispatch_cycle": 7,
+    "operand_ready_cycle": 13,
+    "wakeup_ready_cycle": 13,
+    "source_wakeup_cycles": [
+      13,
+      7
+    ],
+    "selection_cycle": 13,
+    "issue_cycle": 13,
+    "completion_cycle": 14,
+    "latency": 1,
+    "units": {
+      "ALU": 0
+    }
+  },
+  {
+    "uop": 46,
+    "instruction": "STORE [R53_b0 + 0], R22_b0",
+    "op": "STORE",
+    "sources": [
+      "R53_b0",
+      "R22_b0"
+    ],
+    "destination": "",
+    "producer_dependencies": [
+      45,
+      43
+    ],
+    "scheduler_entry": 25,
+    "required_resources": [
+      "STORE_ADDR",
+      "STORE_DATA"
+    ],
+    "dispatch_cycle": 7,
+    "operand_ready_cycle": 18,
+    "wakeup_ready_cycle": 18,
+    "source_wakeup_cycles": [
+      14,
+      18
+    ],
+    "selection_cycle": 18,
+    "issue_cycle": 18,
+    "completion_cycle": 19,
+    "latency": 1,
+    "units": {
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0
+    }
+  },
+  {
+    "uop": 47,
+    "instruction": "ADD R55_b0, R55_b0, R56_b0",
+    "op": "ADD",
+    "sources": [
+      "R55_b0",
+      "R56_b0"
+    ],
+    "destination": "R55_b0",
+    "producer_dependencies": [
+      -1,
+      -1
+    ],
+    "scheduler_entry": 26,
+    "required_resources": [
+      "ALU"
+    ],
+    "dispatch_cycle": 7,
+    "operand_ready_cycle": 7,
+    "wakeup_ready_cycle": 7,
+    "source_wakeup_cycles": [
+      7,
+      7
+    ],
+    "selection_cycle": 8,
+    "issue_cycle": 8,
+    "completion_cycle": 9,
+    "latency": 1,
+    "units": {
+      "ALU": 1
+    }
+  },
+  {
+    "uop": 48,
+    "instruction": "ADD R20_b1, R1_b1, R2_b1",
+    "op": "ADD",
+    "sources": [
+      "R1_b1",
+      "R2_b1"
+    ],
+    "destination": "R20_b1",
+    "producer_dependencies": [
+      -1,
+      -1
+    ],
+    "scheduler_entry": 4,
+    "required_resources": [
+      "ALU"
+    ],
+    "dispatch_cycle": 8,
+    "operand_ready_cycle": 8,
+    "wakeup_ready_cycle": 8,
+    "source_wakeup_cycles": [
+      8,
+      8
+    ],
+    "selection_cycle": 9,
+    "issue_cycle": 9,
+    "completion_cycle": 10,
+    "latency": 1,
+    "units": {
+      "ALU": 0
+    }
+  },
+  {
+    "uop": 49,
+    "instruction": "ADD R21_b1, R3_b1, R4_b1",
+    "op": "ADD",
+    "sources": [
+      "R3_b1",
+      "R4_b1"
+    ],
+    "destination": "R21_b1",
+    "producer_dependencies": [
+      -1,
+      -1
+    ],
+    "scheduler_entry": 22,
+    "required_resources": [
+      "ALU"
+    ],
+    "dispatch_cycle": 8,
+    "operand_ready_cycle": 8,
+    "wakeup_ready_cycle": 8,
+    "source_wakeup_cycles": [
+      8,
+      8
+    ],
+    "selection_cycle": 9,
+    "issue_cycle": 9,
+    "completion_cycle": 10,
+    "latency": 1,
+    "units": {
+      "ALU": 1
+    }
+  },
+  {
+    "uop": 50,
+    "instruction": "LOAD R10_b1, [R20_b1 + 0]",
+    "op": "LOAD",
+    "sources": [
+      "R20_b1"
+    ],
+    "destination": "R10_b1",
+    "producer_dependencies": [
+      48
+    ],
+    "scheduler_entry": 26,
+    "required_resources": [
+      "LOAD_AGU"
+    ],
+    "dispatch_cycle": 8,
+    "operand_ready_cycle": 10,
+    "wakeup_ready_cycle": 10,
+    "source_wakeup_cycles": [
+      10
+    ],
+    "selection_cycle": 10,
+    "issue_cycle": 10,
+    "completion_cycle": 15,
+    "latency": 5,
+    "units": {
+      "LOAD_AGU": 0
+    }
+  },
+  {
+    "uop": 51,
+    "instruction": "LOAD R11_b1, [R21_b1 + 0]",
+    "op": "LOAD",
+    "sources": [
+      "R21_b1"
+    ],
+    "destination": "R11_b1",
+    "producer_dependencies": [
+      49
+    ],
+    "scheduler_entry": 27,
+    "required_resources": [
+      "LOAD_AGU"
+    ],
+    "dispatch_cycle": 8,
+    "operand_ready_cycle": 10,
+    "wakeup_ready_cycle": 10,
+    "source_wakeup_cycles": [
+      10
+    ],
+    "selection_cycle": 10,
+    "issue_cycle": 10,
+    "completion_cycle": 15,
+    "latency": 5,
+    "units": {
+      "LOAD_AGU": 1
+    }
+  },
+  {
+    "uop": 52,
+    "instruction": "FMUL F10_b1, F2_b1, F3_b1",
+    "op": "FMUL",
+    "sources": [
+      "F2_b1",
+      "F3_b1"
+    ],
+    "destination": "F10_b1",
+    "producer_dependencies": [
+      -1,
+      -1
+    ],
+    "scheduler_entry": 28,
+    "required_resources": [
+      "FP_MUL"
+    ],
+    "dispatch_cycle": 8,
+    "operand_ready_cycle": 8,
+    "wakeup_ready_cycle": 8,
+    "source_wakeup_cycles": [
+      8,
+      8
+    ],
+    "selection_cycle": 9,
+    "issue_cycle": 9,
+    "completion_cycle": 13,
+    "latency": 4,
+    "units": {
+      "FP_MUL": 1
+    }
+  },
+  {
+    "uop": 53,
+    "instruction": "FADD F11_b1, F4_b1, F5_b1",
+    "op": "FADD",
+    "sources": [
+      "F4_b1",
+      "F5_b1"
+    ],
+    "destination": "F11_b1",
+    "producer_dependencies": [
+      -1,
+      -1
+    ],
+    "scheduler_entry": 29,
+    "required_resources": [
+      "FP_ADD"
+    ],
+    "dispatch_cycle": 8,
+    "operand_ready_cycle": 8,
+    "wakeup_ready_cycle": 8,
+    "source_wakeup_cycles": [
+      8,
+      8
+    ],
+    "selection_cycle": 9,
+    "issue_cycle": 9,
+    "completion_cycle": 12,
+    "latency": 3,
+    "units": {
+      "FP_ADD": 0
+    }
+  },
+  {
+    "uop": 54,
+    "instruction": "ADD R22_b1, R20_b1, R6_b1",
+    "op": "ADD",
+    "sources": [
+      "R20_b1",
+      "R6_b1"
+    ],
+    "destination": "R22_b1",
+    "producer_dependencies": [
+      48,
+      -1
+    ],
+    "scheduler_entry": 4,
+    "required_resources": [
+      "ALU"
+    ],
+    "dispatch_cycle": 9,
+    "operand_ready_cycle": 10,
+    "wakeup_ready_cycle": 10,
+    "source_wakeup_cycles": [
+      10,
+      9
+    ],
+    "selection_cycle": 10,
+    "issue_cycle": 10,
+    "completion_cycle": 11,
+    "latency": 1,
+    "units": {
+      "ALU": 0
+    }
+  },
+  {
+    "uop": 55,
+    "instruction": "IMUL R23_b1, R22_b1, R7_b1",
+    "op": "IMUL",
+    "sources": [
+      "R22_b1",
+      "R7_b1"
+    ],
+    "destination": "R23_b1",
+    "producer_dependencies": [
+      54,
+      -1
+    ],
+    "scheduler_entry": 8,
+    "required_resources": [
+      "IMUL"
+    ],
+    "dispatch_cycle": 9,
+    "operand_ready_cycle": 11,
+    "wakeup_ready_cycle": 11,
+    "source_wakeup_cycles": [
+      11,
+      9
+    ],
+    "selection_cycle": 11,
+    "issue_cycle": 11,
+    "completion_cycle": 15,
+    "latency": 4,
+    "units": {
+      "IMUL": 0
+    }
+  },
+  {
+    "uop": 56,
+    "instruction": "ADD R24_b1, R8_b1, R9_b1",
+    "op": "ADD",
+    "sources": [
+      "R8_b1",
+      "R9_b1"
+    ],
+    "destination": "R24_b1",
+    "producer_dependencies": [
+      -1,
+      -1
+    ],
+    "scheduler_entry": 9,
+    "required_resources": [
+      "ALU"
+    ],
+    "dispatch_cycle": 9,
+    "operand_ready_cycle": 9,
+    "wakeup_ready_cycle": 9,
+    "source_wakeup_cycles": [
+      9,
+      9
+    ],
+    "selection_cycle": 10,
+    "issue_cycle": 10,
+    "completion_cycle": 11,
+    "latency": 1,
+    "units": {
+      "ALU": 1
+    }
+  },
+  {
+    "uop": 57,
+    "instruction": "LOAD R12_b1, [R24_b1 + 0]",
+    "op": "LOAD",
+    "sources": [
+      "R24_b1"
+    ],
+    "destination": "R12_b1",
+    "producer_dependencies": [
+      56
+    ],
+    "scheduler_entry": 22,
+    "required_resources": [
+      "LOAD_AGU"
+    ],
+    "dispatch_cycle": 9,
+    "operand_ready_cycle": 11,
+    "wakeup_ready_cycle": 11,
+    "source_wakeup_cycles": [
+      11
+    ],
+    "selection_cycle": 11,
+    "issue_cycle": 11,
+    "completion_cycle": 16,
+    "latency": 5,
+    "units": {
+      "LOAD_AGU": 0
+    }
+  },
+  {
+    "uop": 58,
+    "instruction": "FMUL F12_b1, F10_b1, F6_b1",
+    "op": "FMUL",
+    "sources": [
+      "F10_b1",
+      "F6_b1"
+    ],
+    "destination": "F12_b1",
+    "producer_dependencies": [
+      52,
+      -1
+    ],
+    "scheduler_entry": 28,
+    "required_resources": [
+      "FP_MUL"
+    ],
+    "dispatch_cycle": 9,
+    "operand_ready_cycle": 13,
+    "wakeup_ready_cycle": 13,
+    "source_wakeup_cycles": [
+      13,
+      9
+    ],
+    "selection_cycle": 13,
+    "issue_cycle": 13,
+    "completion_cycle": 17,
+    "latency": 4,
+    "units": {
+      "FP_MUL": 0
+    }
+  },
+  {
+    "uop": 59,
+    "instruction": "FADD F13_b1, F11_b1, F7_b1",
+    "op": "FADD",
+    "sources": [
+      "F11_b1",
+      "F7_b1"
+    ],
+    "destination": "F13_b1",
+    "producer_dependencies": [
+      53,
+      -1
+    ],
+    "scheduler_entry": 29,
+    "required_resources": [
+      "FP_ADD"
+    ],
+    "dispatch_cycle": 9,
+    "operand_ready_cycle": 12,
+    "wakeup_ready_cycle": 12,
+    "source_wakeup_cycles": [
+      12,
+      9
+    ],
+    "selection_cycle": 12,
+    "issue_cycle": 12,
+    "completion_cycle": 15,
+    "latency": 3,
+    "units": {
+      "FP_ADD": 0
+    }
+  },
+  {
+    "uop": 60,
+    "instruction": "ADD R25_b1, R22_b1, R26_b1",
+    "op": "ADD",
+    "sources": [
+      "R22_b1",
+      "R26_b1"
+    ],
+    "destination": "R25_b1",
+    "producer_dependencies": [
+      54,
+      -1
+    ],
+    "scheduler_entry": 4,
+    "required_resources": [
+      "ALU"
+    ],
+    "dispatch_cycle": 10,
+    "operand_ready_cycle": 11,
+    "wakeup_ready_cycle": 11,
+    "source_wakeup_cycles": [
+      11,
+      10
+    ],
+    "selection_cycle": 11,
+    "issue_cycle": 11,
+    "completion_cycle": 12,
+    "latency": 1,
+    "units": {
+      "ALU": 0
+    }
+  },
+  {
+    "uop": 61,
+    "instruction": "LOAD R14_b1, [R25_b1 + 0]",
+    "op": "LOAD",
+    "sources": [
+      "R25_b1"
+    ],
+    "destination": "R14_b1",
+    "producer_dependencies": [
+      60
+    ],
+    "scheduler_entry": 9,
+    "required_resources": [
+      "LOAD_AGU"
+    ],
+    "dispatch_cycle": 10,
+    "operand_ready_cycle": 12,
+    "wakeup_ready_cycle": 12,
+    "source_wakeup_cycles": [
+      12
+    ],
+    "selection_cycle": 12,
+    "issue_cycle": 12,
+    "completion_cycle": 17,
+    "latency": 5,
+    "units": {
+      "LOAD_AGU": 1
+    }
+  },
+  {
+    "uop": 62,
+    "instruction": "IMUL R27_b1, R25_b1, R28_b1",
+    "op": "IMUL",
+    "sources": [
+      "R25_b1",
+      "R28_b1"
+    ],
+    "destination": "R27_b1",
+    "producer_dependencies": [
+      60,
+      -1
+    ],
+    "scheduler_entry": 26,
+    "required_resources": [
+      "IMUL"
+    ],
+    "dispatch_cycle": 10,
+    "operand_ready_cycle": 12,
+    "wakeup_ready_cycle": 12,
+    "source_wakeup_cycles": [
+      12,
+      10
+    ],
+    "selection_cycle": 12,
+    "issue_cycle": 12,
+    "completion_cycle": 16,
+    "latency": 4,
+    "units": {
+      "IMUL": 0
+    }
+  },
+  {
+    "uop": 63,
+    "instruction": "ADD R29_b1, R27_b1, R30_b1",
+    "op": "ADD",
+    "sources": [
+      "R27_b1",
+      "R30_b1"
+    ],
+    "destination": "R29_b1",
+    "producer_dependencies": [
+      62,
+      -1
+    ],
+    "scheduler_entry": 27,
+    "required_resources": [
+      "ALU"
+    ],
+    "dispatch_cycle": 10,
+    "operand_ready_cycle": 16,
+    "wakeup_ready_cycle": 16,
+    "source_wakeup_cycles": [
+      16,
+      10
+    ],
+    "selection_cycle": 16,
+    "issue_cycle": 16,
+    "completion_cycle": 17,
+    "latency": 1,
+    "units": {
+      "ALU": 0
+    }
+  },
+  {
+    "uop": 64,
+    "instruction": "LOAD R15_b1, [R29_b1 + 0]",
+    "op": "LOAD",
+    "sources": [
+      "R29_b1"
+    ],
+    "destination": "R15_b1",
+    "producer_dependencies": [
+      63
+    ],
+    "scheduler_entry": 30,
+    "required_resources": [
+      "LOAD_AGU"
+    ],
+    "dispatch_cycle": 10,
+    "operand_ready_cycle": 17,
+    "wakeup_ready_cycle": 17,
+    "source_wakeup_cycles": [
+      17
+    ],
+    "selection_cycle": 17,
+    "issue_cycle": 17,
+    "completion_cycle": 22,
+    "latency": 5,
+    "units": {
+      "LOAD_AGU": 0
+    }
+  },
+  {
+    "uop": 65,
+    "instruction": "FMUL F14_b1, F12_b1, F8_b1",
+    "op": "FMUL",
+    "sources": [
+      "F12_b1",
+      "F8_b1"
+    ],
+    "destination": "F14_b1",
+    "producer_dependencies": [
+      58,
+      -1
+    ],
+    "scheduler_entry": 31,
+    "required_resources": [
+      "FP_MUL"
+    ],
+    "dispatch_cycle": 10,
+    "operand_ready_cycle": 17,
+    "wakeup_ready_cycle": 17,
+    "source_wakeup_cycles": [
+      17,
+      10
+    ],
+    "selection_cycle": 17,
+    "issue_cycle": 17,
+    "completion_cycle": 21,
+    "latency": 4,
+    "units": {
+      "FP_MUL": 0
+    }
+  },
+  {
+    "uop": 66,
+    "instruction": "FADD F15_b1, F13_b1, F9_b1",
+    "op": "FADD",
+    "sources": [
+      "F13_b1",
+      "F9_b1"
+    ],
+    "destination": "F15_b1",
+    "producer_dependencies": [
+      59,
+      -1
+    ],
+    "scheduler_entry": 4,
+    "required_resources": [
+      "FP_ADD"
+    ],
+    "dispatch_cycle": 11,
+    "operand_ready_cycle": 15,
+    "wakeup_ready_cycle": 15,
+    "source_wakeup_cycles": [
+      15,
+      11
+    ],
+    "selection_cycle": 15,
+    "issue_cycle": 15,
+    "completion_cycle": 18,
+    "latency": 3,
+    "units": {
+      "FP_ADD": 0
+    }
+  },
+  {
+    "uop": 67,
+    "instruction": "ADD R31_b1, R15_b1, R32_b1",
+    "op": "ADD",
+    "sources": [
+      "R15_b1",
+      "R32_b1"
+    ],
+    "destination": "R31_b1",
+    "producer_dependencies": [
+      64,
+      -1
+    ],
+    "scheduler_entry": 8,
+    "required_resources": [
+      "ALU"
+    ],
+    "dispatch_cycle": 11,
+    "operand_ready_cycle": 22,
+    "wakeup_ready_cycle": 22,
+    "source_wakeup_cycles": [
+      22,
+      11
+    ],
+    "selection_cycle": 22,
+    "issue_cycle": 22,
+    "completion_cycle": 23,
+    "latency": 1,
+    "units": {
+      "ALU": 0
+    }
+  },
+  {
+    "uop": 68,
+    "instruction": "LOAD R16_b1, [R31_b1 + 0]",
+    "op": "LOAD",
+    "sources": [
+      "R31_b1"
+    ],
+    "destination": "R16_b1",
+    "producer_dependencies": [
+      67
+    ],
+    "scheduler_entry": 22,
+    "required_resources": [
+      "LOAD_AGU"
+    ],
+    "dispatch_cycle": 11,
+    "operand_ready_cycle": 23,
+    "wakeup_ready_cycle": 23,
+    "source_wakeup_cycles": [
+      23
+    ],
+    "selection_cycle": 23,
+    "issue_cycle": 23,
+    "completion_cycle": 28,
+    "latency": 5,
+    "units": {
+      "LOAD_AGU": 0
+    }
+  },
+  {
+    "uop": 69,
+    "instruction": "IMUL R33_b1, R31_b1, R34_b1",
+    "op": "IMUL",
+    "sources": [
+      "R31_b1",
+      "R34_b1"
+    ],
+    "destination": "R33_b1",
+    "producer_dependencies": [
+      67,
+      -1
+    ],
+    "scheduler_entry": 32,
+    "required_resources": [
+      "IMUL"
+    ],
+    "dispatch_cycle": 11,
+    "operand_ready_cycle": 23,
+    "wakeup_ready_cycle": 23,
+    "source_wakeup_cycles": [
+      23,
+      11
+    ],
+    "selection_cycle": 23,
+    "issue_cycle": 23,
+    "completion_cycle": 27,
+    "latency": 4,
+    "units": {
+      "IMUL": 0
+    }
+  },
+  {
+    "uop": 70,
+    "instruction": "ADD R35_b1, R33_b1, R36_b1",
+    "op": "ADD",
+    "sources": [
+      "R33_b1",
+      "R36_b1"
+    ],
+    "destination": "R35_b1",
+    "producer_dependencies": [
+      69,
+      -1
+    ],
+    "scheduler_entry": 33,
+    "required_resources": [
+      "ALU"
+    ],
+    "dispatch_cycle": 11,
+    "operand_ready_cycle": 27,
+    "wakeup_ready_cycle": 27,
+    "source_wakeup_cycles": [
+      27,
+      11
+    ],
+    "selection_cycle": 27,
+    "issue_cycle": 27,
+    "completion_cycle": 28,
+    "latency": 1,
+    "units": {
+      "ALU": 0
+    }
+  },
+  {
+    "uop": 71,
+    "instruction": "FADD F16_b1, F14_b1, F15_b1",
+    "op": "FADD",
+    "sources": [
+      "F14_b1",
+      "F15_b1"
+    ],
+    "destination": "F16_b1",
+    "producer_dependencies": [
+      65,
+      66
+    ],
+    "scheduler_entry": 34,
+    "required_resources": [
+      "FP_ADD"
+    ],
+    "dispatch_cycle": 11,
+    "operand_ready_cycle": 21,
+    "wakeup_ready_cycle": 21,
+    "source_wakeup_cycles": [
+      21,
+      18
+    ],
+    "selection_cycle": 21,
+    "issue_cycle": 21,
+    "completion_cycle": 24,
+    "latency": 3,
+    "units": {
+      "FP_ADD": 0
+    }
+  },
+  {
+    "uop": 72,
+    "instruction": "LOAD R17_b1, [R35_b1 + 0]",
+    "op": "LOAD",
+    "sources": [
+      "R35_b1"
+    ],
+    "destination": "R17_b1",
+    "producer_dependencies": [
+      70
+    ],
+    "scheduler_entry": 0,
+    "required_resources": [
+      "LOAD_AGU"
+    ],
+    "dispatch_cycle": 12,
+    "operand_ready_cycle": 28,
+    "wakeup_ready_cycle": 28,
+    "source_wakeup_cycles": [
+      28
+    ],
+    "selection_cycle": 28,
+    "issue_cycle": 28,
+    "completion_cycle": 33,
+    "latency": 5,
+    "units": {
+      "LOAD_AGU": 0
+    }
+  },
+  {
+    "uop": 73,
+    "instruction": "FMUL F17_b1, F16_b1, F10_b1",
+    "op": "FMUL",
+    "sources": [
+      "F16_b1",
+      "F10_b1"
+    ],
+    "destination": "F17_b1",
+    "producer_dependencies": [
+      71,
+      52
+    ],
+    "scheduler_entry": 9,
+    "required_resources": [
+      "FP_MUL"
+    ],
+    "dispatch_cycle": 12,
+    "operand_ready_cycle": 24,
+    "wakeup_ready_cycle": 24,
+    "source_wakeup_cycles": [
+      24,
+      13
+    ],
+    "selection_cycle": 24,
+    "issue_cycle": 24,
+    "completion_cycle": 28,
+    "latency": 4,
+    "units": {
+      "FP_MUL": 0
+    }
+  },
+  {
+    "uop": 74,
+    "instruction": "ADD R37_b1, R35_b1, R38_b1",
+    "op": "ADD",
+    "sources": [
+      "R35_b1",
+      "R38_b1"
+    ],
+    "destination": "R37_b1",
+    "producer_dependencies": [
+      70,
+      -1
+    ],
+    "scheduler_entry": 23,
+    "required_resources": [
+      "ALU"
+    ],
+    "dispatch_cycle": 12,
+    "operand_ready_cycle": 28,
+    "wakeup_ready_cycle": 28,
+    "source_wakeup_cycles": [
+      28,
+      12
+    ],
+    "selection_cycle": 28,
+    "issue_cycle": 28,
+    "completion_cycle": 29,
+    "latency": 1,
+    "units": {
+      "ALU": 0
+    }
+  },
+  {
+    "uop": 75,
+    "instruction": "LOAD R18_b1, [R37_b1 + 0]",
+    "op": "LOAD",
+    "sources": [
+      "R37_b1"
+    ],
+    "destination": "R18_b1",
+    "producer_dependencies": [
+      74
+    ],
+    "scheduler_entry": 26,
+    "required_resources": [
+      "LOAD_AGU"
+    ],
+    "dispatch_cycle": 12,
+    "operand_ready_cycle": 29,
+    "wakeup_ready_cycle": 29,
+    "source_wakeup_cycles": [
+      29
+    ],
+    "selection_cycle": 29,
+    "issue_cycle": 29,
+    "completion_cycle": 34,
+    "latency": 5,
+    "units": {
+      "LOAD_AGU": 0
+    }
+  },
+  {
+    "uop": 76,
+    "instruction": "FADD F18_b1, F17_b1, F11_b1",
+    "op": "FADD",
+    "sources": [
+      "F17_b1",
+      "F11_b1"
+    ],
+    "destination": "F18_b1",
+    "producer_dependencies": [
+      73,
+      53
+    ],
+    "scheduler_entry": 29,
+    "required_resources": [
+      "FP_ADD"
+    ],
+    "dispatch_cycle": 12,
+    "operand_ready_cycle": 28,
+    "wakeup_ready_cycle": 28,
+    "source_wakeup_cycles": [
+      28,
+      12
+    ],
+    "selection_cycle": 28,
+    "issue_cycle": 28,
+    "completion_cycle": 31,
+    "latency": 3,
+    "units": {
+      "FP_ADD": 0
+    }
+  },
+  {
+    "uop": 77,
+    "instruction": "IMUL R39_b1, R37_b1, R40_b1",
+    "op": "IMUL",
+    "sources": [
+      "R37_b1",
+      "R40_b1"
+    ],
+    "destination": "R39_b1",
+    "producer_dependencies": [
+      74,
+      -1
+    ],
+    "scheduler_entry": 35,
+    "required_resources": [
+      "IMUL"
+    ],
+    "dispatch_cycle": 12,
+    "operand_ready_cycle": 29,
+    "wakeup_ready_cycle": 29,
+    "source_wakeup_cycles": [
+      29,
+      12
+    ],
+    "selection_cycle": 29,
+    "issue_cycle": 29,
+    "completion_cycle": 33,
+    "latency": 4,
+    "units": {
+      "IMUL": 0
+    }
+  },
+  {
+    "uop": 78,
+    "instruction": "ADD R41_b1, R39_b1, R42_b1",
+    "op": "ADD",
+    "sources": [
+      "R39_b1",
+      "R42_b1"
+    ],
+    "destination": "R41_b1",
+    "producer_dependencies": [
+      77,
+      -1
+    ],
+    "scheduler_entry": 12,
+    "required_resources": [
+      "ALU"
+    ],
+    "dispatch_cycle": 13,
+    "operand_ready_cycle": 33,
+    "wakeup_ready_cycle": 33,
+    "source_wakeup_cycles": [
+      33,
+      13
+    ],
+    "selection_cycle": 33,
+    "issue_cycle": 33,
+    "completion_cycle": 34,
+    "latency": 1,
+    "units": {
+      "ALU": 0
+    }
+  },
+  {
+    "uop": 79,
+    "instruction": "STORE [R41_b1 + 0], R18_b1",
+    "op": "STORE",
+    "sources": [
+      "R41_b1",
+      "R18_b1"
+    ],
+    "destination": "",
+    "producer_dependencies": [
+      78,
+      75
+    ],
+    "scheduler_entry": 19,
+    "required_resources": [
+      "STORE_ADDR",
+      "STORE_DATA"
+    ],
+    "dispatch_cycle": 13,
+    "operand_ready_cycle": 34,
+    "wakeup_ready_cycle": 34,
+    "source_wakeup_cycles": [
+      34,
+      34
+    ],
+    "selection_cycle": 34,
+    "issue_cycle": 34,
+    "completion_cycle": 35,
+    "latency": 1,
+    "units": {
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0
+    }
+  },
+  {
+    "uop": 80,
+    "instruction": "ADD R43_b1, R20_b1, R44_b1",
+    "op": "ADD",
+    "sources": [
+      "R20_b1",
+      "R44_b1"
+    ],
+    "destination": "R43_b1",
+    "producer_dependencies": [
+      48,
+      -1
+    ],
+    "scheduler_entry": 21,
+    "required_resources": [
+      "ALU"
+    ],
+    "dispatch_cycle": 13,
+    "operand_ready_cycle": 13,
+    "wakeup_ready_cycle": 13,
+    "source_wakeup_cycles": [
+      13,
+      13
+    ],
+    "selection_cycle": 14,
+    "issue_cycle": 14,
+    "completion_cycle": 15,
+    "latency": 1,
+    "units": {
+      "ALU": 1
+    }
+  },
+  {
+    "uop": 81,
+    "instruction": "ADD R45_b1, R24_b1, R46_b1",
+    "op": "ADD",
+    "sources": [
+      "R24_b1",
+      "R46_b1"
+    ],
+    "destination": "R45_b1",
+    "producer_dependencies": [
+      56,
+      -1
+    ],
+    "scheduler_entry": 28,
+    "required_resources": [
+      "ALU"
+    ],
+    "dispatch_cycle": 13,
+    "operand_ready_cycle": 13,
+    "wakeup_ready_cycle": 13,
+    "source_wakeup_cycles": [
+      13,
+      13
+    ],
+    "selection_cycle": 14,
+    "issue_cycle": 14,
+    "completion_cycle": 15,
+    "latency": 1,
+    "units": {
+      "ALU": 2
+    }
+  },
+  {
+    "uop": 82,
+    "instruction": "LOAD R19_b1, [R43_b1 + 0]",
+    "op": "LOAD",
+    "sources": [
+      "R43_b1"
+    ],
+    "destination": "R19_b1",
+    "producer_dependencies": [
+      80
+    ],
+    "scheduler_entry": 36,
+    "required_resources": [
+      "LOAD_AGU"
+    ],
+    "dispatch_cycle": 13,
+    "operand_ready_cycle": 15,
+    "wakeup_ready_cycle": 15,
+    "source_wakeup_cycles": [
+      15
+    ],
+    "selection_cycle": 15,
+    "issue_cycle": 15,
+    "completion_cycle": 20,
+    "latency": 5,
+    "units": {
+      "LOAD_AGU": 1
+    }
+  },
+  {
+    "uop": 83,
+    "instruction": "LOAD R20_b1, [R45_b1 + 0]",
+    "op": "LOAD",
+    "sources": [
+      "R45_b1"
+    ],
+    "destination": "R20_b1",
+    "producer_dependencies": [
+      81
+    ],
+    "scheduler_entry": 37,
+    "required_resources": [
+      "LOAD_AGU"
+    ],
+    "dispatch_cycle": 13,
+    "operand_ready_cycle": 15,
+    "wakeup_ready_cycle": 15,
+    "source_wakeup_cycles": [
+      15
+    ],
+    "selection_cycle": 16,
+    "issue_cycle": 16,
+    "completion_cycle": 21,
+    "latency": 5,
+    "units": {
+      "LOAD_AGU": 0
+    }
+  },
+  {
+    "uop": 84,
+    "instruction": "FMUL F19_b1, F18_b1, F12_b1",
+    "op": "FMUL",
+    "sources": [
+      "F18_b1",
+      "F12_b1"
+    ],
+    "destination": "F19_b1",
+    "producer_dependencies": [
+      76,
+      58
+    ],
+    "scheduler_entry": 1,
+    "required_resources": [
+      "FP_MUL"
+    ],
+    "dispatch_cycle": 14,
+    "operand_ready_cycle": 31,
+    "wakeup_ready_cycle": 31,
+    "source_wakeup_cycles": [
+      31,
+      17
+    ],
+    "selection_cycle": 31,
+    "issue_cycle": 31,
+    "completion_cycle": 35,
+    "latency": 4,
+    "units": {
+      "FP_MUL": 0
+    }
+  },
+  {
+    "uop": 85,
+    "instruction": "FADD F20_b1, F19_b1, F16_b1",
+    "op": "FADD",
+    "sources": [
+      "F19_b1",
+      "F16_b1"
+    ],
+    "destination": "F20_b1",
+    "producer_dependencies": [
+      84,
+      71
+    ],
+    "scheduler_entry": 21,
+    "required_resources": [
+      "FP_ADD"
+    ],
+    "dispatch_cycle": 14,
+    "operand_ready_cycle": 35,
+    "wakeup_ready_cycle": 35,
+    "source_wakeup_cycles": [
+      35,
+      24
+    ],
+    "selection_cycle": 35,
+    "issue_cycle": 35,
+    "completion_cycle": 38,
+    "latency": 3,
+    "units": {
+      "FP_ADD": 0
+    }
+  },
+  {
+    "uop": 86,
+    "instruction": "ADD R47_b1, R43_b1, R48_b1",
+    "op": "ADD",
+    "sources": [
+      "R43_b1",
+      "R48_b1"
+    ],
+    "destination": "R47_b1",
+    "producer_dependencies": [
+      80,
+      -1
+    ],
+    "scheduler_entry": 28,
+    "required_resources": [
+      "ALU"
+    ],
+    "dispatch_cycle": 14,
+    "operand_ready_cycle": 15,
+    "wakeup_ready_cycle": 15,
+    "source_wakeup_cycles": [
+      15,
+      14
+    ],
+    "selection_cycle": 15,
+    "issue_cycle": 15,
+    "completion_cycle": 16,
+    "latency": 1,
+    "units": {
+      "ALU": 0
+    }
+  },
+  {
+    "uop": 87,
+    "instruction": "IMUL R49_b1, R47_b1, R50_b1",
+    "op": "IMUL",
+    "sources": [
+      "R47_b1",
+      "R50_b1"
+    ],
+    "destination": "R49_b1",
+    "producer_dependencies": [
+      86,
+      -1
+    ],
+    "scheduler_entry": 38,
+    "required_resources": [
+      "IMUL"
+    ],
+    "dispatch_cycle": 14,
+    "operand_ready_cycle": 16,
+    "wakeup_ready_cycle": 16,
+    "source_wakeup_cycles": [
+      16,
+      14
+    ],
+    "selection_cycle": 16,
+    "issue_cycle": 16,
+    "completion_cycle": 20,
+    "latency": 4,
+    "units": {
+      "IMUL": 0
+    }
+  },
+  {
+    "uop": 88,
+    "instruction": "LOAD R21_b1, [R49_b1 + 0]",
+    "op": "LOAD",
+    "sources": [
+      "R49_b1"
+    ],
+    "destination": "R21_b1",
+    "producer_dependencies": [
+      87
+    ],
+    "scheduler_entry": 39,
+    "required_resources": [
+      "LOAD_AGU"
+    ],
+    "dispatch_cycle": 14,
+    "operand_ready_cycle": 20,
+    "wakeup_ready_cycle": 20,
+    "source_wakeup_cycles": [
+      20
+    ],
+    "selection_cycle": 20,
+    "issue_cycle": 20,
+    "completion_cycle": 25,
+    "latency": 5,
+    "units": {
+      "LOAD_AGU": 1
+    }
+  },
+  {
+    "uop": 89,
+    "instruction": "FADD F21_b1, F20_b1, F17_b1",
+    "op": "FADD",
+    "sources": [
+      "F20_b1",
+      "F17_b1"
+    ],
+    "destination": "F21_b1",
+    "producer_dependencies": [
+      85,
+      73
+    ],
+    "scheduler_entry": 40,
+    "required_resources": [
+      "FP_ADD"
+    ],
+    "dispatch_cycle": 14,
+    "operand_ready_cycle": 38,
+    "wakeup_ready_cycle": 38,
+    "source_wakeup_cycles": [
+      38,
+      28
+    ],
+    "selection_cycle": 38,
+    "issue_cycle": 38,
+    "completion_cycle": 41,
+    "latency": 3,
+    "units": {
+      "FP_ADD": 0
+    }
+  },
+  {
+    "uop": 90,
+    "instruction": "ADD R51_b1, R49_b1, R52_b1",
+    "op": "ADD",
+    "sources": [
+      "R49_b1",
+      "R52_b1"
+    ],
+    "destination": "R51_b1",
+    "producer_dependencies": [
+      87,
+      -1
+    ],
+    "scheduler_entry": 4,
+    "required_resources": [
+      "ALU"
+    ],
+    "dispatch_cycle": 15,
+    "operand_ready_cycle": 20,
+    "wakeup_ready_cycle": 20,
+    "source_wakeup_cycles": [
+      20,
+      15
+    ],
+    "selection_cycle": 20,
+    "issue_cycle": 20,
+    "completion_cycle": 21,
+    "latency": 1,
+    "units": {
+      "ALU": 1
+    }
+  },
+  {
+    "uop": 91,
+    "instruction": "LOAD R22_b1, [R51_b1 + 0]",
+    "op": "LOAD",
+    "sources": [
+      "R51_b1"
+    ],
+    "destination": "R22_b1",
+    "producer_dependencies": [
+      90
+    ],
+    "scheduler_entry": 5,
+    "required_resources": [
+      "LOAD_AGU"
+    ],
+    "dispatch_cycle": 15,
+    "operand_ready_cycle": 21,
+    "wakeup_ready_cycle": 21,
+    "source_wakeup_cycles": [
+      21
+    ],
+    "selection_cycle": 21,
+    "issue_cycle": 21,
+    "completion_cycle": 26,
+    "latency": 5,
+    "units": {
+      "LOAD_AGU": 1
+    }
+  },
+  {
+    "uop": 92,
+    "instruction": "FMUL F22_b1, F21_b1, F19_b1",
+    "op": "FMUL",
+    "sources": [
+      "F21_b1",
+      "F19_b1"
+    ],
+    "destination": "F22_b1",
+    "producer_dependencies": [
+      89,
+      84
+    ],
+    "scheduler_entry": 10,
+    "required_resources": [
+      "FP_MUL"
+    ],
+    "dispatch_cycle": 15,
+    "operand_ready_cycle": 41,
+    "wakeup_ready_cycle": 41,
+    "source_wakeup_cycles": [
+      41,
+      35
+    ],
+    "selection_cycle": 41,
+    "issue_cycle": 41,
+    "completion_cycle": 45,
+    "latency": 4,
+    "units": {
+      "FP_MUL": 0
+    }
+  },
+  {
+    "uop": 93,
+    "instruction": "ADD R53_b1, R51_b1, R54_b1",
+    "op": "ADD",
+    "sources": [
+      "R51_b1",
+      "R54_b1"
+    ],
+    "destination": "R53_b1",
+    "producer_dependencies": [
+      90,
+      -1
+    ],
+    "scheduler_entry": 28,
+    "required_resources": [
+      "ALU"
+    ],
+    "dispatch_cycle": 15,
+    "operand_ready_cycle": 21,
+    "wakeup_ready_cycle": 21,
+    "source_wakeup_cycles": [
+      21,
+      15
+    ],
+    "selection_cycle": 21,
+    "issue_cycle": 21,
+    "completion_cycle": 22,
+    "latency": 1,
+    "units": {
+      "ALU": 0
+    }
+  },
+  {
+    "uop": 94,
+    "instruction": "STORE [R53_b1 + 0], R22_b1",
+    "op": "STORE",
+    "sources": [
+      "R53_b1",
+      "R22_b1"
+    ],
+    "destination": "",
+    "producer_dependencies": [
+      93,
+      91
+    ],
+    "scheduler_entry": 36,
+    "required_resources": [
+      "STORE_ADDR",
+      "STORE_DATA"
+    ],
+    "dispatch_cycle": 15,
+    "operand_ready_cycle": 26,
+    "wakeup_ready_cycle": 26,
+    "source_wakeup_cycles": [
+      22,
+      26
+    ],
+    "selection_cycle": 27,
+    "issue_cycle": 27,
+    "completion_cycle": 28,
+    "latency": 1,
+    "units": {
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0
+    }
+  },
+  {
+    "uop": 95,
+    "instruction": "ADD R55_b1, R55_b1, R56_b1",
+    "op": "ADD",
+    "sources": [
+      "R55_b1",
+      "R56_b1"
+    ],
+    "destination": "R55_b1",
+    "producer_dependencies": [
+      -1,
+      -1
+    ],
+    "scheduler_entry": 41,
+    "required_resources": [
+      "ALU"
+    ],
+    "dispatch_cycle": 15,
+    "operand_ready_cycle": 15,
+    "wakeup_ready_cycle": 15,
+    "source_wakeup_cycles": [
+      15,
+      15
+    ],
+    "selection_cycle": 16,
+    "issue_cycle": 16,
+    "completion_cycle": 17,
+    "latency": 1,
+    "units": {
+      "ALU": 1
+    }
+  },
+  {
+    "uop": 96,
+    "instruction": "ADD R20_b2, R1_b2, R2_b2",
+    "op": "ADD",
+    "sources": [
+      "R1_b2",
+      "R2_b2"
+    ],
+    "destination": "R20_b2",
+    "producer_dependencies": [
+      -1,
+      -1
+    ],
+    "scheduler_entry": 3,
+    "required_resources": [
+      "ALU"
+    ],
+    "dispatch_cycle": 16,
+    "operand_ready_cycle": 16,
+    "wakeup_ready_cycle": 16,
+    "source_wakeup_cycles": [
+      16,
+      16
+    ],
+    "selection_cycle": 17,
+    "issue_cycle": 17,
+    "completion_cycle": 18,
+    "latency": 1,
+    "units": {
+      "ALU": 0
+    }
+  },
+  {
+    "uop": 97,
+    "instruction": "ADD R21_b2, R3_b2, R4_b2",
+    "op": "ADD",
+    "sources": [
+      "R3_b2",
+      "R4_b2"
+    ],
+    "destination": "R21_b2",
+    "producer_dependencies": [
+      -1,
+      -1
+    ],
+    "scheduler_entry": 27,
+    "required_resources": [
+      "ALU"
+    ],
+    "dispatch_cycle": 16,
+    "operand_ready_cycle": 16,
+    "wakeup_ready_cycle": 16,
+    "source_wakeup_cycles": [
+      16,
+      16
+    ],
+    "selection_cycle": 17,
+    "issue_cycle": 17,
+    "completion_cycle": 18,
+    "latency": 1,
+    "units": {
+      "ALU": 1
+    }
+  },
+  {
+    "uop": 98,
+    "instruction": "LOAD R10_b2, [R20_b2 + 0]",
+    "op": "LOAD",
+    "sources": [
+      "R20_b2"
+    ],
+    "destination": "R10_b2",
+    "producer_dependencies": [
+      96
+    ],
+    "scheduler_entry": 37,
+    "required_resources": [
+      "LOAD_AGU"
+    ],
+    "dispatch_cycle": 16,
+    "operand_ready_cycle": 18,
+    "wakeup_ready_cycle": 18,
+    "source_wakeup_cycles": [
+      18
+    ],
+    "selection_cycle": 18,
+    "issue_cycle": 18,
+    "completion_cycle": 23,
+    "latency": 5,
+    "units": {
+      "LOAD_AGU": 0
+    }
+  },
+  {
+    "uop": 99,
+    "instruction": "LOAD R11_b2, [R21_b2 + 0]",
+    "op": "LOAD",
+    "sources": [
+      "R21_b2"
+    ],
+    "destination": "R11_b2",
+    "producer_dependencies": [
+      97
+    ],
+    "scheduler_entry": 38,
+    "required_resources": [
+      "LOAD_AGU"
+    ],
+    "dispatch_cycle": 16,
+    "operand_ready_cycle": 18,
+    "wakeup_ready_cycle": 18,
+    "source_wakeup_cycles": [
+      18
+    ],
+    "selection_cycle": 18,
+    "issue_cycle": 18,
+    "completion_cycle": 23,
+    "latency": 5,
+    "units": {
+      "LOAD_AGU": 1
+    }
+  },
+  {
+    "uop": 100,
+    "instruction": "FMUL F10_b2, F2_b2, F3_b2",
+    "op": "FMUL",
+    "sources": [
+      "F2_b2",
+      "F3_b2"
+    ],
+    "destination": "F10_b2",
+    "producer_dependencies": [
+      -1,
+      -1
+    ],
+    "scheduler_entry": 41,
+    "required_resources": [
+      "FP_MUL"
+    ],
+    "dispatch_cycle": 16,
+    "operand_ready_cycle": 16,
+    "wakeup_ready_cycle": 16,
+    "source_wakeup_cycles": [
+      16,
+      16
+    ],
+    "selection_cycle": 17,
+    "issue_cycle": 17,
+    "completion_cycle": 21,
+    "latency": 4,
+    "units": {
+      "FP_MUL": 1
+    }
+  },
+  {
+    "uop": 101,
+    "instruction": "FADD F11_b2, F4_b2, F5_b2",
+    "op": "FADD",
+    "sources": [
+      "F4_b2",
+      "F5_b2"
+    ],
+    "destination": "F11_b2",
+    "producer_dependencies": [
+      -1,
+      -1
+    ],
+    "scheduler_entry": 42,
+    "required_resources": [
+      "FP_ADD"
+    ],
+    "dispatch_cycle": 16,
+    "operand_ready_cycle": 16,
+    "wakeup_ready_cycle": 16,
+    "source_wakeup_cycles": [
+      16,
+      16
+    ],
+    "selection_cycle": 17,
+    "issue_cycle": 17,
+    "completion_cycle": 20,
+    "latency": 3,
+    "units": {
+      "FP_ADD": 0
+    }
+  },
+  {
+    "uop": 102,
+    "instruction": "ADD R22_b2, R20_b2, R6_b2",
+    "op": "ADD",
+    "sources": [
+      "R20_b2",
+      "R6_b2"
+    ],
+    "destination": "R22_b2",
+    "producer_dependencies": [
+      96,
+      -1
+    ],
+    "scheduler_entry": 3,
+    "required_resources": [
+      "ALU"
+    ],
+    "dispatch_cycle": 17,
+    "operand_ready_cycle": 18,
+    "wakeup_ready_cycle": 18,
+    "source_wakeup_cycles": [
+      18,
+      17
+    ],
+    "selection_cycle": 18,
+    "issue_cycle": 18,
+    "completion_cycle": 19,
+    "latency": 1,
+    "units": {
+      "ALU": 0
+    }
+  },
+  {
+    "uop": 103,
+    "instruction": "IMUL R23_b2, R22_b2, R7_b2",
+    "op": "IMUL",
+    "sources": [
+      "R22_b2",
+      "R7_b2"
+    ],
+    "destination": "R23_b2",
+    "producer_dependencies": [
+      102,
+      -1
+    ],
+    "scheduler_entry": 27,
+    "required_resources": [
+      "IMUL"
+    ],
+    "dispatch_cycle": 17,
+    "operand_ready_cycle": 19,
+    "wakeup_ready_cycle": 19,
+    "source_wakeup_cycles": [
+      19,
+      17
+    ],
+    "selection_cycle": 19,
+    "issue_cycle": 19,
+    "completion_cycle": 23,
+    "latency": 4,
+    "units": {
+      "IMUL": 0
+    }
+  },
+  {
+    "uop": 104,
+    "instruction": "ADD R24_b2, R8_b2, R9_b2",
+    "op": "ADD",
+    "sources": [
+      "R8_b2",
+      "R9_b2"
+    ],
+    "destination": "R24_b2",
+    "producer_dependencies": [
+      -1,
+      -1
+    ],
+    "scheduler_entry": 30,
+    "required_resources": [
+      "ALU"
+    ],
+    "dispatch_cycle": 17,
+    "operand_ready_cycle": 17,
+    "wakeup_ready_cycle": 17,
+    "source_wakeup_cycles": [
+      17,
+      17
+    ],
+    "selection_cycle": 18,
+    "issue_cycle": 18,
+    "completion_cycle": 19,
+    "latency": 1,
+    "units": {
+      "ALU": 1
+    }
+  },
+  {
+    "uop": 105,
+    "instruction": "LOAD R12_b2, [R24_b2 + 0]",
+    "op": "LOAD",
+    "sources": [
+      "R24_b2"
+    ],
+    "destination": "R12_b2",
+    "producer_dependencies": [
+      104
+    ],
+    "scheduler_entry": 31,
+    "required_resources": [
+      "LOAD_AGU"
+    ],
+    "dispatch_cycle": 17,
+    "operand_ready_cycle": 19,
+    "wakeup_ready_cycle": 19,
+    "source_wakeup_cycles": [
+      19
+    ],
+    "selection_cycle": 19,
+    "issue_cycle": 19,
+    "completion_cycle": 24,
+    "latency": 5,
+    "units": {
+      "LOAD_AGU": 0
+    }
+  },
+  {
+    "uop": 106,
+    "instruction": "FMUL F12_b2, F10_b2, F6_b2",
+    "op": "FMUL",
+    "sources": [
+      "F10_b2",
+      "F6_b2"
+    ],
+    "destination": "F12_b2",
+    "producer_dependencies": [
+      100,
+      -1
+    ],
+    "scheduler_entry": 41,
+    "required_resources": [
+      "FP_MUL"
+    ],
+    "dispatch_cycle": 17,
+    "operand_ready_cycle": 21,
+    "wakeup_ready_cycle": 21,
+    "source_wakeup_cycles": [
+      21,
+      17
+    ],
+    "selection_cycle": 21,
+    "issue_cycle": 21,
+    "completion_cycle": 25,
+    "latency": 4,
+    "units": {
+      "FP_MUL": 0
+    }
+  },
+  {
+    "uop": 107,
+    "instruction": "FADD F13_b2, F11_b2, F7_b2",
+    "op": "FADD",
+    "sources": [
+      "F11_b2",
+      "F7_b2"
+    ],
+    "destination": "F13_b2",
+    "producer_dependencies": [
+      101,
+      -1
+    ],
+    "scheduler_entry": 42,
+    "required_resources": [
+      "FP_ADD"
+    ],
+    "dispatch_cycle": 17,
+    "operand_ready_cycle": 20,
+    "wakeup_ready_cycle": 22,
+    "source_wakeup_cycles": [
+      22,
+      17
+    ],
+    "selection_cycle": 22,
+    "issue_cycle": 22,
+    "completion_cycle": 25,
+    "latency": 3,
+    "units": {
+      "FP_ADD": 0
+    }
+  },
+  {
+    "uop": 108,
+    "instruction": "ADD R25_b2, R22_b2, R26_b2",
+    "op": "ADD",
+    "sources": [
+      "R22_b2",
+      "R26_b2"
+    ],
+    "destination": "R25_b2",
+    "producer_dependencies": [
+      102,
+      -1
+    ],
+    "scheduler_entry": 3,
+    "required_resources": [
+      "ALU"
+    ],
+    "dispatch_cycle": 18,
+    "operand_ready_cycle": 19,
+    "wakeup_ready_cycle": 19,
+    "source_wakeup_cycles": [
+      19,
+      18
+    ],
+    "selection_cycle": 19,
+    "issue_cycle": 19,
+    "completion_cycle": 20,
+    "latency": 1,
+    "units": {
+      "ALU": 1
+    }
+  },
+  {
+    "uop": 109,
+    "instruction": "LOAD R14_b2, [R25_b2 + 0]",
+    "op": "LOAD",
+    "sources": [
+      "R25_b2"
+    ],
+    "destination": "R14_b2",
+    "producer_dependencies": [
+      108
+    ],
+    "scheduler_entry": 25,
+    "required_resources": [
+      "LOAD_AGU"
+    ],
+    "dispatch_cycle": 18,
+    "operand_ready_cycle": 20,
+    "wakeup_ready_cycle": 22,
+    "source_wakeup_cycles": [
+      22
+    ],
+    "selection_cycle": 22,
+    "issue_cycle": 22,
+    "completion_cycle": 27,
+    "latency": 5,
+    "units": {
+      "LOAD_AGU": 0
+    }
+  },
+  {
+    "uop": 110,
+    "instruction": "IMUL R27_b2, R25_b2, R28_b2",
+    "op": "IMUL",
+    "sources": [
+      "R25_b2",
+      "R28_b2"
+    ],
+    "destination": "R27_b2",
+    "producer_dependencies": [
+      108,
+      -1
+    ],
+    "scheduler_entry": 30,
+    "required_resources": [
+      "IMUL"
+    ],
+    "dispatch_cycle": 18,
+    "operand_ready_cycle": 20,
+    "wakeup_ready_cycle": 22,
+    "source_wakeup_cycles": [
+      22,
+      18
+    ],
+    "selection_cycle": 22,
+    "issue_cycle": 22,
+    "completion_cycle": 26,
+    "latency": 4,
+    "units": {
+      "IMUL": 0
+    }
+  },
+  {
+    "uop": 111,
+    "instruction": "ADD R29_b2, R27_b2, R30_b2",
+    "op": "ADD",
+    "sources": [
+      "R27_b2",
+      "R30_b2"
+    ],
+    "destination": "R29_b2",
+    "producer_dependencies": [
+      110,
+      -1
+    ],
+    "scheduler_entry": 37,
+    "required_resources": [
+      "ALU"
+    ],
+    "dispatch_cycle": 18,
+    "operand_ready_cycle": 26,
+    "wakeup_ready_cycle": 26,
+    "source_wakeup_cycles": [
+      26,
+      18
+    ],
+    "selection_cycle": 26,
+    "issue_cycle": 26,
+    "completion_cycle": 27,
+    "latency": 1,
+    "units": {
+      "ALU": 0
+    }
+  },
+  {
+    "uop": 112,
+    "instruction": "LOAD R15_b2, [R29_b2 + 0]",
+    "op": "LOAD",
+    "sources": [
+      "R29_b2"
+    ],
+    "destination": "R15_b2",
+    "producer_dependencies": [
+      111
+    ],
+    "scheduler_entry": 38,
+    "required_resources": [
+      "LOAD_AGU"
+    ],
+    "dispatch_cycle": 18,
+    "operand_ready_cycle": 27,
+    "wakeup_ready_cycle": 27,
+    "source_wakeup_cycles": [
+      27
+    ],
+    "selection_cycle": 27,
+    "issue_cycle": 27,
+    "completion_cycle": 32,
+    "latency": 5,
+    "units": {
+      "LOAD_AGU": 0
+    }
+  },
+  {
+    "uop": 113,
+    "instruction": "FMUL F14_b2, F12_b2, F8_b2",
+    "op": "FMUL",
+    "sources": [
+      "F12_b2",
+      "F8_b2"
+    ],
+    "destination": "F14_b2",
+    "producer_dependencies": [
+      106,
+      -1
+    ],
+    "scheduler_entry": 43,
+    "required_resources": [
+      "FP_MUL"
+    ],
+    "dispatch_cycle": 18,
+    "operand_ready_cycle": 25,
+    "wakeup_ready_cycle": 25,
+    "source_wakeup_cycles": [
+      25,
+      18
+    ],
+    "selection_cycle": 25,
+    "issue_cycle": 25,
+    "completion_cycle": 29,
+    "latency": 4,
+    "units": {
+      "FP_MUL": 0
+    }
+  },
+  {
+    "uop": 114,
+    "instruction": "FADD F15_b2, F13_b2, F9_b2",
+    "op": "FADD",
+    "sources": [
+      "F13_b2",
+      "F9_b2"
+    ],
+    "destination": "F15_b2",
+    "producer_dependencies": [
+      107,
+      -1
+    ],
+    "scheduler_entry": 3,
+    "required_resources": [
+      "FP_ADD"
+    ],
+    "dispatch_cycle": 19,
+    "operand_ready_cycle": 25,
+    "wakeup_ready_cycle": 25,
+    "source_wakeup_cycles": [
+      25,
+      19
+    ],
+    "selection_cycle": 25,
+    "issue_cycle": 25,
+    "completion_cycle": 28,
+    "latency": 3,
+    "units": {
+      "FP_ADD": 0
+    }
+  },
+  {
+    "uop": 115,
+    "instruction": "ADD R31_b2, R15_b2, R32_b2",
+    "op": "ADD",
+    "sources": [
+      "R15_b2",
+      "R32_b2"
+    ],
+    "destination": "R31_b2",
+    "producer_dependencies": [
+      112,
+      -1
+    ],
+    "scheduler_entry": 11,
+    "required_resources": [
+      "ALU"
+    ],
+    "dispatch_cycle": 19,
+    "operand_ready_cycle": 32,
+    "wakeup_ready_cycle": 32,
+    "source_wakeup_cycles": [
+      32,
+      19
+    ],
+    "selection_cycle": 32,
+    "issue_cycle": 32,
+    "completion_cycle": 33,
+    "latency": 1,
+    "units": {
+      "ALU": 0
+    }
+  },
+  {
+    "uop": 116,
+    "instruction": "LOAD R16_b2, [R31_b2 + 0]",
+    "op": "LOAD",
+    "sources": [
+      "R31_b2"
+    ],
+    "destination": "R16_b2",
+    "producer_dependencies": [
+      115
+    ],
+    "scheduler_entry": 27,
+    "required_resources": [
+      "LOAD_AGU"
+    ],
+    "dispatch_cycle": 19,
+    "operand_ready_cycle": 33,
+    "wakeup_ready_cycle": 33,
+    "source_wakeup_cycles": [
+      33
+    ],
+    "selection_cycle": 33,
+    "issue_cycle": 33,
+    "completion_cycle": 38,
+    "latency": 5,
+    "units": {
+      "LOAD_AGU": 0
+    }
+  },
+  {
+    "uop": 117,
+    "instruction": "IMUL R33_b2, R31_b2, R34_b2",
+    "op": "IMUL",
+    "sources": [
+      "R31_b2",
+      "R34_b2"
+    ],
+    "destination": "R33_b2",
+    "producer_dependencies": [
+      115,
+      -1
+    ],
+    "scheduler_entry": 31,
+    "required_resources": [
+      "IMUL"
+    ],
+    "dispatch_cycle": 19,
+    "operand_ready_cycle": 33,
+    "wakeup_ready_cycle": 33,
+    "source_wakeup_cycles": [
+      33,
+      19
+    ],
+    "selection_cycle": 33,
+    "issue_cycle": 33,
+    "completion_cycle": 37,
+    "latency": 4,
+    "units": {
+      "IMUL": 0
+    }
+  },
+  {
+    "uop": 118,
+    "instruction": "ADD R35_b2, R33_b2, R36_b2",
+    "op": "ADD",
+    "sources": [
+      "R33_b2",
+      "R36_b2"
+    ],
+    "destination": "R35_b2",
+    "producer_dependencies": [
+      117,
+      -1
+    ],
+    "scheduler_entry": 44,
+    "required_resources": [
+      "ALU"
+    ],
+    "dispatch_cycle": 19,
+    "operand_ready_cycle": 37,
+    "wakeup_ready_cycle": 37,
+    "source_wakeup_cycles": [
+      37,
+      19
+    ],
+    "selection_cycle": 37,
+    "issue_cycle": 37,
+    "completion_cycle": 38,
+    "latency": 1,
+    "units": {
+      "ALU": 0
+    }
+  },
+  {
+    "uop": 119,
+    "instruction": "FADD F16_b2, F14_b2, F15_b2",
+    "op": "FADD",
+    "sources": [
+      "F14_b2",
+      "F15_b2"
+    ],
+    "destination": "F16_b2",
+    "producer_dependencies": [
+      113,
+      114
+    ],
+    "scheduler_entry": 45,
+    "required_resources": [
+      "FP_ADD"
+    ],
+    "dispatch_cycle": 19,
+    "operand_ready_cycle": 29,
+    "wakeup_ready_cycle": 29,
+    "source_wakeup_cycles": [
+      29,
+      28
+    ],
+    "selection_cycle": 29,
+    "issue_cycle": 29,
+    "completion_cycle": 32,
+    "latency": 3,
+    "units": {
+      "FP_ADD": 0
+    }
+  },
+  {
+    "uop": 120,
+    "instruction": "LOAD R17_b2, [R35_b2 + 0]",
+    "op": "LOAD",
+    "sources": [
+      "R35_b2"
+    ],
+    "destination": "R17_b2",
+    "producer_dependencies": [
+      118
+    ],
+    "scheduler_entry": 2,
+    "required_resources": [
+      "LOAD_AGU"
+    ],
+    "dispatch_cycle": 20,
+    "operand_ready_cycle": 38,
+    "wakeup_ready_cycle": 38,
+    "source_wakeup_cycles": [
+      38
+    ],
+    "selection_cycle": 38,
+    "issue_cycle": 38,
+    "completion_cycle": 43,
+    "latency": 5,
+    "units": {
+      "LOAD_AGU": 0
+    }
+  },
+  {
+    "uop": 121,
+    "instruction": "FMUL F17_b2, F16_b2, F10_b2",
+    "op": "FMUL",
+    "sources": [
+      "F16_b2",
+      "F10_b2"
+    ],
+    "destination": "F17_b2",
+    "producer_dependencies": [
+      119,
+      100
+    ],
+    "scheduler_entry": 4,
+    "required_resources": [
+      "FP_MUL"
+    ],
+    "dispatch_cycle": 20,
+    "operand_ready_cycle": 32,
+    "wakeup_ready_cycle": 32,
+    "source_wakeup_cycles": [
+      32,
+      22
+    ],
+    "selection_cycle": 32,
+    "issue_cycle": 32,
+    "completion_cycle": 36,
+    "latency": 4,
+    "units": {
+      "FP_MUL": 0
+    }
+  },
+  {
+    "uop": 122,
+    "instruction": "ADD R37_b2, R35_b2, R38_b2",
+    "op": "ADD",
+    "sources": [
+      "R35_b2",
+      "R38_b2"
+    ],
+    "destination": "R37_b2",
+    "producer_dependencies": [
+      118,
+      -1
+    ],
+    "scheduler_entry": 7,
+    "required_resources": [
+      "ALU"
+    ],
+    "dispatch_cycle": 20,
+    "operand_ready_cycle": 38,
+    "wakeup_ready_cycle": 38,
+    "source_wakeup_cycles": [
+      38,
+      20
+    ],
+    "selection_cycle": 38,
+    "issue_cycle": 38,
+    "completion_cycle": 39,
+    "latency": 1,
+    "units": {
+      "ALU": 0
+    }
+  },
+  {
+    "uop": 123,
+    "instruction": "LOAD R18_b2, [R37_b2 + 0]",
+    "op": "LOAD",
+    "sources": [
+      "R37_b2"
+    ],
+    "destination": "R18_b2",
+    "producer_dependencies": [
+      122
+    ],
+    "scheduler_entry": 14,
+    "required_resources": [
+      "LOAD_AGU"
+    ],
+    "dispatch_cycle": 20,
+    "operand_ready_cycle": 39,
+    "wakeup_ready_cycle": 39,
+    "source_wakeup_cycles": [
+      39
+    ],
+    "selection_cycle": 39,
+    "issue_cycle": 39,
+    "completion_cycle": 44,
+    "latency": 5,
+    "units": {
+      "LOAD_AGU": 0
+    }
+  },
+  {
+    "uop": 124,
+    "instruction": "FADD F18_b2, F17_b2, F11_b2",
+    "op": "FADD",
+    "sources": [
+      "F17_b2",
+      "F11_b2"
+    ],
+    "destination": "F18_b2",
+    "producer_dependencies": [
+      121,
+      101
+    ],
+    "scheduler_entry": 39,
+    "required_resources": [
+      "FP_ADD"
+    ],
+    "dispatch_cycle": 20,
+    "operand_ready_cycle": 36,
+    "wakeup_ready_cycle": 36,
+    "source_wakeup_cycles": [
+      36,
+      20
+    ],
+    "selection_cycle": 36,
+    "issue_cycle": 36,
+    "completion_cycle": 39,
+    "latency": 3,
+    "units": {
+      "FP_ADD": 0
+    }
+  },
+  {
+    "uop": 125,
+    "instruction": "IMUL R39_b2, R37_b2, R40_b2",
+    "op": "IMUL",
+    "sources": [
+      "R37_b2",
+      "R40_b2"
+    ],
+    "destination": "R39_b2",
+    "producer_dependencies": [
+      122,
+      -1
+    ],
+    "scheduler_entry": 46,
+    "required_resources": [
+      "IMUL"
+    ],
+    "dispatch_cycle": 20,
+    "operand_ready_cycle": 39,
+    "wakeup_ready_cycle": 39,
+    "source_wakeup_cycles": [
+      39,
+      20
+    ],
+    "selection_cycle": 39,
+    "issue_cycle": 39,
+    "completion_cycle": 43,
+    "latency": 4,
+    "units": {
+      "IMUL": 0
+    }
+  },
+  {
+    "uop": 126,
+    "instruction": "ADD R41_b2, R39_b2, R42_b2",
+    "op": "ADD",
+    "sources": [
+      "R39_b2",
+      "R42_b2"
+    ],
+    "destination": "R41_b2",
+    "producer_dependencies": [
+      125,
+      -1
+    ],
+    "scheduler_entry": 5,
+    "required_resources": [
+      "ALU"
+    ],
+    "dispatch_cycle": 21,
+    "operand_ready_cycle": 43,
+    "wakeup_ready_cycle": 43,
+    "source_wakeup_cycles": [
+      43,
+      21
+    ],
+    "selection_cycle": 43,
+    "issue_cycle": 43,
+    "completion_cycle": 44,
+    "latency": 1,
+    "units": {
+      "ALU": 0
+    }
+  },
+  {
+    "uop": 127,
+    "instruction": "STORE [R41_b2 + 0], R18_b2",
+    "op": "STORE",
+    "sources": [
+      "R41_b2",
+      "R18_b2"
+    ],
+    "destination": "",
+    "producer_dependencies": [
+      126,
+      123
+    ],
+    "scheduler_entry": 13,
+    "required_resources": [
+      "STORE_ADDR",
+      "STORE_DATA"
+    ],
+    "dispatch_cycle": 21,
+    "operand_ready_cycle": 44,
+    "wakeup_ready_cycle": 44,
+    "source_wakeup_cycles": [
+      44,
+      44
+    ],
+    "selection_cycle": 44,
+    "issue_cycle": 44,
+    "completion_cycle": 45,
+    "latency": 1,
+    "units": {
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0
+    }
+  },
+  {
+    "uop": 128,
+    "instruction": "ADD R43_b2, R20_b2, R44_b2",
+    "op": "ADD",
+    "sources": [
+      "R20_b2",
+      "R44_b2"
+    ],
+    "destination": "R43_b2",
+    "producer_dependencies": [
+      96,
+      -1
+    ],
+    "scheduler_entry": 15,
+    "required_resources": [
+      "ALU"
+    ],
+    "dispatch_cycle": 21,
+    "operand_ready_cycle": 21,
+    "wakeup_ready_cycle": 21,
+    "source_wakeup_cycles": [
+      21,
+      21
+    ],
+    "selection_cycle": 22,
+    "issue_cycle": 22,
+    "completion_cycle": 23,
+    "latency": 1,
+    "units": {
+      "ALU": 1
+    }
+  },
+  {
+    "uop": 129,
+    "instruction": "ADD R45_b2, R24_b2, R46_b2",
+    "op": "ADD",
+    "sources": [
+      "R24_b2",
+      "R46_b2"
+    ],
+    "destination": "R45_b2",
+    "producer_dependencies": [
+      104,
+      -1
+    ],
+    "scheduler_entry": 28,
+    "required_resources": [
+      "ALU"
+    ],
+    "dispatch_cycle": 21,
+    "operand_ready_cycle": 21,
+    "wakeup_ready_cycle": 21,
+    "source_wakeup_cycles": [
+      21,
+      21
+    ],
+    "selection_cycle": 22,
+    "issue_cycle": 22,
+    "completion_cycle": 23,
+    "latency": 1,
+    "units": {
+      "ALU": 2
+    }
+  },
+  {
+    "uop": 130,
+    "instruction": "LOAD R19_b2, [R43_b2 + 0]",
+    "op": "LOAD",
+    "sources": [
+      "R43_b2"
+    ],
+    "destination": "R19_b2",
+    "producer_dependencies": [
+      128
+    ],
+    "scheduler_entry": 34,
+    "required_resources": [
+      "LOAD_AGU"
+    ],
+    "dispatch_cycle": 21,
+    "operand_ready_cycle": 23,
+    "wakeup_ready_cycle": 23,
+    "source_wakeup_cycles": [
+      23
+    ],
+    "selection_cycle": 23,
+    "issue_cycle": 23,
+    "completion_cycle": 28,
+    "latency": 5,
+    "units": {
+      "LOAD_AGU": 1
+    }
+  },
+  {
+    "uop": 131,
+    "instruction": "LOAD R20_b2, [R45_b2 + 0]",
+    "op": "LOAD",
+    "sources": [
+      "R45_b2"
+    ],
+    "destination": "R20_b2",
+    "producer_dependencies": [
+      129
+    ],
+    "scheduler_entry": 41,
+    "required_resources": [
+      "LOAD_AGU"
+    ],
+    "dispatch_cycle": 21,
+    "operand_ready_cycle": 23,
+    "wakeup_ready_cycle": 23,
+    "source_wakeup_cycles": [
+      23
+    ],
+    "selection_cycle": 24,
+    "issue_cycle": 24,
+    "completion_cycle": 29,
+    "latency": 5,
+    "units": {
+      "LOAD_AGU": 0
+    }
+  },
+  {
+    "uop": 132,
+    "instruction": "FMUL F19_b2, F18_b2, F12_b2",
+    "op": "FMUL",
+    "sources": [
+      "F18_b2",
+      "F12_b2"
+    ],
+    "destination": "F19_b2",
+    "producer_dependencies": [
+      124,
+      106
+    ],
+    "scheduler_entry": 8,
+    "required_resources": [
+      "FP_MUL"
+    ],
+    "dispatch_cycle": 22,
+    "operand_ready_cycle": 39,
+    "wakeup_ready_cycle": 39,
+    "source_wakeup_cycles": [
+      39,
+      25
+    ],
+    "selection_cycle": 39,
+    "issue_cycle": 39,
+    "completion_cycle": 43,
+    "latency": 4,
+    "units": {
+      "FP_MUL": 0
+    }
+  },
+  {
+    "uop": 133,
+    "instruction": "FADD F20_b2, F19_b2, F16_b2",
+    "op": "FADD",
+    "sources": [
+      "F19_b2",
+      "F16_b2"
+    ],
+    "destination": "F20_b2",
+    "producer_dependencies": [
+      132,
+      119
+    ],
+    "scheduler_entry": 15,
+    "required_resources": [
+      "FP_ADD"
+    ],
+    "dispatch_cycle": 22,
+    "operand_ready_cycle": 43,
+    "wakeup_ready_cycle": 43,
+    "source_wakeup_cycles": [
+      43,
+      32
+    ],
+    "selection_cycle": 43,
+    "issue_cycle": 43,
+    "completion_cycle": 46,
+    "latency": 3,
+    "units": {
+      "FP_ADD": 0
+    }
+  },
+  {
+    "uop": 134,
+    "instruction": "ADD R47_b2, R43_b2, R48_b2",
+    "op": "ADD",
+    "sources": [
+      "R43_b2",
+      "R48_b2"
+    ],
+    "destination": "R47_b2",
+    "producer_dependencies": [
+      128,
+      -1
+    ],
+    "scheduler_entry": 25,
+    "required_resources": [
+      "ALU"
+    ],
+    "dispatch_cycle": 22,
+    "operand_ready_cycle": 23,
+    "wakeup_ready_cycle": 23,
+    "source_wakeup_cycles": [
+      23,
+      22
+    ],
+    "selection_cycle": 23,
+    "issue_cycle": 23,
+    "completion_cycle": 24,
+    "latency": 1,
+    "units": {
+      "ALU": 0
+    }
+  },
+  {
+    "uop": 135,
+    "instruction": "IMUL R49_b2, R47_b2, R50_b2",
+    "op": "IMUL",
+    "sources": [
+      "R47_b2",
+      "R50_b2"
+    ],
+    "destination": "R49_b2",
+    "producer_dependencies": [
+      134,
+      -1
+    ],
+    "scheduler_entry": 28,
+    "required_resources": [
+      "IMUL"
+    ],
+    "dispatch_cycle": 22,
+    "operand_ready_cycle": 24,
+    "wakeup_ready_cycle": 24,
+    "source_wakeup_cycles": [
+      24,
+      22
+    ],
+    "selection_cycle": 24,
+    "issue_cycle": 24,
+    "completion_cycle": 28,
+    "latency": 4,
+    "units": {
+      "IMUL": 0
+    }
+  },
+  {
+    "uop": 136,
+    "instruction": "LOAD R21_b2, [R49_b2 + 0]",
+    "op": "LOAD",
+    "sources": [
+      "R49_b2"
+    ],
+    "destination": "R21_b2",
+    "producer_dependencies": [
+      135
+    ],
+    "scheduler_entry": 30,
+    "required_resources": [
+      "LOAD_AGU"
+    ],
+    "dispatch_cycle": 22,
+    "operand_ready_cycle": 28,
+    "wakeup_ready_cycle": 28,
+    "source_wakeup_cycles": [
+      28
+    ],
+    "selection_cycle": 28,
+    "issue_cycle": 28,
+    "completion_cycle": 33,
+    "latency": 5,
+    "units": {
+      "LOAD_AGU": 1
+    }
+  },
+  {
+    "uop": 137,
+    "instruction": "FADD F21_b2, F20_b2, F17_b2",
+    "op": "FADD",
+    "sources": [
+      "F20_b2",
+      "F17_b2"
+    ],
+    "destination": "F21_b2",
+    "producer_dependencies": [
+      133,
+      121
+    ],
+    "scheduler_entry": 42,
+    "required_resources": [
+      "FP_ADD"
+    ],
+    "dispatch_cycle": 22,
+    "operand_ready_cycle": 46,
+    "wakeup_ready_cycle": 46,
+    "source_wakeup_cycles": [
+      46,
+      36
+    ],
+    "selection_cycle": 46,
+    "issue_cycle": 46,
+    "completion_cycle": 49,
+    "latency": 3,
+    "units": {
+      "FP_ADD": 0
+    }
+  },
+  {
+    "uop": 138,
+    "instruction": "ADD R51_b2, R49_b2, R52_b2",
+    "op": "ADD",
+    "sources": [
+      "R49_b2",
+      "R52_b2"
+    ],
+    "destination": "R51_b2",
+    "producer_dependencies": [
+      135,
+      -1
+    ],
+    "scheduler_entry": 17,
+    "required_resources": [
+      "ALU"
+    ],
+    "dispatch_cycle": 23,
+    "operand_ready_cycle": 28,
+    "wakeup_ready_cycle": 29,
+    "source_wakeup_cycles": [
+      29,
+      23
+    ],
+    "selection_cycle": 29,
+    "issue_cycle": 29,
+    "completion_cycle": 30,
+    "latency": 1,
+    "units": {
+      "ALU": 0
+    }
+  },
+  {
+    "uop": 139,
+    "instruction": "LOAD R22_b2, [R51_b2 + 0]",
+    "op": "LOAD",
+    "sources": [
+      "R51_b2"
+    ],
+    "destination": "R22_b2",
+    "producer_dependencies": [
+      138
+    ],
+    "scheduler_entry": 22,
+    "required_resources": [
+      "LOAD_AGU"
+    ],
+    "dispatch_cycle": 23,
+    "operand_ready_cycle": 30,
+    "wakeup_ready_cycle": 30,
+    "source_wakeup_cycles": [
+      30
+    ],
+    "selection_cycle": 30,
+    "issue_cycle": 30,
+    "completion_cycle": 35,
+    "latency": 5,
+    "units": {
+      "LOAD_AGU": 0
+    }
+  },
+  {
+    "uop": 140,
+    "instruction": "FMUL F22_b2, F21_b2, F19_b2",
+    "op": "FMUL",
+    "sources": [
+      "F21_b2",
+      "F19_b2"
+    ],
+    "destination": "F22_b2",
+    "producer_dependencies": [
+      137,
+      132
+    ],
+    "scheduler_entry": 25,
+    "required_resources": [
+      "FP_MUL"
+    ],
+    "dispatch_cycle": 23,
+    "operand_ready_cycle": 49,
+    "wakeup_ready_cycle": 49,
+    "source_wakeup_cycles": [
+      49,
+      43
+    ],
+    "selection_cycle": 49,
+    "issue_cycle": 49,
+    "completion_cycle": 53,
+    "latency": 4,
+    "units": {
+      "FP_MUL": 0
+    }
+  },
+  {
+    "uop": 141,
+    "instruction": "ADD R53_b2, R51_b2, R54_b2",
+    "op": "ADD",
+    "sources": [
+      "R51_b2",
+      "R54_b2"
+    ],
+    "destination": "R53_b2",
+    "producer_dependencies": [
+      138,
+      -1
+    ],
+    "scheduler_entry": 32,
+    "required_resources": [
+      "ALU"
+    ],
+    "dispatch_cycle": 23,
+    "operand_ready_cycle": 30,
+    "wakeup_ready_cycle": 30,
+    "source_wakeup_cycles": [
+      30,
+      23
+    ],
+    "selection_cycle": 30,
+    "issue_cycle": 30,
+    "completion_cycle": 31,
+    "latency": 1,
+    "units": {
+      "ALU": 0
+    }
+  },
+  {
+    "uop": 142,
+    "instruction": "STORE [R53_b2 + 0], R22_b2",
+    "op": "STORE",
+    "sources": [
+      "R53_b2",
+      "R22_b2"
+    ],
+    "destination": "",
+    "producer_dependencies": [
+      141,
+      139
+    ],
+    "scheduler_entry": 34,
+    "required_resources": [
+      "STORE_ADDR",
+      "STORE_DATA"
+    ],
+    "dispatch_cycle": 23,
+    "operand_ready_cycle": 35,
+    "wakeup_ready_cycle": 35,
+    "source_wakeup_cycles": [
+      31,
+      35
+    ],
+    "selection_cycle": 35,
+    "issue_cycle": 35,
+    "completion_cycle": 36,
+    "latency": 1,
+    "units": {
+      "STORE_ADDR": 0,
+      "STORE_DATA": 0
+    }
+  },
+  {
+    "uop": 143,
+    "instruction": "ADD R55_b2, R55_b2, R56_b2",
+    "op": "ADD",
+    "sources": [
+      "R55_b2",
+      "R56_b2"
+    ],
+    "destination": "R55_b2",
+    "producer_dependencies": [
+      -1,
+      -1
+    ],
+    "scheduler_entry": 47,
+    "required_resources": [
+      "ALU"
+    ],
+    "dispatch_cycle": 23,
+    "operand_ready_cycle": 23,
+    "wakeup_ready_cycle": 23,
+    "source_wakeup_cycles": [
+      23,
+      23
+    ],
+    "selection_cycle": 24,
+    "issue_cycle": 24,
+    "completion_cycle": 25,
+    "latency": 1,
+    "units": {
+      "ALU": 0
+    }
+  }
+]

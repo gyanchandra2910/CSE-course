@@ -1,0 +1,164 @@
+========================================================================================================
+EXP-03: MULTI-LEVEL CACHE DESIGN
+========================================================================================================
+Workload profile : FULL
+Main memory      : 64 MB, byte-addressable, 26-bit addresses
+Cache line       : 64 bytes
+L1/L2/L3         : 32 KB @ 1 cycle, 256 KB @ 5 cycles, 2 MB @ 20 cycles
+DRAM latency     : 100 cycles
+Hierarchy policy : L1 -> L2 -> L3 -> DRAM, inclusive fills, LRU
+Write policy     : write-allocate/write-back placement; write-back traffic omitted
+Caches are NOT cleared between workload phases.
+
+WORKLOAD
+Embedding lookups : 8,192 (16 values each)
+Matrix             : 256 x 256
+Activation tensor  : 1,048,576 input/output elements
+Projection         : 64x256 * 256x128
+
+CONFIGURATIONS
+A: L1=1-way, L2=2-way, L3=4-way - Baseline from the assignment
+B: L1=2-way, L2=4-way, L3=8-way - Higher associativity at every level
+C: L1=4-way, L2=4-way, L3=8-way - More L1 ways while keeping L2/L3 equal to B
+
+Running configuration A (1/3)...
+  Phase 1/4: Embedding / Lookup
+  Phase 2/4: Matrix / Tensor
+  Phase 3/4: Activation
+  Phase 4/4: Output / Projection
+
+========================================================================================================
+CONFIGURATION A: L1=1-way, L2=2-way, L3=4-way
+Baseline from the assignment
+========================================================================================================
+PHASE-WISE CACHE BEHAVIOR (L2/L3 rates are local/conditional miss rates)
+Phase               | CPU Accesses | L1 Miss | L2 Local Miss | L3 Local Miss | DRAM   
+--------------------+--------------+---------+---------------+---------------+--------
+Embedding / Lookup  | 131,072      | 5.69%   | 99.50%        | 82.81%        | 6,146  
+Matrix / Tensor     | 33,685,504   | 50.32%  | 1.68%         | 4.30%         | 12,218 
+Activation          | 2,097,152    | 100.00% | 6.25%         | 99.92%        | 130,961
+Output / Projection | 4,210,688    | 50.53%  | 0.17%         | 100.00%       | 3,584  
+
+PHASE-WISE HITS AND MISSES
+Phase               | L1 Hits    | L1 Misses  | L2 Hits    | L2 Misses | L3 Hits | L3 Misses
+--------------------+------------+------------+------------+-----------+---------+----------
+Embedding / Lookup  | 123,613    | 7,459      | 37         | 7,422     | 1,276   | 6,146    
+Matrix / Tensor     | 16,734,720 | 16,950,784 | 16,666,432 | 284,352   | 272,134 | 12,218   
+Activation          | 0          | 2,097,152  | 1,966,080  | 131,072   | 111     | 130,961  
+Output / Projection | 2,083,002  | 2,127,686  | 2,124,102  | 3,584     | 0       | 3,584    
+
+PHASE-WISE PERFORMANCE
+Phase               | Memory Cycles | AMAT (cycles/access)
+--------------------+---------------+---------------------
+Embedding / Lookup  | 931,407       | 7.1061              
+Matrix / Tensor     | 125,348,264   | 3.7211              
+Activation          | 28,300,452    | 13.4947             
+Output / Projection | 15,279,198    | 3.6287              
+
+OVERALL LEVEL TOTALS
+Level | Ways | Lookups    | Hits       | Misses     | Local Miss | Evictions  | Invalidations
+------+------+------------+------------+------------+------------+------------+--------------
+L1    | 1    | 40,124,416 | 18,941,335 | 21,183,081 | 52.79%     | 21,182,569 | 0            
+L2    | 2    | 21,183,081 | 20,756,651 | 426,430    | 2.01%      | 422,334    | 0            
+L3    | 4    | 426,430    | 273,521    | 152,909    | 35.86%     | 120,141    | 0            
+Overall: DRAM=152,909, Cycles=169,859,321, AMAT=4.2333, Simulator runtime=102.79 s
+
+Running configuration B (2/3)...
+  Phase 1/4: Embedding / Lookup
+  Phase 2/4: Matrix / Tensor
+  Phase 3/4: Activation
+  Phase 4/4: Output / Projection
+
+========================================================================================================
+CONFIGURATION B: L1=2-way, L2=4-way, L3=8-way
+Higher associativity at every level
+========================================================================================================
+PHASE-WISE CACHE BEHAVIOR (L2/L3 rates are local/conditional miss rates)
+Phase               | CPU Accesses | L1 Miss | L2 Local Miss | L3 Local Miss | DRAM   
+--------------------+--------------+---------+---------------+---------------+--------
+Embedding / Lookup  | 131,072      | 5.66%   | 99.99%        | 82.79%        | 6,146  
+Matrix / Tensor     | 33,685,504   | 50.23%  | 2.49%         | 2.90%         | 12,218 
+Activation          | 2,097,152    | 6.25%   | 100.00%       | 99.92%        | 130,969
+Output / Projection | 4,210,688    | 50.44%  | 0.17%         | 100.00%       | 3,584  
+
+PHASE-WISE HITS AND MISSES
+Phase               | L1 Hits    | L1 Misses  | L2 Hits    | L2 Misses | L3 Hits | L3 Misses
+--------------------+------------+------------+------------+-----------+---------+----------
+Embedding / Lookup  | 123,647    | 7,425      | 1          | 7,424     | 1,278   | 6,146    
+Matrix / Tensor     | 16,765,440 | 16,920,064 | 16,499,338 | 420,726   | 408,508 | 12,218   
+Activation          | 1,966,080  | 131,072    | 0          | 131,072   | 103     | 130,969  
+Output / Projection | 2,086,962  | 2,123,726  | 2,120,142  | 3,584     | 0       | 3,584    
+
+PHASE-WISE PERFORMANCE
+Phase               | Memory Cycles | AMAT (cycles/access)
+--------------------+---------------+---------------------
+Embedding / Lookup  | 931,277       | 7.1051              
+Matrix / Tensor     | 127,922,144   | 3.7975              
+Activation          | 18,470,852    | 8.8076              
+Output / Projection | 15,259,398    | 3.6240              
+
+OVERALL LEVEL TOTALS
+Level | Ways | Lookups    | Hits       | Misses     | Local Miss | Evictions  | Invalidations
+------+------+------------+------------+------------+------------+------------+--------------
+L1    | 2    | 40,124,416 | 20,942,129 | 19,182,287 | 47.81%     | 19,181,772 | 3            
+L2    | 4    | 19,182,287 | 18,619,481 | 562,806    | 2.93%      | 558,710    | 0            
+L3    | 8    | 562,806    | 409,889    | 152,917    | 27.17%     | 120,149    | 0            
+Overall: DRAM=152,917, Cycles=162,583,671, AMAT=4.0520, Simulator runtime=72.37 s
+
+Running configuration C (3/3)...
+  Phase 1/4: Embedding / Lookup
+  Phase 2/4: Matrix / Tensor
+  Phase 3/4: Activation
+  Phase 4/4: Output / Projection
+
+========================================================================================================
+CONFIGURATION C: L1=4-way, L2=4-way, L3=8-way
+More L1 ways while keeping L2/L3 equal to B
+========================================================================================================
+PHASE-WISE CACHE BEHAVIOR (L2/L3 rates are local/conditional miss rates)
+Phase               | CPU Accesses | L1 Miss | L2 Local Miss | L3 Local Miss | DRAM   
+--------------------+--------------+---------+---------------+---------------+--------
+Embedding / Lookup  | 131,072      | 5.66%   | 99.99%        | 82.85%        | 6,146  
+Matrix / Tensor     | 33,685,504   | 50.23%  | 2.49%         | 2.90%         | 12,218 
+Activation          | 2,097,152    | 6.25%   | 100.00%       | 99.92%        | 130,969
+Output / Projection | 4,210,688    | 50.44%  | 0.17%         | 100.00%       | 3,584  
+
+PHASE-WISE HITS AND MISSES
+Phase               | L1 Hits    | L1 Misses  | L2 Hits    | L2 Misses | L3 Hits | L3 Misses
+--------------------+------------+------------+------------+-----------+---------+----------
+Embedding / Lookup  | 123,653    | 7,419      | 1          | 7,418     | 1,272   | 6,146    
+Matrix / Tensor     | 16,765,920 | 16,919,584 | 16,498,858 | 420,726   | 408,508 | 12,218   
+Activation          | 1,966,080  | 131,072    | 0          | 131,072   | 103     | 130,969  
+Output / Projection | 2,087,024  | 2,123,664  | 2,120,080  | 3,584     | 0       | 3,584    
+
+PHASE-WISE PERFORMANCE
+Phase               | Memory Cycles | AMAT (cycles/access)
+--------------------+---------------+---------------------
+Embedding / Lookup  | 931,127       | 7.1039              
+Matrix / Tensor     | 127,919,744   | 3.7975              
+Activation          | 18,470,852    | 8.8076              
+Output / Projection | 15,259,088    | 3.6239              
+
+OVERALL LEVEL TOTALS
+Level | Ways | Lookups    | Hits       | Misses     | Local Miss | Evictions  | Invalidations
+------+------+------------+------------+------------+------------+------------+--------------
+L1    | 4    | 40,124,416 | 20,942,677 | 19,181,739 | 47.81%     | 19,180,111 | 1,116        
+L2    | 4    | 19,181,739 | 18,618,939 | 562,800    | 2.93%      | 558,704    | 0            
+L3    | 8    | 562,800    | 409,883    | 152,917    | 27.17%     | 120,149    | 0            
+Overall: DRAM=152,917, Cycles=162,580,811, AMAT=4.0519, Simulator runtime=65.09 s
+
+========================================================================================================
+COMPLETE CONFIGURATION COMPARISON
+========================================================================================================
+Config | L1/L2/L3 Ways | L1 Miss | L2 Local | L3 Local | DRAM    | AMAT   | Runtime(s)
+-------+---------------+---------+----------+----------+---------+--------+-----------
+A      | 1/2/4         | 52.79%  | 2.01%    | 35.86%   | 152,909 | 4.2333 | 102.79    
+B      | 2/4/8         | 47.81%  | 2.93%    | 27.17%   | 152,917 | 4.0520 | 72.37     
+C      | 4/4/8         | 47.81%  | 2.93%    | 27.17%   | 152,917 | 4.0519 | 65.09     
+
+Lowest measured AMAT: Configuration C (4.0519 cycles/access).
+This is a measured result, not an automatic architectural recommendation; hardware complexity must also be considered.
+
+Saved phase CSV         : exp03_results\exp03_phase_results.csv
+Saved configuration CSV : exp03_results\exp03_configuration_results.csv
+Saved terminal log      : exp03_results\exp03_terminal_output.txt

@@ -1,0 +1,198 @@
+requirement,status
+"original_baseline: all uops dispatched, issued and completed",PASS
+original_baseline: capacity and invariant pass per cycle,PASS
+"original_baseline: source operands, destination, producers, scheduler slot and event cycles recorded",PASS
+original_baseline: no early dependent issue,PASS
+"original_baseline: per-cycle ready, selected, issued, waiting and resources present",PASS
+original_baseline: every ready-unselected occurrence has exact cause,PASS
+"original_baseline: streams, logs, lifecycle, cycle, wakeup and wait files present",PASS
+"dependency_A24: all uops dispatched, issued and completed",PASS
+dependency_A24: capacity and invariant pass per cycle,PASS
+"dependency_A24: source operands, destination, producers, scheduler slot and event cycles recorded",PASS
+dependency_A24: no early dependent issue,PASS
+"dependency_A24: per-cycle ready, selected, issued, waiting and resources present",PASS
+dependency_A24: every ready-unselected occurrence has exact cause,PASS
+"dependency_A24: streams, logs, lifecycle, cycle, wakeup and wait files present",PASS
+"dependency_B24: all uops dispatched, issued and completed",PASS
+dependency_B24: capacity and invariant pass per cycle,PASS
+"dependency_B24: source operands, destination, producers, scheduler slot and event cycles recorded",PASS
+dependency_B24: no early dependent issue,PASS
+"dependency_B24: per-cycle ready, selected, issued, waiting and resources present",PASS
+dependency_B24: every ready-unselected occurrence has exact cause,PASS
+"dependency_B24: streams, logs, lifecycle, cycle, wakeup and wait files present",PASS
+"original_sched12: all uops dispatched, issued and completed",PASS
+original_sched12: capacity and invariant pass per cycle,PASS
+"original_sched12: source operands, destination, producers, scheduler slot and event cycles recorded",PASS
+original_sched12: no early dependent issue,PASS
+"original_sched12: per-cycle ready, selected, issued, waiting and resources present",PASS
+original_sched12: every ready-unselected occurrence has exact cause,PASS
+"original_sched12: streams, logs, lifecycle, cycle, wakeup and wait files present",PASS
+"original_sched48: all uops dispatched, issued and completed",PASS
+original_sched48: capacity and invariant pass per cycle,PASS
+"original_sched48: source operands, destination, producers, scheduler slot and event cycles recorded",PASS
+original_sched48: no early dependent issue,PASS
+"original_sched48: per-cycle ready, selected, issued, waiting and resources present",PASS
+original_sched48: every ready-unselected occurrence has exact cause,PASS
+"original_sched48: streams, logs, lifecycle, cycle, wakeup and wait files present",PASS
+"original_bandwidth3_3: all uops dispatched, issued and completed",PASS
+original_bandwidth3_3: capacity and invariant pass per cycle,PASS
+"original_bandwidth3_3: source operands, destination, producers, scheduler slot and event cycles recorded",PASS
+original_bandwidth3_3: no early dependent issue,PASS
+"original_bandwidth3_3: per-cycle ready, selected, issued, waiting and resources present",PASS
+original_bandwidth3_3: every ready-unselected occurrence has exact cause,PASS
+"original_bandwidth3_3: streams, logs, lifecycle, cycle, wakeup and wait files present",PASS
+"original_issue3_only: all uops dispatched, issued and completed",PASS
+original_issue3_only: capacity and invariant pass per cycle,PASS
+"original_issue3_only: source operands, destination, producers, scheduler slot and event cycles recorded",PASS
+original_issue3_only: no early dependent issue,PASS
+"original_issue3_only: per-cycle ready, selected, issued, waiting and resources present",PASS
+original_issue3_only: every ready-unselected occurrence has exact cause,PASS
+"original_issue3_only: streams, logs, lifecycle, cycle, wakeup and wait files present",PASS
+"original_wakeup3_only: all uops dispatched, issued and completed",PASS
+original_wakeup3_only: capacity and invariant pass per cycle,PASS
+"original_wakeup3_only: source operands, destination, producers, scheduler slot and event cycles recorded",PASS
+original_wakeup3_only: no early dependent issue,PASS
+"original_wakeup3_only: per-cycle ready, selected, issued, waiting and resources present",PASS
+original_wakeup3_only: every ready-unselected occurrence has exact cause,PASS
+"original_wakeup3_only: streams, logs, lifecycle, cycle, wakeup and wait files present",PASS
+"original_ALU4: all uops dispatched, issued and completed",PASS
+original_ALU4: capacity and invariant pass per cycle,PASS
+"original_ALU4: source operands, destination, producers, scheduler slot and event cycles recorded",PASS
+original_ALU4: no early dependent issue,PASS
+"original_ALU4: per-cycle ready, selected, issued, waiting and resources present",PASS
+original_ALU4: every ready-unselected occurrence has exact cause,PASS
+"original_ALU4: streams, logs, lifecycle, cycle, wakeup and wait files present",PASS
+"original_IMUL2: all uops dispatched, issued and completed",PASS
+original_IMUL2: capacity and invariant pass per cycle,PASS
+"original_IMUL2: source operands, destination, producers, scheduler slot and event cycles recorded",PASS
+original_IMUL2: no early dependent issue,PASS
+"original_IMUL2: per-cycle ready, selected, issued, waiting and resources present",PASS
+original_IMUL2: every ready-unselected occurrence has exact cause,PASS
+"original_IMUL2: streams, logs, lifecycle, cycle, wakeup and wait files present",PASS
+"original_LOAD3: all uops dispatched, issued and completed",PASS
+original_LOAD3: capacity and invariant pass per cycle,PASS
+"original_LOAD3: source operands, destination, producers, scheduler slot and event cycles recorded",PASS
+original_LOAD3: no early dependent issue,PASS
+"original_LOAD3: per-cycle ready, selected, issued, waiting and resources present",PASS
+original_LOAD3: every ready-unselected occurrence has exact cause,PASS
+"original_LOAD3: streams, logs, lifecycle, cycle, wakeup and wait files present",PASS
+"original_issue8: all uops dispatched, issued and completed",PASS
+original_issue8: capacity and invariant pass per cycle,PASS
+"original_issue8: source operands, destination, producers, scheduler slot and event cycles recorded",PASS
+original_issue8: no early dependent issue,PASS
+"original_issue8: per-cycle ready, selected, issued, waiting and resources present",PASS
+original_issue8: every ready-unselected occurrence has exact cause,PASS
+"original_issue8: streams, logs, lifecycle, cycle, wakeup and wait files present",PASS
+"extended144_baseline: all uops dispatched, issued and completed",PASS
+extended144_baseline: capacity and invariant pass per cycle,PASS
+"extended144_baseline: source operands, destination, producers, scheduler slot and event cycles recorded",PASS
+extended144_baseline: no early dependent issue,PASS
+"extended144_baseline: per-cycle ready, selected, issued, waiting and resources present",PASS
+extended144_baseline: every ready-unselected occurrence has exact cause,PASS
+"extended144_baseline: streams, logs, lifecycle, cycle, wakeup and wait files present",PASS
+"extended144_sched48: all uops dispatched, issued and completed",PASS
+extended144_sched48: capacity and invariant pass per cycle,PASS
+"extended144_sched48: source operands, destination, producers, scheduler slot and event cycles recorded",PASS
+extended144_sched48: no early dependent issue,PASS
+"extended144_sched48: per-cycle ready, selected, issued, waiting and resources present",PASS
+extended144_sched48: every ready-unselected occurrence has exact cause,PASS
+"extended144_sched48: streams, logs, lifecycle, cycle, wakeup and wait files present",PASS
+"extended144_ALU4: all uops dispatched, issued and completed",PASS
+extended144_ALU4: capacity and invariant pass per cycle,PASS
+"extended144_ALU4: source operands, destination, producers, scheduler slot and event cycles recorded",PASS
+extended144_ALU4: no early dependent issue,PASS
+"extended144_ALU4: per-cycle ready, selected, issued, waiting and resources present",PASS
+extended144_ALU4: every ready-unselected occurrence has exact cause,PASS
+"extended144_ALU4: streams, logs, lifecycle, cycle, wakeup and wait files present",PASS
+"extended144_IMUL2: all uops dispatched, issued and completed",PASS
+extended144_IMUL2: capacity and invariant pass per cycle,PASS
+"extended144_IMUL2: source operands, destination, producers, scheduler slot and event cycles recorded",PASS
+extended144_IMUL2: no early dependent issue,PASS
+"extended144_IMUL2: per-cycle ready, selected, issued, waiting and resources present",PASS
+extended144_IMUL2: every ready-unselected occurrence has exact cause,PASS
+"extended144_IMUL2: streams, logs, lifecycle, cycle, wakeup and wait files present",PASS
+"extended144_LOAD3: all uops dispatched, issued and completed",PASS
+extended144_LOAD3: capacity and invariant pass per cycle,PASS
+"extended144_LOAD3: source operands, destination, producers, scheduler slot and event cycles recorded",PASS
+extended144_LOAD3: no early dependent issue,PASS
+"extended144_LOAD3: per-cycle ready, selected, issued, waiting and resources present",PASS
+extended144_LOAD3: every ready-unselected occurrence has exact cause,PASS
+"extended144_LOAD3: streams, logs, lifecycle, cycle, wakeup and wait files present",PASS
+"extended144_issue8: all uops dispatched, issued and completed",PASS
+extended144_issue8: capacity and invariant pass per cycle,PASS
+"extended144_issue8: source operands, destination, producers, scheduler slot and event cycles recorded",PASS
+extended144_issue8: no early dependent issue,PASS
+"extended144_issue8: per-cycle ready, selected, issued, waiting and resources present",PASS
+extended144_issue8: every ready-unselected occurrence has exact cause,PASS
+"extended144_issue8: streams, logs, lifecycle, cycle, wakeup and wait files present",PASS
+"extended144_wakeup12: all uops dispatched, issued and completed",PASS
+extended144_wakeup12: capacity and invariant pass per cycle,PASS
+"extended144_wakeup12: source operands, destination, producers, scheduler slot and event cycles recorded",PASS
+extended144_wakeup12: no early dependent issue,PASS
+"extended144_wakeup12: per-cycle ready, selected, issued, waiting and resources present",PASS
+extended144_wakeup12: every ready-unselected occurrence has exact cause,PASS
+"extended144_wakeup12: streams, logs, lifecycle, cycle, wakeup and wait files present",PASS
+"extended144_sched12: all uops dispatched, issued and completed",PASS
+extended144_sched12: capacity and invariant pass per cycle,PASS
+"extended144_sched12: source operands, destination, producers, scheduler slot and event cycles recorded",PASS
+extended144_sched12: no early dependent issue,PASS
+"extended144_sched12: per-cycle ready, selected, issued, waiting and resources present",PASS
+extended144_sched12: every ready-unselected occurrence has exact cause,PASS
+"extended144_sched12: streams, logs, lifecycle, cycle, wakeup and wait files present",PASS
+"original_nonpipelined_sensitivity: all uops dispatched, issued and completed",PASS
+original_nonpipelined_sensitivity: capacity and invariant pass per cycle,PASS
+"original_nonpipelined_sensitivity: source operands, destination, producers, scheduler slot and event cycles recorded",PASS
+original_nonpipelined_sensitivity: no early dependent issue,PASS
+"original_nonpipelined_sensitivity: per-cycle ready, selected, issued, waiting and resources present",PASS
+original_nonpipelined_sensitivity: every ready-unselected occurrence has exact cause,PASS
+"original_nonpipelined_sensitivity: streams, logs, lifecycle, cycle, wakeup and wait files present",PASS
+"counter_serial12_sched24: all uops dispatched, issued and completed",PASS
+counter_serial12_sched24: capacity and invariant pass per cycle,PASS
+"counter_serial12_sched24: source operands, destination, producers, scheduler slot and event cycles recorded",PASS
+counter_serial12_sched24: no early dependent issue,PASS
+"counter_serial12_sched24: per-cycle ready, selected, issued, waiting and resources present",PASS
+counter_serial12_sched24: every ready-unselected occurrence has exact cause,PASS
+"counter_serial12_sched24: streams, logs, lifecycle, cycle, wakeup and wait files present",PASS
+"counter_serial12_sched48: all uops dispatched, issued and completed",PASS
+counter_serial12_sched48: capacity and invariant pass per cycle,PASS
+"counter_serial12_sched48: source operands, destination, producers, scheduler slot and event cycles recorded",PASS
+counter_serial12_sched48: no early dependent issue,PASS
+"counter_serial12_sched48: per-cycle ready, selected, issued, waiting and resources present",PASS
+counter_serial12_sched48: every ready-unselected occurrence has exact cause,PASS
+"counter_serial12_sched48: streams, logs, lifecycle, cycle, wakeup and wait files present",PASS
+Exact full 48-uop original workload retained,PASS
+Three complete kernel instances preserve original streams,PASS
+Dependency versions use 24 operations with identical mix,PASS
+All scheduler capacities 12/24/48 use the same full workload,PASS
+Coupled width3/wakeup3 and baseline width6/wakeup6 included,PASS
+Independent issue and wakeup controls included,PASS
+original sched48: exactly named single resource changed,PASS
+original sched48: identical input stream,PASS
+original ALU4: exactly named single resource changed,PASS
+original ALU4: identical input stream,PASS
+original IMUL2: exactly named single resource changed,PASS
+original IMUL2: identical input stream,PASS
+original LOAD3: exactly named single resource changed,PASS
+original LOAD3: identical input stream,PASS
+original issue8: exactly named single resource changed,PASS
+original issue8: identical input stream,PASS
+extended144 sched48: exactly named single resource changed,PASS
+extended144 sched48: identical input stream,PASS
+extended144 ALU4: exactly named single resource changed,PASS
+extended144 ALU4: identical input stream,PASS
+extended144 IMUL2: exactly named single resource changed,PASS
+extended144 IMUL2: identical input stream,PASS
+extended144 LOAD3: exactly named single resource changed,PASS
+extended144 LOAD3: identical input stream,PASS
+extended144 issue8: exactly named single resource changed,PASS
+extended144 issue8: identical input stream,PASS
+Detailed IMUL case has at least two ready uops,PASS
+Detailed WAKEUP_BANDWIDTH case has at least two ready uops,PASS
+Detailed LOAD_AGU case has at least two ready uops,PASS
+Three detailed ready cases use three distinct cycles,PASS
+Idle incompatible units while a ready uop waits,PASS
+Crime scene reports entire scheduler snapshot,PASS
+Proposed scheduler48 improves longer same-kernel stream,PASS
+Counterexample is a small identical serial workload,PASS
+A larger original scheduler shows little improvement,PASS
+Nonpipelined sensitivity explicitly included,PASS

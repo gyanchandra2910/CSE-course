@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "pass1_unit_tests": 19,
+  "pass1_randomized_streams": 150,
+  "pass2_requirement_checks": 197,
+  "pass3_independent_checks": 42492,
+  "experiments": 23,
+  "pass3_cycles_reconstructed": 1108,
+  "pass3_files_reproduced_exactly": 276
+}

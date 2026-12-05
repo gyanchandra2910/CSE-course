@@ -1,0 +1,386 @@
+[
+  {
+    "uop": 0,
+    "instruction": "IMUL R60, R60, R2",
+    "op": "IMUL",
+    "sources": [
+      "R60",
+      "R2"
+    ],
+    "destination": "R60",
+    "producer_dependencies": [
+      -1,
+      -1
+    ],
+    "scheduler_entry": 0,
+    "required_resources": [
+      "IMUL"
+    ],
+    "dispatch_cycle": 0,
+    "operand_ready_cycle": 0,
+    "wakeup_ready_cycle": 0,
+    "source_wakeup_cycles": [
+      0,
+      0
+    ],
+    "selection_cycle": 1,
+    "issue_cycle": 1,
+    "completion_cycle": 5,
+    "latency": 4,
+    "units": {
+      "IMUL": 0
+    }
+  },
+  {
+    "uop": 1,
+    "instruction": "IMUL R60, R60, R2",
+    "op": "IMUL",
+    "sources": [
+      "R60",
+      "R2"
+    ],
+    "destination": "R60",
+    "producer_dependencies": [
+      0,
+      -1
+    ],
+    "scheduler_entry": 1,
+    "required_resources": [
+      "IMUL"
+    ],
+    "dispatch_cycle": 0,
+    "operand_ready_cycle": 5,
+    "wakeup_ready_cycle": 5,
+    "source_wakeup_cycles": [
+      5,
+      0
+    ],
+    "selection_cycle": 5,
+    "issue_cycle": 5,
+    "completion_cycle": 9,
+    "latency": 4,
+    "units": {
+      "IMUL": 0
+    }
+  },
+  {
+    "uop": 2,
+    "instruction": "IMUL R60, R60, R2",
+    "op": "IMUL",
+    "sources": [
+      "R60",
+      "R2"
+    ],
+    "destination": "R60",
+    "producer_dependencies": [
+      1,
+      -1
+    ],
+    "scheduler_entry": 2,
+    "required_resources": [
+      "IMUL"
+    ],
+    "dispatch_cycle": 0,
+    "operand_ready_cycle": 9,
+    "wakeup_ready_cycle": 9,
+    "source_wakeup_cycles": [
+      9,
+      0
+    ],
+    "selection_cycle": 9,
+    "issue_cycle": 9,
+    "completion_cycle": 13,
+    "latency": 4,
+    "units": {
+      "IMUL": 0
+    }
+  },
+  {
+    "uop": 3,
+    "instruction": "IMUL R60, R60, R2",
+    "op": "IMUL",
+    "sources": [
+      "R60",
+      "R2"
+    ],
+    "destination": "R60",
+    "producer_dependencies": [
+      2,
+      -1
+    ],
+    "scheduler_entry": 3,
+    "required_resources": [
+      "IMUL"
+    ],
+    "dispatch_cycle": 0,
+    "operand_ready_cycle": 13,
+    "wakeup_ready_cycle": 13,
+    "source_wakeup_cycles": [
+      13,
+      0
+    ],
+    "selection_cycle": 13,
+    "issue_cycle": 13,
+    "completion_cycle": 17,
+    "latency": 4,
+    "units": {
+      "IMUL": 0
+    }
+  },
+  {
+    "uop": 4,
+    "instruction": "IMUL R60, R60, R2",
+    "op": "IMUL",
+    "sources": [
+      "R60",
+      "R2"
+    ],
+    "destination": "R60",
+    "producer_dependencies": [
+      3,
+      -1
+    ],
+    "scheduler_entry": 4,
+    "required_resources": [
+      "IMUL"
+    ],
+    "dispatch_cycle": 0,
+    "operand_ready_cycle": 17,
+    "wakeup_ready_cycle": 17,
+    "source_wakeup_cycles": [
+      17,
+      0
+    ],
+    "selection_cycle": 17,
+    "issue_cycle": 17,
+    "completion_cycle": 21,
+    "latency": 4,
+    "units": {
+      "IMUL": 0
+    }
+  },
+  {
+    "uop": 5,
+    "instruction": "IMUL R60, R60, R2",
+    "op": "IMUL",
+    "sources": [
+      "R60",
+      "R2"
+    ],
+    "destination": "R60",
+    "producer_dependencies": [
+      4,
+      -1
+    ],
+    "scheduler_entry": 5,
+    "required_resources": [
+      "IMUL"
+    ],
+    "dispatch_cycle": 0,
+    "operand_ready_cycle": 21,
+    "wakeup_ready_cycle": 21,
+    "source_wakeup_cycles": [
+      21,
+      0
+    ],
+    "selection_cycle": 21,
+    "issue_cycle": 21,
+    "completion_cycle": 25,
+    "latency": 4,
+    "units": {
+      "IMUL": 0
+    }
+  },
+  {
+    "uop": 6,
+    "instruction": "IMUL R60, R60, R2",
+    "op": "IMUL",
+    "sources": [
+      "R60",
+      "R2"
+    ],
+    "destination": "R60",
+    "producer_dependencies": [
+      5,
+      -1
+    ],
+    "scheduler_entry": 0,
+    "required_resources": [
+      "IMUL"
+    ],
+    "dispatch_cycle": 1,
+    "operand_ready_cycle": 25,
+    "wakeup_ready_cycle": 25,
+    "source_wakeup_cycles": [
+      25,
+      1
+    ],
+    "selection_cycle": 25,
+    "issue_cycle": 25,
+    "completion_cycle": 29,
+    "latency": 4,
+    "units": {
+      "IMUL": 0
+    }
+  },
+  {
+    "uop": 7,
+    "instruction": "IMUL R60, R60, R2",
+    "op": "IMUL",
+    "sources": [
+      "R60",
+      "R2"
+    ],
+    "destination": "R60",
+    "producer_dependencies": [
+      6,
+      -1
+    ],
+    "scheduler_entry": 6,
+    "required_resources": [
+      "IMUL"
+    ],
+    "dispatch_cycle": 1,
+    "operand_ready_cycle": 29,
+    "wakeup_ready_cycle": 29,
+    "source_wakeup_cycles": [
+      29,
+      1
+    ],
+    "selection_cycle": 29,
+    "issue_cycle": 29,
+    "completion_cycle": 33,
+    "latency": 4,
+    "units": {
+      "IMUL": 0
+    }
+  },
+  {
+    "uop": 8,
+    "instruction": "IMUL R60, R60, R2",
+    "op": "IMUL",
+    "sources": [
+      "R60",
+      "R2"
+    ],
+    "destination": "R60",
+    "producer_dependencies": [
+      7,
+      -1
+    ],
+    "scheduler_entry": 7,
+    "required_resources": [
+      "IMUL"
+    ],
+    "dispatch_cycle": 1,
+    "operand_ready_cycle": 33,
+    "wakeup_ready_cycle": 33,
+    "source_wakeup_cycles": [
+      33,
+      1
+    ],
+    "selection_cycle": 33,
+    "issue_cycle": 33,
+    "completion_cycle": 37,
+    "latency": 4,
+    "units": {
+      "IMUL": 0
+    }
+  },
+  {
+    "uop": 9,
+    "instruction": "IMUL R60, R60, R2",
+    "op": "IMUL",
+    "sources": [
+      "R60",
+      "R2"
+    ],
+    "destination": "R60",
+    "producer_dependencies": [
+      8,
+      -1
+    ],
+    "scheduler_entry": 8,
+    "required_resources": [
+      "IMUL"
+    ],
+    "dispatch_cycle": 1,
+    "operand_ready_cycle": 37,
+    "wakeup_ready_cycle": 37,
+    "source_wakeup_cycles": [
+      37,
+      1
+    ],
+    "selection_cycle": 37,
+    "issue_cycle": 37,
+    "completion_cycle": 41,
+    "latency": 4,
+    "units": {
+      "IMUL": 0
+    }
+  },
+  {
+    "uop": 10,
+    "instruction": "IMUL R60, R60, R2",
+    "op": "IMUL",
+    "sources": [
+      "R60",
+      "R2"
+    ],
+    "destination": "R60",
+    "producer_dependencies": [
+      9,
+      -1
+    ],
+    "scheduler_entry": 9,
+    "required_resources": [
+      "IMUL"
+    ],
+    "dispatch_cycle": 1,
+    "operand_ready_cycle": 41,
+    "wakeup_ready_cycle": 41,
+    "source_wakeup_cycles": [
+      41,
+      1
+    ],
+    "selection_cycle": 41,
+    "issue_cycle": 41,
+    "completion_cycle": 45,
+    "latency": 4,
+    "units": {
+      "IMUL": 0
+    }
+  },
+  {
+    "uop": 11,
+    "instruction": "IMUL R60, R60, R2",
+    "op": "IMUL",
+    "sources": [
+      "R60",
+      "R2"
+    ],
+    "destination": "R60",
+    "producer_dependencies": [
+      10,
+      -1
+    ],
+    "scheduler_entry": 10,
+    "required_resources": [
+      "IMUL"
+    ],
+    "dispatch_cycle": 1,
+    "operand_ready_cycle": 45,
+    "wakeup_ready_cycle": 45,
+    "source_wakeup_cycles": [
+      45,
+      1
+    ],
+    "selection_cycle": 45,
+    "issue_cycle": 45,
+    "completion_cycle": 49,
+    "latency": 4,
+    "units": {
+      "IMUL": 0
+    }
+  }
+]

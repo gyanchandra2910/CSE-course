@@ -1,0 +1,12 @@
+EXP-05 hardware-counter availability
+
+Hardware cycle counter available: YES
+Hardware cache counters available: NO
+
+Windows worker-thread cycles were collected with QueryThreadCycleTime and summed.
+Portable Windows code does not expose generic cache-miss counters. Blank cache-counter fields are not errors.
+Generic cache events are supporting evidence, not direct ownership-transfer measurements.
+coherence_sensitive_writes is a program-instrumentation proxy, not a measured ownership-transfer count.
+
+Observed counter status messages:
+- Windows QueryThreadCycleTime available; cache events unavailable

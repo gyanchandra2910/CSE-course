@@ -1,0 +1,23 @@
+original_baseline          uops= 48 cycles= 38 peak_sched=24 ready_wait=  0 blockers={}
+dependency_A24             uops= 24 cycles= 52 peak_sched=20 ready_wait=  0 blockers={}
+dependency_B24             uops= 24 cycles= 10 peak_sched= 6 ready_wait=  0 blockers={}
+original_sched12           uops= 48 cycles= 38 peak_sched=12 ready_wait=  0 blockers={}
+original_sched48           uops= 48 cycles= 38 peak_sched=27 ready_wait=  0 blockers={}
+original_bandwidth3_3      uops= 48 cycles= 38 peak_sched=24 ready_wait=  4 blockers={'ISSUE_WIDTH': 3, 'WAKEUP_BANDWIDTH': 1}
+original_issue3_only       uops= 48 cycles= 38 peak_sched=24 ready_wait=  4 blockers={'ISSUE_WIDTH': 4}
+original_wakeup3_only      uops= 48 cycles= 38 peak_sched=24 ready_wait=  5 blockers={'WAKEUP_BANDWIDTH': 5}
+original_ALU4              uops= 48 cycles= 38 peak_sched=24 ready_wait=  0 blockers={}
+original_IMUL2             uops= 48 cycles= 38 peak_sched=24 ready_wait=  0 blockers={}
+original_LOAD3             uops= 48 cycles= 38 peak_sched=24 ready_wait=  0 blockers={}
+original_issue8            uops= 48 cycles= 38 peak_sched=24 ready_wait=  0 blockers={}
+extended144_baseline       uops=144 cycles= 65 peak_sched=24 ready_wait=  5 blockers={'IMUL': 1, 'WAKEUP_BANDWIDTH': 2, 'LOAD_AGU': 2}
+extended144_sched48        uops=144 cycles= 54 peak_sched=48 ready_wait= 10 blockers={'LOAD_AGU': 2, 'WAKEUP_BANDWIDTH': 7, 'STORE_ADDR': 1, 'STORE_DATA': 1}
+extended144_ALU4           uops=144 cycles= 65 peak_sched=24 ready_wait=  5 blockers={'IMUL': 1, 'WAKEUP_BANDWIDTH': 2, 'LOAD_AGU': 2}
+extended144_IMUL2          uops=144 cycles= 65 peak_sched=24 ready_wait=  3 blockers={'ISSUE_WIDTH': 2, 'ALU': 1, 'WAKEUP_BANDWIDTH': 1}
+extended144_LOAD3          uops=144 cycles= 65 peak_sched=24 ready_wait=  4 blockers={'IMUL': 1, 'WAKEUP_BANDWIDTH': 2, 'ISSUE_WIDTH': 1}
+extended144_issue8         uops=144 cycles= 65 peak_sched=24 ready_wait=  5 blockers={'IMUL': 1, 'WAKEUP_BANDWIDTH': 2, 'LOAD_AGU': 2}
+extended144_wakeup12       uops=144 cycles= 65 peak_sched=24 ready_wait=  3 blockers={'IMUL': 1, 'ISSUE_WIDTH': 1, 'ALU': 1}
+extended144_sched12        uops=144 cycles= 84 peak_sched=12 ready_wait=  0 blockers={}
+original_nonpipelined_sensitivity uops= 48 cycles= 38 peak_sched=24 ready_wait= 46 blockers={'LOAD_AGU': 41, 'IMUL': 5}
+counter_serial12_sched24   uops= 12 cycles= 50 peak_sched=11 ready_wait=  0 blockers={}
+counter_serial12_sched48   uops= 12 cycles= 50 peak_sched=11 ready_wait=  0 blockers={}

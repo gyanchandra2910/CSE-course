@@ -1,0 +1,13 @@
+result_version,cache_type,mshrs,outstanding_miss_limit,accesses,cache_misses,miss_rate_pct,effective_mlp,average_effective_miss_latency_cycles,processor_cycles,execution_time_ms,speedup_over_blocking
+dependent,blocking,1,1,32768,32768,100.0,1,240.0,8126464.0,4.063232,1.0
+dependent,non-blocking,2,2,32768,32768,100.0,1,240.0,8126464.0,4.063232,1.0
+dependent,non-blocking,4,4,32768,32768,100.0,1,240.0,8126464.0,4.063232,1.0
+dependent,non-blocking,8,8,32768,32768,100.0,1,240.0,8126464.0,4.063232,1.0
+dependent,non-blocking,16,16,32768,32768,100.0,1,240.0,8126464.0,4.063232,1.0
+dependent,non-blocking,32,32,32768,32768,100.0,1,240.0,8126464.0,4.063232,1.0
+independent,blocking,1,1,32768,32768,100.0,1,240.0,8126464.0,4.063232,1.0
+independent,non-blocking,2,2,32768,32768,100.0,2,120.0,4194304.0,2.097152,1.9375
+independent,non-blocking,4,4,32768,32768,100.0,4,60.0,2228224.0,1.114112,3.6470588235294117
+independent,non-blocking,8,8,32768,32768,100.0,8,30.0,1245184.0,0.622592,6.526315789473684
+independent,non-blocking,16,16,32768,32768,100.0,8,30.0,1245184.0,0.622592,6.526315789473684
+independent,non-blocking,32,32,32768,32768,100.0,8,30.0,1245184.0,0.622592,6.526315789473684

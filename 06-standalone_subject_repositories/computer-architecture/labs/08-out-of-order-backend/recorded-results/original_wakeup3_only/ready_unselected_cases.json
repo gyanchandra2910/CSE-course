@@ -1,0 +1,336 @@
+[
+  {
+    "cycle": 7,
+    "uop": 38,
+    "op": "ADD",
+    "required_resources": [
+      "ALU"
+    ],
+    "causes": [
+      "WAKEUP_BANDWIDTH"
+    ],
+    "selected_before": [
+      18,
+      34,
+      35
+    ],
+    "resource_users_before": {
+      "ALU": [],
+      "IMUL": [],
+      "FP_ADD": [
+        18
+      ],
+      "FP_MUL": [],
+      "LOAD_AGU": [
+        34,
+        35
+      ],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "available_at_attempt": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 1,
+      "FP_MUL": 2,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "issue_used_at_attempt": 3,
+    "issue_width": 6,
+    "wakeup_used": 3,
+    "wakeup_width": 3,
+    "pending_notifications": [
+      {
+        "source_index": 0,
+        "producer": 32,
+        "completed": 7
+      }
+    ],
+    "producer_dependencies": [
+      32,
+      -1
+    ],
+    "reason": "3/3 source notifications used; pending [{'source_index': 0, 'producer': 32, 'completed': 7}]"
+  },
+  {
+    "cycle": 9,
+    "uop": 39,
+    "op": "IMUL",
+    "required_resources": [
+      "IMUL"
+    ],
+    "causes": [
+      "WAKEUP_BANDWIDTH"
+    ],
+    "selected_before": [
+      16,
+      17
+    ],
+    "resource_users_before": {
+      "ALU": [],
+      "IMUL": [],
+      "FP_ADD": [],
+      "FP_MUL": [
+        17
+      ],
+      "LOAD_AGU": [
+        16
+      ],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "available_at_attempt": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 1,
+      "LOAD_AGU": 1,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "issue_used_at_attempt": 2,
+    "issue_width": 6,
+    "wakeup_used": 3,
+    "wakeup_width": 3,
+    "pending_notifications": [
+      {
+        "source_index": 0,
+        "producer": 38,
+        "completed": 9
+      }
+    ],
+    "producer_dependencies": [
+      38,
+      -1
+    ],
+    "reason": "3/3 source notifications used; pending [{'source_index': 0, 'producer': 38, 'completed': 9}]"
+  },
+  {
+    "cycle": 15,
+    "uop": 45,
+    "op": "ADD",
+    "required_resources": [
+      "ALU"
+    ],
+    "causes": [
+      "WAKEUP_BANDWIDTH"
+    ],
+    "selected_before": [
+      20,
+      21,
+      43
+    ],
+    "resource_users_before": {
+      "ALU": [],
+      "IMUL": [
+        21
+      ],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [
+        20,
+        43
+      ],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "available_at_attempt": {
+      "ALU": 3,
+      "IMUL": 0,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "issue_used_at_attempt": 3,
+    "issue_width": 6,
+    "wakeup_used": 3,
+    "wakeup_width": 3,
+    "pending_notifications": [
+      {
+        "source_index": 0,
+        "producer": 42,
+        "completed": 15
+      }
+    ],
+    "producer_dependencies": [
+      42,
+      -1
+    ],
+    "reason": "3/3 source notifications used; pending [{'source_index': 0, 'producer': 42, 'completed': 15}]"
+  },
+  {
+    "cycle": 20,
+    "uop": 46,
+    "op": "STORE",
+    "required_resources": [
+      "STORE_ADDR",
+      "STORE_DATA"
+    ],
+    "causes": [
+      "WAKEUP_BANDWIDTH"
+    ],
+    "selected_before": [
+      24,
+      26,
+      28
+    ],
+    "resource_users_before": {
+      "ALU": [
+        26
+      ],
+      "IMUL": [],
+      "FP_ADD": [
+        28
+      ],
+      "FP_MUL": [],
+      "LOAD_AGU": [
+        24
+      ],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "available_at_attempt": {
+      "ALU": 2,
+      "IMUL": 1,
+      "FP_ADD": 1,
+      "FP_MUL": 2,
+      "LOAD_AGU": 1,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "issue_used_at_attempt": 3,
+    "issue_width": 6,
+    "wakeup_used": 3,
+    "wakeup_width": 3,
+    "pending_notifications": [
+      {
+        "source_index": 1,
+        "producer": 43,
+        "completed": 20
+      }
+    ],
+    "producer_dependencies": [
+      45,
+      43
+    ],
+    "reason": "3/3 source notifications used; pending [{'source_index': 1, 'producer': 43, 'completed': 20}]"
+  },
+  {
+    "cycle": 21,
+    "uop": 46,
+    "op": "STORE",
+    "required_resources": [
+      "STORE_ADDR",
+      "STORE_DATA"
+    ],
+    "causes": [
+      "WAKEUP_BANDWIDTH"
+    ],
+    "selected_before": [
+      27,
+      29
+    ],
+    "resource_users_before": {
+      "ALU": [],
+      "IMUL": [
+        29
+      ],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [
+        27
+      ],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "available_at_attempt": {
+      "ALU": 3,
+      "IMUL": 0,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 1,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "issue_used_at_attempt": 2,
+    "issue_width": 6,
+    "wakeup_used": 3,
+    "wakeup_width": 3,
+    "pending_notifications": [
+      {
+        "source_index": 1,
+        "producer": 43,
+        "completed": 20
+      }
+    ],
+    "producer_dependencies": [
+      45,
+      43
+    ],
+    "reason": "3/3 source notifications used; pending [{'source_index': 1, 'producer': 43, 'completed': 20}]"
+  }
+]

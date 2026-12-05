@@ -1,0 +1,50 @@
+{
+  "name": "counter_serial12_sched24",
+  "uops": 12,
+  "cycles": 50,
+  "last_completion_cycle": 49,
+  "throughput_uops_per_cycle": 0.24,
+  "peak_scheduler": 11,
+  "peak_ready": 1,
+  "average_ready": 0.24,
+  "dispatch_stall_cycles": 0,
+  "dispatch_full_cycles": 0,
+  "ready_unselected_uop_cycles": 0,
+  "blocker_uop_cycles": {},
+  "total_wakeup_notifications": 11,
+  "wakeup_backlog_cycles": 0,
+  "selection_cycles": 45,
+  "resource_demand": {
+    "IMUL": 12
+  },
+  "resource_acceptance_utilization": {
+    "ALU": 0.0,
+    "IMUL": 0.24,
+    "FP_ADD": 0.0,
+    "FP_MUL": 0.0,
+    "LOAD_AGU": 0.0,
+    "STORE_ADDR": 0.0,
+    "STORE_DATA": 0.0,
+    "BRANCH": 0.0
+  },
+  "issue_utilization": 0.04,
+  "invariant_checks": 50,
+  "config": {
+    "dispatch_width": 6,
+    "scheduler_capacity": 24,
+    "issue_width": 6,
+    "wakeup_width": 6,
+    "resources": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "pipelined": true,
+    "max_cycles": 10000
+  }
+}

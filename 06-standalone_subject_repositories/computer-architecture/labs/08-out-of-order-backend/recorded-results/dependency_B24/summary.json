@@ -1,0 +1,54 @@
+{
+  "name": "dependency_B24",
+  "uops": 24,
+  "cycles": 10,
+  "last_completion_cycle": 9,
+  "throughput_uops_per_cycle": 2.4,
+  "peak_scheduler": 6,
+  "peak_ready": 6,
+  "average_ready": 2.4,
+  "dispatch_stall_cycles": 0,
+  "dispatch_full_cycles": 0,
+  "ready_unselected_uop_cycles": 0,
+  "blocker_uop_cycles": {},
+  "total_wakeup_notifications": 0,
+  "wakeup_backlog_cycles": 0,
+  "selection_cycles": 4,
+  "resource_demand": {
+    "ALU": 8,
+    "LOAD_AGU": 6,
+    "FP_MUL": 3,
+    "FP_ADD": 4,
+    "IMUL": 3
+  },
+  "resource_acceptance_utilization": {
+    "ALU": 0.26666666666666666,
+    "IMUL": 0.3,
+    "FP_ADD": 0.2,
+    "FP_MUL": 0.15,
+    "LOAD_AGU": 0.3,
+    "STORE_ADDR": 0.0,
+    "STORE_DATA": 0.0,
+    "BRANCH": 0.0
+  },
+  "issue_utilization": 0.4,
+  "invariant_checks": 10,
+  "config": {
+    "dispatch_width": 6,
+    "scheduler_capacity": 24,
+    "issue_width": 6,
+    "wakeup_width": 6,
+    "resources": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "pipelined": true,
+    "max_cycles": 10000
+  }
+}

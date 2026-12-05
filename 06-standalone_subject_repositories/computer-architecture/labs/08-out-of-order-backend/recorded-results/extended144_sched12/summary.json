@@ -1,0 +1,56 @@
+{
+  "name": "extended144_sched12",
+  "uops": 144,
+  "cycles": 84,
+  "last_completion_cycle": 83,
+  "throughput_uops_per_cycle": 1.7142857142857142,
+  "peak_scheduler": 12,
+  "peak_ready": 6,
+  "average_ready": 1.7142857142857142,
+  "dispatch_stall_cycles": 62,
+  "dispatch_full_cycles": 63,
+  "ready_unselected_uop_cycles": 0,
+  "blocker_uop_cycles": {},
+  "total_wakeup_notifications": 134,
+  "wakeup_backlog_cycles": 0,
+  "selection_cycles": 79,
+  "resource_demand": {
+    "ALU": 48,
+    "LOAD_AGU": 36,
+    "FP_MUL": 18,
+    "FP_ADD": 21,
+    "IMUL": 15,
+    "STORE_ADDR": 6,
+    "STORE_DATA": 6
+  },
+  "resource_acceptance_utilization": {
+    "ALU": 0.19047619047619047,
+    "IMUL": 0.17857142857142858,
+    "FP_ADD": 0.125,
+    "FP_MUL": 0.10714285714285714,
+    "LOAD_AGU": 0.21428571428571427,
+    "STORE_ADDR": 0.07142857142857142,
+    "STORE_DATA": 0.07142857142857142,
+    "BRANCH": 0.0
+  },
+  "issue_utilization": 0.2857142857142857,
+  "invariant_checks": 84,
+  "config": {
+    "dispatch_width": 6,
+    "scheduler_capacity": 12,
+    "issue_width": 6,
+    "wakeup_width": 6,
+    "resources": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "pipelined": true,
+    "max_cycles": 10000
+  }
+}

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+<rect width="1200" height="720" fill="white"/>
+<text x="600" y="48" text-anchor="middle" font-family="Arial" font-size="30" font-weight="bold">Configuration Comparison at 6 Workers</text>
+<line x1="110" y1="585" x2="1155" y2="585" stroke="#D6D6D6" stroke-width="1" stroke-dasharray="6,5"/>
+<text x="95" y="592" text-anchor="end" font-family="Arial" font-size="18">0.00</text>
+<line x1="110" y1="488" x2="1155" y2="488" stroke="#D6D6D6" stroke-width="1" stroke-dasharray="6,5"/>
+<text x="95" y="495" text-anchor="end" font-family="Arial" font-size="18">111.1</text>
+<line x1="110" y1="391" x2="1155" y2="391" stroke="#D6D6D6" stroke-width="1" stroke-dasharray="6,5"/>
+<text x="95" y="398" text-anchor="end" font-family="Arial" font-size="18">222.2</text>
+<line x1="110" y1="294" x2="1155" y2="294" stroke="#D6D6D6" stroke-width="1" stroke-dasharray="6,5"/>
+<text x="95" y="301" text-anchor="end" font-family="Arial" font-size="18">333.3</text>
+<line x1="110" y1="197" x2="1155" y2="197" stroke="#D6D6D6" stroke-width="1" stroke-dasharray="6,5"/>
+<text x="95" y="204" text-anchor="end" font-family="Arial" font-size="18">444.4</text>
+<line x1="110" y1="100" x2="1155" y2="100" stroke="#D6D6D6" stroke-width="1" stroke-dasharray="6,5"/>
+<text x="95" y="107" text-anchor="end" font-family="Arial" font-size="18">555.5</text>
+<line x1="110" y1="100" x2="110" y2="585" stroke="black" stroke-width="2"/>
+<line x1="110" y1="585" x2="1155" y2="585" stroke="black" stroke-width="2"/>
+<rect x="147.62" y="565.805" width="133.76" height="19.1953" fill="#4C78A8"/>
+<text x="214.5" y="555.805" text-anchor="middle" font-family="Arial" font-size="18">21.99</text>
+<text x="214.5" y="617" text-anchor="middle" font-family="Arial" font-size="17" transform="rotate(18 214.5 617)">Baseline</text>
+<rect x="356.62" y="364.714" width="133.76" height="220.286" fill="#E45756"/>
+<text x="423.5" y="354.714" text-anchor="middle" font-family="Arial" font-size="18">252.3</text>
+<text x="423.5" y="617" text-anchor="middle" font-family="Arial" font-size="17" transform="rotate(18 423.5 617)">True sharing</text>
+<rect x="565.62" y="166.897" width="133.76" height="418.103" fill="#F58518"/>
+<text x="632.5" y="156.897" text-anchor="middle" font-family="Arial" font-size="18">478.9</text>
+<text x="632.5" y="617" text-anchor="middle" font-family="Arial" font-size="17" transform="rotate(18 632.5 617)">False sharing</text>
+<rect x="774.62" y="555.062" width="133.76" height="29.9381" fill="#72B7B2"/>
+<text x="841.5" y="545.062" text-anchor="middle" font-family="Arial" font-size="18">34.29</text>
+<text x="841.5" y="617" text-anchor="middle" font-family="Arial" font-size="17" transform="rotate(18 841.5 617)">Padded counters</text>
+<rect x="983.62" y="553.166" width="133.76" height="31.8342" fill="#54A24B"/>
+<text x="1050.5" y="543.166" text-anchor="middle" font-family="Arial" font-size="18">36.46</text>
+<text x="1050.5" y="617" text-anchor="middle" font-family="Arial" font-size="17" transform="rotate(18 1050.5 617)">Redesigned</text>
+<text x="28" y="342.5" text-anchor="middle" font-family="Arial" font-size="22" transform="rotate(-90 28 342.5)">Median execution time (ms)</text>
+</svg>

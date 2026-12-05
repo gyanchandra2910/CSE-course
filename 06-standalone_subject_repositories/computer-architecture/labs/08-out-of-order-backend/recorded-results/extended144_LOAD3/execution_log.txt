@@ -1,0 +1,719 @@
+C000: dispatch U00 ADD R20_b0, R1_b0, R2_b0; producers=[-1, -1]; entry=0
+C000: dispatch U01 ADD R21_b0, R3_b0, R4_b0; producers=[-1, -1]; entry=1
+C000: dispatch U02 LOAD R10_b0, [R20_b0 + 0]; producers=[0]; entry=2
+C000: dispatch U03 LOAD R11_b0, [R21_b0 + 0]; producers=[1]; entry=3
+C000: dispatch U04 FMUL F10_b0, F2_b0, F3_b0; producers=[-1, -1]; entry=4
+C000: dispatch U05 FADD F11_b0, F4_b0, F5_b0; producers=[-1, -1]; entry=5
+C001: select U00 using {'ALU': 0}
+C001: select U01 using {'ALU': 1}
+C001: select U04 using {'FP_MUL': 0}
+C001: select U05 using {'FP_ADD': 0}
+C001: issue U00 ADD; completion due C2
+C001: issue U01 ADD; completion due C2
+C001: issue U04 FMUL; completion due C5
+C001: issue U05 FADD; completion due C4
+C001: dispatch U06 ADD R22_b0, R20_b0, R6_b0; producers=[0, -1]; entry=0
+C001: dispatch U07 IMUL R23_b0, R22_b0, R7_b0; producers=[6, -1]; entry=1
+C001: dispatch U08 ADD R24_b0, R8_b0, R9_b0; producers=[-1, -1]; entry=4
+C001: dispatch U09 LOAD R12_b0, [R24_b0 + 0]; producers=[8]; entry=5
+C001: dispatch U10 FMUL F12_b0, F10_b0, F6_b0; producers=[4, -1]; entry=6
+C001: dispatch U11 FADD F13_b0, F11_b0, F7_b0; producers=[5, -1]; entry=7
+C002: complete U00 ADD
+C002: complete U01 ADD
+C002: wakeup U02 source 0 from U00
+C002: wakeup U03 source 0 from U01
+C002: wakeup U06 source 0 from U00
+C002: select U02 using {'LOAD_AGU': 0}
+C002: select U03 using {'LOAD_AGU': 1}
+C002: select U06 using {'ALU': 0}
+C002: select U08 using {'ALU': 1}
+C002: issue U02 LOAD; completion due C7
+C002: issue U03 LOAD; completion due C7
+C002: issue U06 ADD; completion due C3
+C002: issue U08 ADD; completion due C3
+C002: dispatch U12 ADD R25_b0, R22_b0, R26_b0; producers=[6, -1]; entry=0
+C002: dispatch U13 LOAD R14_b0, [R25_b0 + 0]; producers=[12]; entry=2
+C002: dispatch U14 IMUL R27_b0, R25_b0, R28_b0; producers=[12, -1]; entry=3
+C002: dispatch U15 ADD R29_b0, R27_b0, R30_b0; producers=[14, -1]; entry=4
+C002: dispatch U16 LOAD R15_b0, [R29_b0 + 0]; producers=[15]; entry=8
+C002: dispatch U17 FMUL F14_b0, F12_b0, F8_b0; producers=[10, -1]; entry=9
+C003: complete U06 ADD
+C003: complete U08 ADD
+C003: wakeup U07 source 0 from U06
+C003: wakeup U09 source 0 from U08
+C003: wakeup U12 source 0 from U06
+C003: select U07 using {'IMUL': 0}
+C003: select U09 using {'LOAD_AGU': 0}
+C003: select U12 using {'ALU': 0}
+C003: issue U07 IMUL; completion due C7
+C003: issue U09 LOAD; completion due C8
+C003: issue U12 ADD; completion due C4
+C003: dispatch U18 FADD F15_b0, F13_b0, F9_b0; producers=[11, -1]; entry=0
+C003: dispatch U19 ADD R31_b0, R15_b0, R32_b0; producers=[16, -1]; entry=1
+C003: dispatch U20 LOAD R16_b0, [R31_b0 + 0]; producers=[19]; entry=5
+C003: dispatch U21 IMUL R33_b0, R31_b0, R34_b0; producers=[19, -1]; entry=10
+C003: dispatch U22 ADD R35_b0, R33_b0, R36_b0; producers=[21, -1]; entry=11
+C003: dispatch U23 FADD F16_b0, F14_b0, F15_b0; producers=[17, 18]; entry=12
+C004: complete U05 FADD
+C004: complete U12 ADD
+C004: wakeup U11 source 0 from U05
+C004: wakeup U13 source 0 from U12
+C004: wakeup U14 source 0 from U12
+C004: select U11 using {'FP_ADD': 0}
+C004: select U13 using {'LOAD_AGU': 0}
+C004: select U14 using {'IMUL': 0}
+C004: issue U11 FADD; completion due C7
+C004: issue U13 LOAD; completion due C9
+C004: issue U14 IMUL; completion due C8
+C004: dispatch U24 LOAD R17_b0, [R35_b0 + 0]; producers=[22]; entry=2
+C004: dispatch U25 FMUL F17_b0, F16_b0, F10_b0; producers=[23, 4]; entry=3
+C004: dispatch U26 ADD R37_b0, R35_b0, R38_b0; producers=[22, -1]; entry=7
+C004: dispatch U27 LOAD R18_b0, [R37_b0 + 0]; producers=[26]; entry=13
+C004: dispatch U28 FADD F18_b0, F17_b0, F11_b0; producers=[25, 5]; entry=14
+C004: dispatch U29 IMUL R39_b0, R37_b0, R40_b0; producers=[26, -1]; entry=15
+C005: complete U04 FMUL
+C005: wakeup U10 source 0 from U04
+C005: wakeup U25 source 1 from U04
+C005: select U10 using {'FP_MUL': 0}
+C005: issue U10 FMUL; completion due C9
+C005: dispatch U30 ADD R41_b0, R39_b0, R42_b0; producers=[29, -1]; entry=6
+C005: dispatch U31 STORE [R41_b0 + 0], R18_b0; producers=[30, 27]; entry=16
+C005: dispatch U32 ADD R43_b0, R20_b0, R44_b0; producers=[0, -1]; entry=17
+C005: dispatch U33 ADD R45_b0, R24_b0, R46_b0; producers=[8, -1]; entry=18
+C005: dispatch U34 LOAD R19_b0, [R43_b0 + 0]; producers=[32]; entry=19
+C005: dispatch U35 LOAD R20_b0, [R45_b0 + 0]; producers=[33]; entry=20
+C006: select U32 using {'ALU': 0}
+C006: select U33 using {'ALU': 1}
+C006: issue U32 ADD; completion due C7
+C006: issue U33 ADD; completion due C7
+C006: dispatch U36 FMUL F19_b0, F18_b0, F12_b0; producers=[28, 10]; entry=17
+C006: dispatch U37 FADD F20_b0, F19_b0, F16_b0; producers=[36, 23]; entry=18
+C006: dispatch U38 ADD R47_b0, R43_b0, R48_b0; producers=[32, -1]; entry=21
+C006: dispatch U39 IMUL R49_b0, R47_b0, R50_b0; producers=[38, -1]; entry=22
+C006: dispatch U40 LOAD R21_b0, [R49_b0 + 0]; producers=[39]; entry=23
+C007: complete U02 LOAD
+C007: complete U03 LOAD
+C007: complete U07 IMUL
+C007: complete U11 FADD
+C007: complete U32 ADD
+C007: complete U33 ADD
+C007: wakeup U18 source 0 from U11
+C007: wakeup U34 source 0 from U32
+C007: wakeup U35 source 0 from U33
+C007: wakeup U38 source 0 from U32
+C007: select U18 using {'FP_ADD': 0}
+C007: select U34 using {'LOAD_AGU': 0}
+C007: select U35 using {'LOAD_AGU': 1}
+C007: select U38 using {'ALU': 0}
+C007: issue U18 FADD; completion due C10
+C007: issue U34 LOAD; completion due C12
+C007: issue U35 LOAD; completion due C12
+C007: issue U38 ADD; completion due C8
+C007: dispatch U41 FADD F21_b0, F20_b0, F17_b0; producers=[37, 25]; entry=0
+C007: dispatch U42 ADD R51_b0, R49_b0, R52_b0; producers=[39, -1]; entry=19
+C007: dispatch U43 LOAD R22_b0, [R51_b0 + 0]; producers=[42]; entry=20
+C007: dispatch U44 FMUL F22_b0, F21_b0, F19_b0; producers=[41, 36]; entry=21
+C008: complete U09 LOAD
+C008: complete U14 IMUL
+C008: complete U38 ADD
+C008: wakeup U15 source 0 from U14
+C008: wakeup U39 source 0 from U38
+C008: select U15 using {'ALU': 0}
+C008: select U39 using {'IMUL': 0}
+C008: issue U15 ADD; completion due C9
+C008: issue U39 IMUL; completion due C12
+C008: dispatch U45 ADD R53_b0, R51_b0, R54_b0; producers=[42, -1]; entry=4
+C008: dispatch U46 STORE [R53_b0 + 0], R22_b0; producers=[45, 43]; entry=22
+C009: complete U10 FMUL
+C009: complete U13 LOAD
+C009: complete U15 ADD
+C009: wakeup U16 source 0 from U15
+C009: wakeup U17 source 0 from U10
+C009: wakeup U36 source 1 from U10
+C009: select U16 using {'LOAD_AGU': 0}
+C009: select U17 using {'FP_MUL': 0}
+C009: issue U16 LOAD; completion due C14
+C009: issue U17 FMUL; completion due C13
+C009: dispatch U47 ADD R55_b0, R55_b0, R56_b0; producers=[-1, -1]; entry=8
+C009: dispatch U48 ADD R20_b1, R1_b1, R2_b1; producers=[-1, -1]; entry=9
+C010: complete U18 FADD
+C010: wakeup U23 source 1 from U18
+C010: select U47 using {'ALU': 0}
+C010: select U48 using {'ALU': 1}
+C010: issue U47 ADD; completion due C11
+C010: issue U48 ADD; completion due C11
+C010: dispatch U49 ADD R21_b1, R3_b1, R4_b1; producers=[-1, -1]; entry=8
+C010: dispatch U50 LOAD R10_b1, [R20_b1 + 0]; producers=[48]; entry=9
+C011: complete U47 ADD
+C011: complete U48 ADD
+C011: wakeup U50 source 0 from U48
+C011: select U49 using {'ALU': 0}
+C011: select U50 using {'LOAD_AGU': 0}
+C011: issue U49 ADD; completion due C12
+C011: issue U50 LOAD; completion due C16
+C011: dispatch U51 LOAD R11_b1, [R21_b1 + 0]; producers=[49]; entry=8
+C011: dispatch U52 FMUL F10_b1, F2_b1, F3_b1; producers=[-1, -1]; entry=9
+C012: complete U34 LOAD
+C012: complete U35 LOAD
+C012: complete U39 IMUL
+C012: complete U49 ADD
+C012: wakeup U40 source 0 from U39
+C012: wakeup U42 source 0 from U39
+C012: wakeup U51 source 0 from U49
+C012: select U40 using {'LOAD_AGU': 0}
+C012: select U42 using {'ALU': 0}
+C012: select U51 using {'LOAD_AGU': 1}
+C012: select U52 using {'FP_MUL': 0}
+C012: issue U40 LOAD; completion due C17
+C012: issue U42 ADD; completion due C13
+C012: issue U51 LOAD; completion due C17
+C012: issue U52 FMUL; completion due C16
+C012: dispatch U53 FADD F11_b1, F4_b1, F5_b1; producers=[-1, -1]; entry=8
+C012: dispatch U54 ADD R22_b1, R20_b1, R6_b1; producers=[48, -1]; entry=9
+C012: dispatch U55 IMUL R23_b1, R22_b1, R7_b1; producers=[54, -1]; entry=19
+C012: dispatch U56 ADD R24_b1, R8_b1, R9_b1; producers=[-1, -1]; entry=23
+C013: complete U17 FMUL
+C013: complete U42 ADD
+C013: wakeup U23 source 0 from U17
+C013: wakeup U43 source 0 from U42
+C013: wakeup U45 source 0 from U42
+C013: select U23 using {'FP_ADD': 0}
+C013: select U43 using {'LOAD_AGU': 0}
+C013: select U45 using {'ALU': 0}
+C013: select U53 using {'FP_ADD': 1}
+C013: select U54 using {'ALU': 1}
+C013: select U56 using {'ALU': 2}
+C013: issue U23 FADD; completion due C16
+C013: issue U43 LOAD; completion due C18
+C013: issue U45 ADD; completion due C14
+C013: issue U53 FADD; completion due C16
+C013: issue U54 ADD; completion due C14
+C013: issue U56 ADD; completion due C14
+C013: dispatch U57 LOAD R12_b1, [R24_b1 + 0]; producers=[56]; entry=4
+C013: dispatch U58 FMUL F12_b1, F10_b1, F6_b1; producers=[52, -1]; entry=8
+C013: dispatch U59 FADD F13_b1, F11_b1, F7_b1; producers=[53, -1]; entry=9
+C013: dispatch U60 ADD R25_b1, R22_b1, R26_b1; producers=[54, -1]; entry=12
+C013: dispatch U61 LOAD R14_b1, [R25_b1 + 0]; producers=[60]; entry=20
+C013: dispatch U62 IMUL R27_b1, R25_b1, R28_b1; producers=[60, -1]; entry=23
+C014: complete U16 LOAD
+C014: complete U45 ADD
+C014: complete U54 ADD
+C014: complete U56 ADD
+C014: wakeup U19 source 0 from U16
+C014: wakeup U46 source 0 from U45
+C014: wakeup U55 source 0 from U54
+C014: wakeup U57 source 0 from U56
+C014: wakeup U60 source 0 from U54
+C014: select U19 using {'ALU': 0}
+C014: select U55 using {'IMUL': 0}
+C014: select U57 using {'LOAD_AGU': 0}
+C014: select U60 using {'ALU': 1}
+C014: issue U19 ADD; completion due C15
+C014: issue U55 IMUL; completion due C18
+C014: issue U57 LOAD; completion due C19
+C014: issue U60 ADD; completion due C15
+C014: dispatch U63 ADD R29_b1, R27_b1, R30_b1; producers=[62, -1]; entry=1
+C014: dispatch U64 LOAD R15_b1, [R29_b1 + 0]; producers=[63]; entry=4
+C014: dispatch U65 FMUL F14_b1, F12_b1, F8_b1; producers=[58, -1]; entry=12
+C014: dispatch U66 FADD F15_b1, F13_b1, F9_b1; producers=[59, -1]; entry=19
+C015: complete U19 ADD
+C015: complete U60 ADD
+C015: wakeup U20 source 0 from U19
+C015: wakeup U21 source 0 from U19
+C015: wakeup U61 source 0 from U60
+C015: wakeup U62 source 0 from U60
+C015: select U20 using {'LOAD_AGU': 0}
+C015: select U21 using {'IMUL': 0}
+C015: select U61 using {'LOAD_AGU': 1}
+C015: ready but unselected U62: IMUL compatible slots unavailable; earlier selected [21]; unit next-accept cycles [16]
+C015: issue U20 LOAD; completion due C20
+C015: issue U21 IMUL; completion due C19
+C015: issue U61 LOAD; completion due C20
+C015: dispatch U67 ADD R31_b1, R15_b1, R32_b1; producers=[64, -1]; entry=5
+C015: dispatch U68 LOAD R16_b1, [R31_b1 + 0]; producers=[67]; entry=10
+C015: dispatch U69 IMUL R33_b1, R31_b1, R34_b1; producers=[67, -1]; entry=20
+C016: complete U23 FADD
+C016: complete U50 LOAD
+C016: complete U52 FMUL
+C016: complete U53 FADD
+C016: wakeup U25 source 0 from U23
+C016: wakeup U37 source 1 from U23
+C016: wakeup U58 source 0 from U52
+C016: wakeup U59 source 0 from U53
+C016: select U25 using {'FP_MUL': 0}
+C016: select U58 using {'FP_MUL': 1}
+C016: select U59 using {'FP_ADD': 0}
+C016: select U62 using {'IMUL': 0}
+C016: issue U25 FMUL; completion due C20
+C016: issue U58 FMUL; completion due C20
+C016: issue U59 FADD; completion due C19
+C016: issue U62 IMUL; completion due C20
+C016: dispatch U70 ADD R35_b1, R33_b1, R36_b1; producers=[69, -1]; entry=3
+C016: dispatch U71 FADD F16_b1, F14_b1, F15_b1; producers=[65, 66]; entry=8
+C016: dispatch U72 LOAD R17_b1, [R35_b1 + 0]; producers=[70]; entry=9
+C016: dispatch U73 FMUL F17_b1, F16_b1, F10_b1; producers=[71, 52]; entry=23
+C017: complete U40 LOAD
+C017: complete U51 LOAD
+C018: complete U43 LOAD
+C018: complete U55 IMUL
+C018: wakeup U46 source 1 from U43
+C018: select U46 using {'STORE_ADDR': 0, 'STORE_DATA': 0}
+C018: issue U46 STORE; completion due C19
+C018: dispatch U74 ADD R37_b1, R35_b1, R38_b1; producers=[70, -1]; entry=22
+C019: complete U21 IMUL
+C019: complete U46 STORE
+C019: complete U57 LOAD
+C019: complete U59 FADD
+C019: wakeup U22 source 0 from U21
+C019: wakeup U66 source 0 from U59
+C019: select U22 using {'ALU': 0}
+C019: select U66 using {'FP_ADD': 0}
+C019: issue U22 ADD; completion due C20
+C019: issue U66 FADD; completion due C22
+C019: dispatch U75 LOAD R18_b1, [R37_b1 + 0]; producers=[74]; entry=11
+C019: dispatch U76 FADD F18_b1, F17_b1, F11_b1; producers=[73, 53]; entry=19
+C020: complete U20 LOAD
+C020: complete U22 ADD
+C020: complete U25 FMUL
+C020: complete U58 FMUL
+C020: complete U61 LOAD
+C020: complete U62 IMUL
+C020: wakeup U24 source 0 from U22
+C020: wakeup U26 source 0 from U22
+C020: wakeup U28 source 0 from U25
+C020: wakeup U41 source 1 from U25
+C020: wakeup U63 source 0 from U62
+C020: wakeup U65 source 0 from U58
+C020: select U24 using {'LOAD_AGU': 0}
+C020: select U26 using {'ALU': 0}
+C020: select U28 using {'FP_ADD': 0}
+C020: select U63 using {'ALU': 1}
+C020: select U65 using {'FP_MUL': 0}
+C020: issue U24 LOAD; completion due C25
+C020: issue U26 ADD; completion due C21
+C020: issue U28 FADD; completion due C23
+C020: issue U63 ADD; completion due C21
+C020: issue U65 FMUL; completion due C24
+C020: dispatch U77 IMUL R39_b1, R37_b1, R40_b1; producers=[74, -1]; entry=1
+C020: dispatch U78 ADD R41_b1, R39_b1, R42_b1; producers=[77, -1]; entry=2
+C020: dispatch U79 STORE [R41_b1 + 0], R18_b1; producers=[78, 75]; entry=7
+C020: dispatch U80 ADD R43_b1, R20_b1, R44_b1; producers=[48, -1]; entry=12
+C020: dispatch U81 ADD R45_b1, R24_b1, R46_b1; producers=[56, -1]; entry=14
+C021: complete U26 ADD
+C021: complete U63 ADD
+C021: wakeup U27 source 0 from U26
+C021: wakeup U29 source 0 from U26
+C021: wakeup U64 source 0 from U63
+C021: select U27 using {'LOAD_AGU': 0}
+C021: select U29 using {'IMUL': 0}
+C021: select U64 using {'LOAD_AGU': 1}
+C021: select U80 using {'ALU': 0}
+C021: select U81 using {'ALU': 1}
+C021: issue U27 LOAD; completion due C26
+C021: issue U29 IMUL; completion due C25
+C021: issue U64 LOAD; completion due C26
+C021: issue U80 ADD; completion due C22
+C021: issue U81 ADD; completion due C22
+C021: dispatch U82 LOAD R19_b1, [R43_b1 + 0]; producers=[80]; entry=4
+C021: dispatch U83 LOAD R20_b1, [R45_b1 + 0]; producers=[81]; entry=12
+C021: dispatch U84 FMUL F19_b1, F18_b1, F12_b1; producers=[76, 58]; entry=13
+C021: dispatch U85 FADD F20_b1, F19_b1, F16_b1; producers=[84, 71]; entry=14
+C021: dispatch U86 ADD R47_b1, R43_b1, R48_b1; producers=[80, -1]; entry=15
+C022: complete U66 FADD
+C022: complete U80 ADD
+C022: complete U81 ADD
+C022: wakeup U71 source 1 from U66
+C022: wakeup U82 source 0 from U80
+C022: wakeup U83 source 0 from U81
+C022: wakeup U86 source 0 from U80
+C022: select U82 using {'LOAD_AGU': 0}
+C022: select U83 using {'LOAD_AGU': 1}
+C022: select U86 using {'ALU': 0}
+C022: issue U82 LOAD; completion due C27
+C022: issue U83 LOAD; completion due C27
+C022: issue U86 ADD; completion due C23
+C022: dispatch U87 IMUL R49_b1, R47_b1, R50_b1; producers=[86, -1]; entry=4
+C022: dispatch U88 LOAD R21_b1, [R49_b1 + 0]; producers=[87]; entry=12
+C022: dispatch U89 FADD F21_b1, F20_b1, F17_b1; producers=[85, 73]; entry=15
+C023: complete U28 FADD
+C023: complete U86 ADD
+C023: wakeup U36 source 0 from U28
+C023: wakeup U87 source 0 from U86
+C023: select U36 using {'FP_MUL': 0}
+C023: select U87 using {'IMUL': 0}
+C023: issue U36 FMUL; completion due C27
+C023: issue U87 IMUL; completion due C27
+C023: dispatch U90 ADD R51_b1, R49_b1, R52_b1; producers=[87, -1]; entry=4
+C023: dispatch U91 LOAD R22_b1, [R51_b1 + 0]; producers=[90]; entry=17
+C024: complete U65 FMUL
+C024: wakeup U71 source 0 from U65
+C024: select U71 using {'FP_ADD': 0}
+C024: issue U71 FADD; completion due C27
+C024: dispatch U92 FMUL F22_b1, F21_b1, F19_b1; producers=[89, 84]; entry=8
+C025: complete U24 LOAD
+C025: complete U29 IMUL
+C025: wakeup U30 source 0 from U29
+C025: select U30 using {'ALU': 0}
+C025: issue U30 ADD; completion due C26
+C025: dispatch U93 ADD R53_b1, R51_b1, R54_b1; producers=[90, -1]; entry=6
+C026: complete U27 LOAD
+C026: complete U30 ADD
+C026: complete U64 LOAD
+C026: wakeup U31 source 0 from U30
+C026: wakeup U31 source 1 from U27
+C026: wakeup U67 source 0 from U64
+C026: select U31 using {'STORE_ADDR': 0, 'STORE_DATA': 0}
+C026: select U67 using {'ALU': 0}
+C026: issue U31 STORE; completion due C27
+C026: issue U67 ADD; completion due C27
+C026: dispatch U94 STORE [R53_b1 + 0], R22_b1; producers=[93, 91]; entry=5
+C026: dispatch U95 ADD R55_b1, R55_b1, R56_b1; producers=[-1, -1]; entry=16
+C027: complete U31 STORE
+C027: complete U36 FMUL
+C027: complete U67 ADD
+C027: complete U71 FADD
+C027: complete U82 LOAD
+C027: complete U83 LOAD
+C027: complete U87 IMUL
+C027: wakeup U37 source 0 from U36
+C027: wakeup U44 source 1 from U36
+C027: wakeup U68 source 0 from U67
+C027: wakeup U69 source 0 from U67
+C027: wakeup U73 source 0 from U71
+C027: wakeup U85 source 1 from U71
+C027: select U37 using {'FP_ADD': 0}
+C027: select U68 using {'LOAD_AGU': 0}
+C027: select U69 using {'IMUL': 0}
+C027: select U73 using {'FP_MUL': 0}
+C027: ready but unselected U88: 6/6 source notifications used; pending [{'source_index': 0, 'producer': 87, 'completed': 27}]
+C027: ready but unselected U90: 6/6 source notifications used; pending [{'source_index': 0, 'producer': 87, 'completed': 27}]
+C027: select U95 using {'ALU': 0}
+C027: issue U37 FADD; completion due C30
+C027: issue U68 LOAD; completion due C32
+C027: issue U69 IMUL; completion due C31
+C027: issue U73 FMUL; completion due C31
+C027: issue U95 ADD; completion due C28
+C027: dispatch U96 ADD R20_b2, R1_b2, R2_b2; producers=[-1, -1]; entry=10
+C027: dispatch U97 ADD R21_b2, R3_b2, R4_b2; producers=[-1, -1]; entry=16
+C027: dispatch U98 LOAD R10_b2, [R20_b2 + 0]; producers=[96]; entry=18
+C027: dispatch U99 LOAD R11_b2, [R21_b2 + 0]; producers=[97]; entry=20
+C027: dispatch U100 FMUL F10_b2, F2_b2, F3_b2; producers=[-1, -1]; entry=23
+C028: complete U95 ADD
+C028: wakeup U88 source 0 from U87
+C028: wakeup U90 source 0 from U87
+C028: select U88 using {'LOAD_AGU': 0}
+C028: select U90 using {'ALU': 0}
+C028: select U96 using {'ALU': 1}
+C028: select U97 using {'ALU': 2}
+C028: select U100 using {'FP_MUL': 0}
+C028: issue U88 LOAD; completion due C33
+C028: issue U90 ADD; completion due C29
+C028: issue U96 ADD; completion due C29
+C028: issue U97 ADD; completion due C29
+C028: issue U100 FMUL; completion due C32
+C028: dispatch U101 FADD F11_b2, F4_b2, F5_b2; producers=[-1, -1]; entry=4
+C028: dispatch U102 ADD R22_b2, R20_b2, R6_b2; producers=[96, -1]; entry=10
+C028: dispatch U103 IMUL R23_b2, R22_b2, R7_b2; producers=[102, -1]; entry=12
+C028: dispatch U104 ADD R24_b2, R8_b2, R9_b2; producers=[-1, -1]; entry=16
+C028: dispatch U105 LOAD R12_b2, [R24_b2 + 0]; producers=[104]; entry=23
+C029: complete U90 ADD
+C029: complete U96 ADD
+C029: complete U97 ADD
+C029: wakeup U91 source 0 from U90
+C029: wakeup U93 source 0 from U90
+C029: wakeup U98 source 0 from U96
+C029: wakeup U99 source 0 from U97
+C029: wakeup U102 source 0 from U96
+C029: select U91 using {'LOAD_AGU': 0}
+C029: select U93 using {'ALU': 0}
+C029: select U98 using {'LOAD_AGU': 1}
+C029: select U99 using {'LOAD_AGU': 2}
+C029: select U101 using {'FP_ADD': 0}
+C029: select U102 using {'ALU': 1}
+C029: ready but unselected U104: 6/6 issue slots reserved by [91, 93, 98, 99, 101, 102]
+C029: issue U91 LOAD; completion due C34
+C029: issue U93 ADD; completion due C30
+C029: issue U98 LOAD; completion due C34
+C029: issue U99 LOAD; completion due C34
+C029: issue U101 FADD; completion due C32
+C029: issue U102 ADD; completion due C30
+C029: dispatch U106 FMUL F12_b2, F10_b2, F6_b2; producers=[100, -1]; entry=4
+C029: dispatch U107 FADD F13_b2, F11_b2, F7_b2; producers=[101, -1]; entry=6
+C029: dispatch U108 ADD R25_b2, R22_b2, R26_b2; producers=[102, -1]; entry=10
+C029: dispatch U109 LOAD R14_b2, [R25_b2 + 0]; producers=[108]; entry=17
+C029: dispatch U110 IMUL R27_b2, R25_b2, R28_b2; producers=[108, -1]; entry=18
+C029: dispatch U111 ADD R29_b2, R27_b2, R30_b2; producers=[110, -1]; entry=20
+C030: complete U37 FADD
+C030: complete U93 ADD
+C030: complete U102 ADD
+C030: wakeup U41 source 0 from U37
+C030: wakeup U94 source 0 from U93
+C030: wakeup U103 source 0 from U102
+C030: wakeup U108 source 0 from U102
+C030: select U41 using {'FP_ADD': 0}
+C030: select U103 using {'IMUL': 0}
+C030: select U104 using {'ALU': 0}
+C030: select U108 using {'ALU': 1}
+C030: issue U41 FADD; completion due C33
+C030: issue U103 IMUL; completion due C34
+C030: issue U104 ADD; completion due C31
+C030: issue U108 ADD; completion due C31
+C030: dispatch U112 LOAD R15_b2, [R29_b2 + 0]; producers=[111]; entry=0
+C030: dispatch U113 FMUL F14_b2, F12_b2, F8_b2; producers=[106, -1]; entry=10
+C030: dispatch U114 FADD F15_b2, F13_b2, F9_b2; producers=[107, -1]; entry=12
+C030: dispatch U115 ADD R31_b2, R15_b2, R32_b2; producers=[112, -1]; entry=16
+C031: complete U69 IMUL
+C031: complete U73 FMUL
+C031: complete U104 ADD
+C031: complete U108 ADD
+C031: wakeup U70 source 0 from U69
+C031: wakeup U76 source 0 from U73
+C031: wakeup U89 source 1 from U73
+C031: wakeup U105 source 0 from U104
+C031: wakeup U109 source 0 from U108
+C031: wakeup U110 source 0 from U108
+C031: select U70 using {'ALU': 0}
+C031: select U76 using {'FP_ADD': 0}
+C031: select U105 using {'LOAD_AGU': 0}
+C031: select U109 using {'LOAD_AGU': 1}
+C031: select U110 using {'IMUL': 0}
+C031: issue U70 ADD; completion due C32
+C031: issue U76 FADD; completion due C34
+C031: issue U105 LOAD; completion due C36
+C031: issue U109 LOAD; completion due C36
+C031: issue U110 IMUL; completion due C35
+C031: dispatch U116 LOAD R16_b2, [R31_b2 + 0]; producers=[115]; entry=3
+C031: dispatch U117 IMUL R33_b2, R31_b2, R34_b2; producers=[115, -1]; entry=17
+C031: dispatch U118 ADD R35_b2, R33_b2, R36_b2; producers=[117, -1]; entry=18
+C031: dispatch U119 FADD F16_b2, F14_b2, F15_b2; producers=[113, 114]; entry=19
+C031: dispatch U120 LOAD R17_b2, [R35_b2 + 0]; producers=[118]; entry=23
+C032: complete U68 LOAD
+C032: complete U70 ADD
+C032: complete U100 FMUL
+C032: complete U101 FADD
+C032: wakeup U72 source 0 from U70
+C032: wakeup U74 source 0 from U70
+C032: wakeup U106 source 0 from U100
+C032: wakeup U107 source 0 from U101
+C032: select U72 using {'LOAD_AGU': 0}
+C032: select U74 using {'ALU': 0}
+C032: select U106 using {'FP_MUL': 0}
+C032: select U107 using {'FP_ADD': 0}
+C032: issue U72 LOAD; completion due C37
+C032: issue U74 ADD; completion due C33
+C032: issue U106 FMUL; completion due C36
+C032: issue U107 FADD; completion due C35
+C032: dispatch U121 FMUL F17_b2, F16_b2, F10_b2; producers=[119, 100]; entry=4
+C032: dispatch U122 ADD R37_b2, R35_b2, R38_b2; producers=[118, -1]; entry=6
+C032: dispatch U123 LOAD R18_b2, [R37_b2 + 0]; producers=[122]; entry=9
+C032: dispatch U124 FADD F18_b2, F17_b2, F11_b2; producers=[121, 101]; entry=22
+C033: complete U41 FADD
+C033: complete U74 ADD
+C033: complete U88 LOAD
+C033: wakeup U44 source 0 from U41
+C033: wakeup U75 source 0 from U74
+C033: wakeup U77 source 0 from U74
+C033: select U44 using {'FP_MUL': 0}
+C033: select U75 using {'LOAD_AGU': 0}
+C033: select U77 using {'IMUL': 0}
+C033: issue U44 FMUL; completion due C37
+C033: issue U75 LOAD; completion due C38
+C033: issue U77 IMUL; completion due C37
+C033: dispatch U125 IMUL R39_b2, R37_b2, R40_b2; producers=[122, -1]; entry=1
+C033: dispatch U126 ADD R41_b2, R39_b2, R42_b2; producers=[125, -1]; entry=11
+C033: dispatch U127 STORE [R41_b2 + 0], R18_b2; producers=[126, 123]; entry=21
+C034: complete U76 FADD
+C034: complete U91 LOAD
+C034: complete U98 LOAD
+C034: complete U99 LOAD
+C034: complete U103 IMUL
+C034: wakeup U84 source 0 from U76
+C034: wakeup U94 source 1 from U91
+C034: select U84 using {'FP_MUL': 0}
+C034: select U94 using {'STORE_ADDR': 0, 'STORE_DATA': 0}
+C034: issue U84 FMUL; completion due C38
+C034: issue U94 STORE; completion due C35
+C034: dispatch U128 ADD R43_b2, R20_b2, R44_b2; producers=[96, -1]; entry=5
+C034: dispatch U129 ADD R45_b2, R24_b2, R46_b2; producers=[104, -1]; entry=13
+C035: complete U94 STORE
+C035: complete U107 FADD
+C035: complete U110 IMUL
+C035: wakeup U111 source 0 from U110
+C035: wakeup U114 source 0 from U107
+C035: select U111 using {'ALU': 0}
+C035: select U114 using {'FP_ADD': 0}
+C035: select U128 using {'ALU': 1}
+C035: select U129 using {'ALU': 2}
+C035: issue U111 ADD; completion due C36
+C035: issue U114 FADD; completion due C38
+C035: issue U128 ADD; completion due C36
+C035: issue U129 ADD; completion due C36
+C035: dispatch U130 LOAD R19_b2, [R43_b2 + 0]; producers=[128]; entry=5
+C035: dispatch U131 LOAD R20_b2, [R45_b2 + 0]; producers=[129]; entry=12
+C035: dispatch U132 FMUL F19_b2, F18_b2, F12_b2; producers=[124, 106]; entry=13
+C035: dispatch U133 FADD F20_b2, F19_b2, F16_b2; producers=[132, 119]; entry=20
+C036: complete U105 LOAD
+C036: complete U106 FMUL
+C036: complete U109 LOAD
+C036: complete U111 ADD
+C036: complete U128 ADD
+C036: complete U129 ADD
+C036: wakeup U112 source 0 from U111
+C036: wakeup U113 source 0 from U106
+C036: wakeup U130 source 0 from U128
+C036: wakeup U131 source 0 from U129
+C036: wakeup U132 source 1 from U106
+C036: select U112 using {'LOAD_AGU': 0}
+C036: select U113 using {'FP_MUL': 0}
+C036: select U130 using {'LOAD_AGU': 1}
+C036: select U131 using {'LOAD_AGU': 2}
+C036: issue U112 LOAD; completion due C41
+C036: issue U113 FMUL; completion due C40
+C036: issue U130 LOAD; completion due C41
+C036: issue U131 LOAD; completion due C41
+C036: dispatch U134 ADD R47_b2, R43_b2, R48_b2; producers=[128, -1]; entry=0
+C036: dispatch U135 IMUL R49_b2, R47_b2, R50_b2; producers=[134, -1]; entry=5
+C036: dispatch U136 LOAD R21_b2, [R49_b2 + 0]; producers=[135]; entry=10
+C036: dispatch U137 FADD F21_b2, F20_b2, F17_b2; producers=[133, 121]; entry=12
+C037: complete U44 FMUL
+C037: complete U72 LOAD
+C037: complete U77 IMUL
+C037: wakeup U78 source 0 from U77
+C037: select U78 using {'ALU': 0}
+C037: select U134 using {'ALU': 1}
+C037: issue U78 ADD; completion due C38
+C037: issue U134 ADD; completion due C38
+C037: dispatch U138 ADD R51_b2, R49_b2, R52_b2; producers=[135, -1]; entry=0
+C037: dispatch U139 LOAD R22_b2, [R51_b2 + 0]; producers=[138]; entry=2
+C038: complete U75 LOAD
+C038: complete U78 ADD
+C038: complete U84 FMUL
+C038: complete U114 FADD
+C038: complete U134 ADD
+C038: wakeup U79 source 0 from U78
+C038: wakeup U79 source 1 from U75
+C038: wakeup U85 source 0 from U84
+C038: wakeup U92 source 1 from U84
+C038: wakeup U119 source 1 from U114
+C038: wakeup U135 source 0 from U134
+C038: select U79 using {'STORE_ADDR': 0, 'STORE_DATA': 0}
+C038: select U85 using {'FP_ADD': 0}
+C038: select U135 using {'IMUL': 0}
+C038: issue U79 STORE; completion due C39
+C038: issue U85 FADD; completion due C41
+C038: issue U135 IMUL; completion due C42
+C038: dispatch U140 FMUL F22_b2, F21_b2, F19_b2; producers=[137, 132]; entry=5
+C038: dispatch U141 ADD R53_b2, R51_b2, R54_b2; producers=[138, -1]; entry=7
+C038: dispatch U142 STORE [R53_b2 + 0], R22_b2; producers=[141, 139]; entry=14
+C039: complete U79 STORE
+C040: complete U113 FMUL
+C040: wakeup U119 source 0 from U113
+C040: select U119 using {'FP_ADD': 0}
+C040: issue U119 FADD; completion due C43
+C040: dispatch U143 ADD R55_b2, R55_b2, R56_b2; producers=[-1, -1]; entry=19
+C041: complete U85 FADD
+C041: complete U112 LOAD
+C041: complete U130 LOAD
+C041: complete U131 LOAD
+C041: wakeup U89 source 0 from U85
+C041: wakeup U115 source 0 from U112
+C041: select U89 using {'FP_ADD': 0}
+C041: select U115 using {'ALU': 0}
+C041: select U143 using {'ALU': 1}
+C041: issue U89 FADD; completion due C44
+C041: issue U115 ADD; completion due C42
+C041: issue U143 ADD; completion due C42
+C042: complete U115 ADD
+C042: complete U135 IMUL
+C042: complete U143 ADD
+C042: wakeup U116 source 0 from U115
+C042: wakeup U117 source 0 from U115
+C042: wakeup U136 source 0 from U135
+C042: wakeup U138 source 0 from U135
+C042: select U116 using {'LOAD_AGU': 0}
+C042: select U117 using {'IMUL': 0}
+C042: select U136 using {'LOAD_AGU': 1}
+C042: select U138 using {'ALU': 0}
+C042: issue U116 LOAD; completion due C47
+C042: issue U117 IMUL; completion due C46
+C042: issue U136 LOAD; completion due C47
+C042: issue U138 ADD; completion due C43
+C043: complete U119 FADD
+C043: complete U138 ADD
+C043: wakeup U121 source 0 from U119
+C043: wakeup U133 source 1 from U119
+C043: wakeup U139 source 0 from U138
+C043: wakeup U141 source 0 from U138
+C043: select U121 using {'FP_MUL': 0}
+C043: select U139 using {'LOAD_AGU': 0}
+C043: select U141 using {'ALU': 0}
+C043: issue U121 FMUL; completion due C47
+C043: issue U139 LOAD; completion due C48
+C043: issue U141 ADD; completion due C44
+C044: complete U89 FADD
+C044: complete U141 ADD
+C044: wakeup U92 source 0 from U89
+C044: wakeup U142 source 0 from U141
+C044: select U92 using {'FP_MUL': 0}
+C044: issue U92 FMUL; completion due C48
+C046: complete U117 IMUL
+C046: wakeup U118 source 0 from U117
+C046: select U118 using {'ALU': 0}
+C046: issue U118 ADD; completion due C47
+C047: complete U116 LOAD
+C047: complete U118 ADD
+C047: complete U121 FMUL
+C047: complete U136 LOAD
+C047: wakeup U120 source 0 from U118
+C047: wakeup U122 source 0 from U118
+C047: wakeup U124 source 0 from U121
+C047: wakeup U137 source 1 from U121
+C047: select U120 using {'LOAD_AGU': 0}
+C047: select U122 using {'ALU': 0}
+C047: select U124 using {'FP_ADD': 0}
+C047: issue U120 LOAD; completion due C52
+C047: issue U122 ADD; completion due C48
+C047: issue U124 FADD; completion due C50
+C048: complete U92 FMUL
+C048: complete U122 ADD
+C048: complete U139 LOAD
+C048: wakeup U123 source 0 from U122
+C048: wakeup U125 source 0 from U122
+C048: wakeup U142 source 1 from U139
+C048: select U123 using {'LOAD_AGU': 0}
+C048: select U125 using {'IMUL': 0}
+C048: select U142 using {'STORE_ADDR': 0, 'STORE_DATA': 0}
+C048: issue U123 LOAD; completion due C53
+C048: issue U125 IMUL; completion due C52
+C048: issue U142 STORE; completion due C49
+C049: complete U142 STORE
+C050: complete U124 FADD
+C050: wakeup U132 source 0 from U124
+C050: select U132 using {'FP_MUL': 0}
+C050: issue U132 FMUL; completion due C54
+C052: complete U120 LOAD
+C052: complete U125 IMUL
+C052: wakeup U126 source 0 from U125
+C052: select U126 using {'ALU': 0}
+C052: issue U126 ADD; completion due C53
+C053: complete U123 LOAD
+C053: complete U126 ADD
+C053: wakeup U127 source 0 from U126
+C053: wakeup U127 source 1 from U123
+C053: select U127 using {'STORE_ADDR': 0, 'STORE_DATA': 0}
+C053: issue U127 STORE; completion due C54
+C054: complete U127 STORE
+C054: complete U132 FMUL
+C054: wakeup U133 source 0 from U132
+C054: wakeup U140 source 1 from U132
+C054: select U133 using {'FP_ADD': 0}
+C054: issue U133 FADD; completion due C57
+C057: complete U133 FADD
+C057: wakeup U137 source 0 from U133
+C057: select U137 using {'FP_ADD': 0}
+C057: issue U137 FADD; completion due C60
+C060: complete U137 FADD
+C060: wakeup U140 source 0 from U137
+C060: select U140 using {'FP_MUL': 0}
+C060: issue U140 FMUL; completion due C64
+C064: complete U140 FMUL

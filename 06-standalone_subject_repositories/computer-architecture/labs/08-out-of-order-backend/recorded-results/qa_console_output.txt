@@ -1,0 +1,35 @@
+test_age_order_and_exact_resource_users (__main__.CorrectnessTests.test_age_order_and_exact_resource_users) ... ok
+test_baseline_configuration (__main__.CorrectnessTests.test_baseline_configuration) ... ok
+test_compatibility_despite_idle_other_units (__main__.CorrectnessTests.test_compatibility_despite_idle_other_units) ... ok
+test_extended_kernel_preserves_each_dependency_graph (__main__.CorrectnessTests.test_extended_kernel_preserves_each_dependency_graph) ... ok
+test_initial_ready_operands_do_not_consume_wakeup (__main__.CorrectnessTests.test_initial_ready_operands_do_not_consume_wakeup) ... ok
+test_invalid_and_empty_streams (__main__.CorrectnessTests.test_invalid_and_empty_streams) ... ok
+test_issue_limit_with_idle_compatible_units (__main__.CorrectnessTests.test_issue_limit_with_idle_compatible_units) ... ok
+test_latency_and_phase_boundaries (__main__.CorrectnessTests.test_latency_and_phase_boundaries) ... ok
+test_nonpipelined_unit_occupancy (__main__.CorrectnessTests.test_nonpipelined_unit_occupancy) ... ok
+test_original_matches_latency_lower_bound (__main__.CorrectnessTests.test_original_matches_latency_lower_bound) ... ok
+test_original_overwrites_capture_earlier_versions (__main__.CorrectnessTests.test_original_overwrites_capture_earlier_versions) ... ok
+test_pipelined_latency_is_not_initiation_interval (__main__.CorrectnessTests.test_pipelined_latency_is_not_initiation_interval) ... ok
+test_randomized_streams_and_capacities (__main__.CorrectnessTests.test_randomized_streams_and_capacities) ... ok
+test_read_before_write_and_waw (__main__.CorrectnessTests.test_read_before_write_and_waw) ... ok
+test_scheduler_frees_at_issue_not_completion (__main__.CorrectnessTests.test_scheduler_frees_at_issue_not_completion) ... ok
+test_store_resources_are_reserved_atomically (__main__.CorrectnessTests.test_store_resources_are_reserved_atomically) ... ok
+test_three_alus_and_four_ready_uops (__main__.CorrectnessTests.test_three_alus_and_four_ready_uops) ... ok
+test_true_raw_dependency (__main__.CorrectnessTests.test_true_raw_dependency) ... ok
+test_wakeup_counts_duplicate_source_operands (__main__.CorrectnessTests.test_wakeup_counts_duplicate_source_operands) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.601s
+
+OK
+
+{
+  "status": "PASS",
+  "pass1_unit_tests": 19,
+  "pass1_randomized_streams": 150,
+  "pass2_requirement_checks": 197,
+  "pass3_independent_checks": 42492,
+  "experiments": 23,
+  "pass3_cycles_reconstructed": 1108,
+  "pass3_files_reproduced_exactly": 276
+}

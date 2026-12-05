@@ -1,0 +1,324 @@
+[
+  {
+    "cycle": 15,
+    "uop": 62,
+    "op": "IMUL",
+    "required_resources": [
+      "IMUL"
+    ],
+    "causes": [
+      "IMUL"
+    ],
+    "selected_before": [
+      20,
+      21,
+      61
+    ],
+    "resource_users_before": {
+      "ALU": [],
+      "IMUL": [
+        21
+      ],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [
+        20,
+        61
+      ],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "available_at_attempt": {
+      "ALU": 3,
+      "IMUL": 0,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "issue_used_at_attempt": 3,
+    "issue_width": 6,
+    "wakeup_used": 4,
+    "wakeup_width": 6,
+    "pending_notifications": [],
+    "producer_dependencies": [
+      60,
+      -1
+    ],
+    "reason": "IMUL compatible slots unavailable; earlier selected [21]; unit next-accept cycles [16]"
+  },
+  {
+    "cycle": 27,
+    "uop": 88,
+    "op": "LOAD",
+    "required_resources": [
+      "LOAD_AGU"
+    ],
+    "causes": [
+      "WAKEUP_BANDWIDTH"
+    ],
+    "selected_before": [
+      37,
+      68,
+      69,
+      73
+    ],
+    "resource_users_before": {
+      "ALU": [],
+      "IMUL": [
+        69
+      ],
+      "FP_ADD": [
+        37
+      ],
+      "FP_MUL": [
+        73
+      ],
+      "LOAD_AGU": [
+        68
+      ],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "available_at_attempt": {
+      "ALU": 3,
+      "IMUL": 0,
+      "FP_ADD": 1,
+      "FP_MUL": 1,
+      "LOAD_AGU": 1,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "issue_used_at_attempt": 4,
+    "issue_width": 6,
+    "wakeup_used": 6,
+    "wakeup_width": 6,
+    "pending_notifications": [
+      {
+        "source_index": 0,
+        "producer": 87,
+        "completed": 27
+      }
+    ],
+    "producer_dependencies": [
+      87
+    ],
+    "reason": "6/6 source notifications used; pending [{'source_index': 0, 'producer': 87, 'completed': 27}]"
+  },
+  {
+    "cycle": 27,
+    "uop": 90,
+    "op": "ADD",
+    "required_resources": [
+      "ALU"
+    ],
+    "causes": [
+      "WAKEUP_BANDWIDTH"
+    ],
+    "selected_before": [
+      37,
+      68,
+      69,
+      73
+    ],
+    "resource_users_before": {
+      "ALU": [],
+      "IMUL": [
+        69
+      ],
+      "FP_ADD": [
+        37
+      ],
+      "FP_MUL": [
+        73
+      ],
+      "LOAD_AGU": [
+        68
+      ],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "available_at_attempt": {
+      "ALU": 3,
+      "IMUL": 0,
+      "FP_ADD": 1,
+      "FP_MUL": 1,
+      "LOAD_AGU": 1,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "issue_used_at_attempt": 4,
+    "issue_width": 6,
+    "wakeup_used": 6,
+    "wakeup_width": 6,
+    "pending_notifications": [
+      {
+        "source_index": 0,
+        "producer": 87,
+        "completed": 27
+      }
+    ],
+    "producer_dependencies": [
+      87,
+      -1
+    ],
+    "reason": "6/6 source notifications used; pending [{'source_index': 0, 'producer': 87, 'completed': 27}]"
+  },
+  {
+    "cycle": 29,
+    "uop": 99,
+    "op": "LOAD",
+    "required_resources": [
+      "LOAD_AGU"
+    ],
+    "causes": [
+      "LOAD_AGU"
+    ],
+    "selected_before": [
+      91,
+      93,
+      98
+    ],
+    "resource_users_before": {
+      "ALU": [
+        93
+      ],
+      "IMUL": [],
+      "FP_ADD": [],
+      "FP_MUL": [],
+      "LOAD_AGU": [
+        91,
+        98
+      ],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "available_at_attempt": {
+      "ALU": 2,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "issue_used_at_attempt": 3,
+    "issue_width": 6,
+    "wakeup_used": 5,
+    "wakeup_width": 6,
+    "pending_notifications": [],
+    "producer_dependencies": [
+      97
+    ],
+    "reason": "LOAD_AGU compatible slots unavailable; earlier selected [91, 98]; unit next-accept cycles [30, 30]"
+  },
+  {
+    "cycle": 36,
+    "uop": 131,
+    "op": "LOAD",
+    "required_resources": [
+      "LOAD_AGU"
+    ],
+    "causes": [
+      "LOAD_AGU"
+    ],
+    "selected_before": [
+      112,
+      113,
+      130
+    ],
+    "resource_users_before": {
+      "ALU": [],
+      "IMUL": [],
+      "FP_ADD": [],
+      "FP_MUL": [
+        113
+      ],
+      "LOAD_AGU": [
+        112,
+        130
+      ],
+      "STORE_ADDR": [],
+      "STORE_DATA": [],
+      "BRANCH": []
+    },
+    "available_before": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 2,
+      "LOAD_AGU": 2,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "available_at_attempt": {
+      "ALU": 3,
+      "IMUL": 1,
+      "FP_ADD": 2,
+      "FP_MUL": 1,
+      "LOAD_AGU": 0,
+      "STORE_ADDR": 1,
+      "STORE_DATA": 1,
+      "BRANCH": 1
+    },
+    "issue_used_at_attempt": 3,
+    "issue_width": 6,
+    "wakeup_used": 5,
+    "wakeup_width": 6,
+    "pending_notifications": [],
+    "producer_dependencies": [
+      129
+    ],
+    "reason": "LOAD_AGU compatible slots unavailable; earlier selected [112, 130]; unit next-accept cycles [37, 37]"
+  }
+]

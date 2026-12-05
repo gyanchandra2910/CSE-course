@@ -1,0 +1,61 @@
+# Local coursework, original submissions, and archived project revisions
+/.local/
+
+# Installed dependencies and interpreter caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+.pnpm-store/
+*.tsbuildinfo
+
+# Builds and locally generated run outputs
+build/
+dist/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+compile_commands.json
+*.exe
+*.o
+*.obj
+*.pdb
+*.dSYM/
+*.dll
+*.so
+*.dylib
+/labs/05-cache-coherence/exp05_cache_coherence
+/labs/05-cache-coherence/exp05_build_information.txt
+/labs/*/run-results/
+/labs/05-cache-coherence/exp05_results/
+/labs/06-golden-cove-decoder/exp06_results/
+/labs/07-decode-to-retirement/exp07_results/
+/labs/08-out-of-order-backend/exp08_results/
+/labs/09-vliw-scheduling/exp09_results/
+/labs/10-result-delivery/exp10_results/
+
+# Packaged copies and temporary files
+*.zip
+*.7z
+*.rar
+*.log
+*.tmp
+
+# Credentials and local settings
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+.npmrc
+
+# Editor and operating-system files
+.idea/
+.vscode/
+.vs/
+.DS_Store
+Thumbs.db
+Desktop.ini
