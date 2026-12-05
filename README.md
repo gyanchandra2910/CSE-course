@@ -40,10 +40,10 @@ Follow the numbered subjects in each track. Open a subject for its lecture order
 
 ## Standalone subject repositories
 
-[Open folder 06 and browse the subject repositories](06-standalone_subject_repositories/README.md).
+[Browse the subject folders in 06](06-standalone_subject_repositories/).
 
-- [Interactive Computer Graphics](https://github.com/gyanchandra2910/Interactive-computer-graphics)
-- [Big Data](https://github.com/gyanchandra2910/Big-Data)
-- [Computer Vision](https://github.com/gyanchandra2910/Computer-vision)
-- [Computer Architecture](https://github.com/gyanchandra2910/Computer-Architecture)
-- [Information Security](https://github.com/gyanchandra2910/Information-Security)
+- [Interactive Computer Graphics](06-standalone_subject_repositories/interactive-computer-graphics/)
+- [Big Data](06-standalone_subject_repositories/big-data/)
+- [Computer Vision](06-standalone_subject_repositories/computer-vision/)
+- [Computer Architecture](06-standalone_subject_repositories/computer-architecture/)
+- [Information Security](06-standalone_subject_repositories/information-security/)

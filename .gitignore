@@ -17,6 +17,11 @@ __pycache__/
 .env
 .env.*
 
-# Independent subject checkouts
+# Keep working checkouts local and publish the course folders in this section
 /06-standalone_subject_repositories/*
 !/06-standalone_subject_repositories/README.md
+!/06-standalone_subject_repositories/interactive-computer-graphics/
+!/06-standalone_subject_repositories/big-data/
+!/06-standalone_subject_repositories/computer-vision/
+!/06-standalone_subject_repositories/computer-architecture/
+!/06-standalone_subject_repositories/information-security/
