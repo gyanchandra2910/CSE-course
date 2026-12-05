@@ -18,4 +18,5 @@ __pycache__/
 .env.*
 
 # Independent subject checkouts
-/06-standalone_subject_repositories/
+/06-standalone_subject_repositories/*
+!/06-standalone_subject_repositories/README.md

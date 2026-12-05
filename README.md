@@ -40,7 +40,7 @@ Follow the numbered subjects in each track. Open a subject for its lecture order
 
 ## Standalone subject repositories
 
-Local checkouts are grouped in `06-standalone_subject_repositories/`.
+[Open folder 06 and browse the subject repositories](06-standalone_subject_repositories/README.md).
 
 - [Interactive Computer Graphics](https://github.com/gyanchandra2910/Interactive-computer-graphics)
 - [Big Data](https://github.com/gyanchandra2910/Big-Data)
