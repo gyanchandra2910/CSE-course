@@ -1,0 +1,717 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx,booktabs,tabularx,array,amsmath,enumitem,caption}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\setlist[itemize]{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=0pt}
+\captionsetup{font=small,labelfont=bf,skip=5pt,hypcap=false}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\heading}[1]{\subsection*{#1}}
+\newcommand{\widebegin}{\clearpage}
+\newcommand{\wideend}{\clearpage}
+\newcommand{\chart}[3]{\begin{center}\includegraphics[width=#1\linewidth]{images/#2}\captionof{figure}{#3}\end{center}}
+\hypersetup{pdftitle={Network Traffic Pattern Mining and Intrusion Classification},pdfauthor={Gyan Chandra; Aluri Venkat Vaibhav},pdfsubject={Analytics and Systems of Big Data course project}}
+\begin{document}
+
+% A plain portrait A4 cover with the supplied institute logo.
+\begin{titlepage}
+\centering
+\vspace*{2mm}
+\includegraphics[width=34mm]{../../assets/iiitdm-logo.png}\\[7mm]
+{\large IIITDM Kancheepuram\par}
+\vspace{14mm}
+{\Large\bfseries Network Traffic Pattern Mining\\[3mm]and Intrusion Classification\par}
+\vspace{9mm}
+{\large End Semester Project Report\par}
+\vspace{12mm}
+{\large Analytics and Systems of Big Data\par}
+\vspace{13mm}
+Submitted by\\[5mm]
+{\large Gyan Chandra\\[2mm]CS23I1053\par}
+\vspace{6mm}
+{\large Aluri Venkat Vaibhav\\[2mm]CS23I1040\par}
+\vspace{13mm}
+Submitted to\\[3mm]
+{\large B. Sivaselvan\par}
+\end{titlepage}
+\setcounter{page}{2}
+
+\part{Mid-Semester Version}
+\section{Introduction and dataset}
+\heading{Aim of the project}
+A network flow is a record of communication between two endpoints. It tells us how long the exchange lasted and how many bytes and packets were sent. We used these records to find common traffic patterns and to classify each flow as Normal or Attack.
+
+We followed the KDD steps by checking the data, cleaning it, choosing and transforming features, running the algorithms and studying the results. Frequent pattern mining finds items that often occur together. Classification uses known labels during training and measures performance on held-out flows. This part describes the mid-semester experiments. Their scores match the original notebook. The figures and timings come from the saved final run.
+
+\heading{Dataset}
+UNSW-NB15 contains normal and attack traffic created in the UNSW Canberra cyber range. We used the prepared training and testing partitions, downloaded from the Mireu-Lab dataset mirror on Hugging Face \cite{unsw,mirror}.
+
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Partition & Raw rows & Normal & Attack \\
+\midrule
+Training & 175,341 & 56,000 & 119,341 \\
+Testing & 82,332 & 37,000 & 45,332 \\
+\bottomrule
+\end{tabular*}
+}
+
+\heading{Columns and target}
+The files have 45 columns: 39 numeric predictors, three categorical predictors (\texttt{proto}, \texttt{service}, \texttt{state}), and \texttt{id}, \texttt{attack\_cat}, \texttt{label}. The binary target is \texttt{label}: 0 means Normal and 1 means Attack. We exclude the identifier and attack category from classifier inputs. The remaining features describe bytes, packets, duration, rate, TTL, timing and connection counts.
+
+The cleaning step retained 99,607 eligible training rows. Attacks make up 68.1\% of the raw training file and 48.4\% of the eligible training rows. This change in the training data matters when comparing the results with work that uses the raw rows. All 82,332 valid test rows were used for evaluation.
+
+\clearpage
+\section{Cleaning and experiment design}
+We stripped categorical spaces and marked blank, \texttt{?}, \texttt{null} and \texttt{None} as missing. The service token ``-'' remains a category. Invalid numeric values become missing. TTL must be in 0-255 and \texttt{is\_sm\_ips\_ports} must be binary. The observed \texttt{is\_ftp\_login=2} code is retained. Valid extremes are kept.
+
+No missing cells or invalid numeric values were found, and labels agreed with attack categories. Row reduction comes from identities based on all 42 traffic predictors. Hash groups matched exact deduplication.
+
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+Identity check & Count \\
+\midrule
+ambiguous training rows removed & 940 \\
+ambiguous training identities & 229 \\
+extra training predictor copies & 74,301 \\
+training rows overlapping test (before other exclusions) & 10,279 \\
+distinct identities common to raw cleaned splits & 1,302 \\
+training rows removed by union of all policies & 75,734 \\
+eligible training rows & 99,607 \\
+valid test rows retained & 82,332 \\
+unique test predictor identities & 53,946 \\
+\bottomrule
+\end{tabular*}
+}
+
+We remove training identities with conflicting labels, keep one copy of each remaining training predictor row, and remove training identities also found in test. The exclusion counts overlap and cannot be added. The combined policy removes 75,734 rows, about 43.2\% of raw training. Repeated valid test rows are kept.
+
+\heading{Training, validation and test}
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrl@{}}
+\toprule
+Partition & Rows & Use \\
+\midrule
+training fit & 79,685 & Fit preprocessing/models \\
+training validation & 19,922 & Select model settings \\
+test & 82,332 & Final scoring and identity audit \\
+\bottomrule
+\end{tabular*}
+}
+
+The training/validation split is stratified, uses an 80/20 ratio and seed 42. We use validation scores to choose settings. Before training, we compare predictor identities across the training and test files and remove matching identities from training. Test labels are used only for evaluation.
+
+\heading{Feature selection and actual transformations}
+The main classifier pipelines use a fitted selector to remove constants and highly redundant numeric columns. It checks absolute Spearman correlation at least 0.995 on up to 20,000 sampled fit rows. No constants were found. Removing \texttt{ct\_ftp\_cmd} and \texttt{ct\_flw\_http\_mthd} reduces 42 raw predictors to 40.
+
+\begin{itemize}
+\item Trees and forest use median numeric imputation and one-hot categories, with minimum category frequency 20 and unseen-category handling.
+\item Mixed Naive Bayes uses median numeric imputation, \texttt{log1p}, z-score scaling and separate categorical likelihoods.
+\item Mining uses training-derived numeric intervals and categorical tokens.
+\end{itemize}
+Learned preprocessing uses fit rows during selection. Each selected family is then refitted on all eligible training rows.
+
+\clearpage
+\section{Visual study of the training data}
+We first looked at class counts and common protocols in all 99,607 eligible training flows. After cleaning, Attack makes up 48.4\% of these rows.
+\begin{center}
+\includegraphics[trim={0.000000bp 269.000085bp 392.046353bp 0.000000bp},clip,width=0.82\linewidth]{images/figure_01.png}\\[5pt]
+\includegraphics[trim={384.846838bp 269.000085bp 0.000000bp 0.000000bp},clip,width=0.82\linewidth]{images/figure_01.png}
+\refstepcounter{figure}
+\par\smallskip{\small\textbf{Figure \thefigure(a):} Original class-count and protocol panels from the notebook. Normal traffic is slightly more common after cleaning, and TCP is the most common protocol.}
+\end{center}
+The class balance supports using a majority baseline in the model comparison. Protocol counts describe this training sample; they do not by themselves identify attacks.
+
+\clearpage
+\section*{Training distributions and correlations}
+The remaining two panels show byte distributions and relationships between selected training attributes. The source-byte plot uses a log scale so that large and small transfers can both be seen.
+\begin{center}
+\includegraphics[trim={0.000000bp 0.000000bp 392.046353bp 259.182564bp},clip,width=0.82\linewidth]{images/figure_01.png}\\[5pt]
+\includegraphics[trim={384.846838bp 0.000000bp 0.000000bp 259.182564bp},clip,width=0.82\linewidth]{images/figure_01.png}
+\par\smallskip{\small\textbf{Figure \thefigure(b):} Original source-byte distribution and Spearman-correlation panels. Byte counts have long tails, and several traffic attributes are correlated. Correlation describes a relationship and does not establish a cause.}
+\end{center}
+\clearpage
+
+\widebegin
+\section{Byte distributions and descriptive statistics}
+\begin{center}
+\includegraphics[trim={0.000000bp 0.000000bp 387.464843bp 0.000000bp},clip,width=0.65\linewidth]{images/figure_02.png}\\[3pt]
+\includegraphics[trim={392.700855bp 0.000000bp 0.000000bp 0.000000bp},clip,width=0.65\linewidth]{images/figure_02.png}
+\captionof{figure}{The boxplot uses all 79,685 fit rows. The scatter uses 3,000 complete fit pairs sampled with seed 42. Both use log1p for display. Normal and Attack flows overlap, so bytes alone cannot perfectly separate the classes.}
+\end{center}
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Attribute & Mean & Median & 95th percentile & 99th percentile \\
+\midrule
+dur & 1.277 & 0.388 & 3.316 & 26.881 \\
+sbytes & 14785.029 & 1004.000 & 34710.000 & 136021.000 \\
+dbytes & 25427.486 & 646.000 & 59460.000 & 645754.000 \\
+rate & 26854.051 & 74.650 & 166666.661 & 500000.001 \\
+\bottomrule
+\end{tabular*}
+}
+
+{\small The Normal and Attack source-byte log medians are 7.340 and 6.772. Their scatter correlations are 0.649 and 0.492. Source-byte and destination-byte means are much larger than their medians because large valid transfers pull the means upward. These plots describe relationships; they do not establish causes.}
+\wideend
+
+\section{Normalization and outlier diagnostics}
+\heading{A comparison using the same raw attribute}
+We compared three normalizations on raw \texttt{sbytes} from all 79,685 fit rows. Parameters came only from these rows. The population standard deviation uses \texttt{ddof=0}.
+\[
+x_{\mathrm{minmax}}=\frac{x-x_{\min}}{x_{\max}-x_{\min}},\quad
+x_z=\frac{x-\mu}{\sigma},\quad
+x_{\mathrm{decimal}}=\frac{x}{10^j}.
+\]
+For decimal scaling, $j$ is the smallest nonnegative integer making every absolute transformed value strictly below 1. Constants map to zero for min-max and z-score. All-zero decimal input uses $j=0$.
+
+{\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Rank & Raw bytes & Min-max & Z-score & Decimal \\
+\midrule
+minimum & 28.0 & 0.000000 & -0.063015 & 2.800000e-07 \\
+25\% rank & 544.0 & 0.000040 & -0.060838 & 5.440000e-06 \\
+50\% rank & 1004.0 & 0.000075 & -0.058897 & 1.004000e-05 \\
+75\% rank & 2934.0 & 0.000224 & -0.050754 & 2.934000e-05 \\
+95\% rank & 34739.0 & 0.002677 & 0.083448 & 3.473900e-04 \\
+maximum & 12965233.0 & 1.000000 & 54.643693 & 1.296523e-01 \\
+\bottomrule
+\end{tabular*}
+}
+
+{\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Representation & Mean & Population standard deviation \\
+\midrule
+original & 14962.335345 & 236994.793381 \\
+min\_max & 0.001152 & 0.018279 \\
+z\_score & -0.000000 & 1.000000 \\
+decimal & 0.000150 & 0.002370 \\
+\bottomrule
+\end{tabular*}
+}
+
+The largest value is 12,965,233 bytes and decimal $j=8$. Its z-score is 54.643693. Scaling does not remove the tail. The notebook checks bounds, ordering, zeros, constants and exact powers of ten. This raw-value comparison is a demonstration; the primary NB model uses its own learned log1p/z-score pipeline.
+
+\heading{IQR and skewness}
+Values strictly outside $Q_1-1.5\,IQR$ and $Q_3+1.5\,IQR$ are flagged. A flag does not prove a bad record. We keep valid extreme traffic.
+
+{\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Feature & IQR & Lower fence & Upper fence & Flagged & Flagged (\%) \\
+\midrule
+dur & 0.9987 & -1.4919 & 2.5030 & 5687 & 7.1369 \\
+sbytes & 2390.0000 & -3041.0000 & 6519.0000 & 9508 & 11.9320 \\
+dbytes & 3112.0000 & -4400.0000 & 8048.0000 & 16153 & 20.2711 \\
+rate & 2909.7804 & -4339.0302 & 7300.0914 & 10957 & 13.7504 \\
+\bottomrule
+\end{tabular*}
+}
+
+{\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Feature & Raw skewness & log1p skewness \\
+\midrule
+dur & 9.0503 & 2.6467 \\
+sbytes & 34.5235 & 0.8940 \\
+dbytes & 31.2261 & -0.5205 \\
+rate & 6.4640 & 0.7676 \\
+\bottomrule
+\end{tabular*}
+}
+
+The adjusted Fisher-Pearson skewness decreases in absolute value for all four attributes after log1p in this run. Destination-byte skewness becomes negative. This is an observation, not a guarantee for every attribute. These diagnostics do not change the primary inputs.
+
+{\small\textbf{Bin-smoothing setup.} We sort 5,000 sampled fit values stably into five groups of 1,000 or ten groups of 500. Ties keep their seeded order and may cross group boundaries. We use the mean, median or nearest endpoint (ties go lower), then restore and check row identity and order.}
+
+\widebegin
+\section{Bin-smoothing demonstration}
+\begin{center}
+\includegraphics[trim={263.764074bp 291.253134bp 263.109573bp 4.581510bp},clip,width=0.62\linewidth]{images/figure_03.png}\\[3pt]
+\includegraphics[trim={0.000000bp 0.000000bp 371.756809bp 26.180057bp},clip,width=0.7\linewidth]{images/figure_03.png}\\[3pt]
+\includegraphics[trim={408.408889bp 0.000000bp 0.000000bp 26.180057bp},clip,width=0.7\linewidth]{images/figure_03.png}
+\captionof{figure}{Five-bin and ten-bin smoothing of a seeded sample of 5,000 fit source-byte values. Smoothing uses raw bytes; log1p is only for display. Large transfers pull bin means upward.}
+\end{center}
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Method & 5 bins: MAE (bytes) & 10 bins: MAE (bytes) \\
+\midrule
+mean & 14930.98 & 13272.52 \\
+median & 10319.50 & 9169.21 \\
+boundary & 7708.97 & 7032.47 \\
+\bottomrule
+\end{tabular*}
+}
+
+
+
+{\small The last five-bin group has mean 55,842.54 and median 8,928 bytes. The last ten-bin group has mean 106,585.28 and median 34,710. Rank groups are not cutpoints for future records. Smoothed values do not enter classifiers or mining because smoothing can hide meaningful bursts.}
+\wideend
+
+\section{Frequent patterns and rules}
+Each transaction describes one network flow with eight items. It records protocol, service, state and five numeric ranges for duration, source bytes, destination bytes, recent source connections and source TTL. We use quartiles from eligible training rows to create the ranges. The main sample contains 5,000 training flows and 79 distinct items. Its maximum pattern length is three.
+
+{\small
+\begin{tabularx}{\linewidth}{@{}p{.25\linewidth}Y@{}}
+\toprule
+Method & How it finds patterns \\
+\midrule
+Apriori & Joins frequent sets from the previous level and removes candidates with an infrequent subset. \\
+FP-Growth & Builds a prefix tree and mines patterns from conditional trees. \\
+Hash Apriori & Uses pair hash counts to remove candidates that cannot meet the minimum support. \\
+Dynamic Itemset Counting & Starts counting candidates at scan checkpoints as their subsets become frequent. \\
+Vertical TID & Intersects transaction ID sets to count longer patterns. \\
+\bottomrule
+\end{tabularx}}
+
+\heading{Rules from frequent sets}
+For a rule $A\rightarrow B$, support is the proportion of flows containing both $A$ and $B$. Confidence is the proportion containing $B$ among the flows containing $A$. Lift divides confidence by the overall support of $B$. A lift above one means the items appear together more often than expected under independence.
+
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Support & Minimum count & Itemsets & Rules at .70 & Rules at .80 & Rules at .90 \\
+\midrule
+0.20 & 1,000 & 66 & 71 & 55 & 45 \\
+0.30 & 1,500 & 18 & 18 & 11 & 8 \\
+0.40 & 2,000 & 13 & 12 & 9 & 6 \\
+\bottomrule
+\end{tabular*}}
+
+{\small
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
+\toprule
+Selected rule & Support & Confidence & Lift & Count \\
+\midrule
+\texttt{proto=udp} $\to$ \texttt{dur=B1} & 0.2086 & 0.9304 & 3.562 & 1,043 \\
+\texttt{ct\_srv\_src=B3} $\to$ \texttt{service=-} & 0.2066 & 0.8652 & 1.493 & 1,033 \\
+\texttt{proto=tcp; sttl=B1} $\to$ \texttt{state=FIN} & 0.2888 & 1.0000 & 1.350 & 1,444 \\
+\texttt{state=FIN} $\to$ \texttt{proto=tcp} & 0.7408 & 1.0000 & 1.320 & 3,704 \\
+\bottomrule
+\end{tabularx}}
+
+For the first rule, 1,043 of the 5,000 flows were UDP flows in the first duration bin. This gives 20.86\% support. Among the UDP flows, 93.04\% fell in that bin. This gives the confidence of the rule.
+
+The five miners agreed on every itemset and its count. Higher support means a pattern must occur in more flows to be included. The extra run at support 0.05 and confidence 0.80 found 597 frequent sets and 412 positive-lift rules with one consequent. In a separate training analysis, \texttt{dbytes=B4; sttl=B2} $\to$ \texttt{label=attack} occurred 269 times with confidence 0.9926. The attack label is used here only to describe the rule.
+
+\clearpage
+\section{Mining runtime}
+\begin{center}
+\includegraphics[trim={0.000000bp 0.000000bp 383.537835bp 0.000000bp},clip,width=0.64\linewidth]{images/figure_04.png}\\[3pt]
+\includegraphics[trim={396.627863bp 0.000000bp 0.000000bp 0.000000bp},clip,width=0.64\linewidth]{images/figure_04.png}
+\captionof{figure}{Runtime of the five miners across sample sizes and number of rules at each support and confidence setting.}
+\end{center}
+
+{\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Method & 500 flows & 1,500 flows & 3,000 flows \\
+\midrule
+Apriori & 0.0040 (0.0038-0.0041) & 0.0061 (0.0059-0.0063) & 0.0161 (0.0149-0.0166) \\
+FP-Growth & 0.0065 (0.0064-0.0070) & 0.0133 (0.0133-0.0136) & 0.0297 (0.0292-0.0307) \\
+Hash Apriori & 0.0245 (0.0243-0.0250) & 0.0714 (0.0711-0.0716) & 0.1603 (0.1473-0.1976) \\
+DIC & 0.0228 (0.0227-0.0234) & 0.0977 (0.0912-0.1010) & 0.1408 (0.1405-0.1416) \\
+Vertical TID & 0.0017 (0.0016-0.0017) & 0.0051 (0.0047-0.0059) & 0.0097 (0.0097-0.0097) \\
+\bottomrule
+\end{tabular*}}
+
+Each cell gives the median and range in seconds from three runs. Timers include preparing the method's input representation. At 3,000 flows, Apriori took 0.0161 seconds and FP-Growth took 0.0297 seconds. Apriori counts one itemset length at a time. FP-Growth first builds a tree that shares common item prefixes. Vertical TID had the smallest measured median, 0.0097 seconds. All timings here use the same sample, support and length limit for each comparison.
+
+\clearpage
+\section{Classification and model selection}
+We compare a majority-class baseline, Gini and entropy trees, Mixed Naive Bayes, and Random Forest. The baseline always predicts the most common class in training. A tree asks a series of questions about the features. Gini and entropy are two ways to score how well a question separates the labels. Mixed Naive Bayes uses Gaussian likelihoods for numerical features and smoothed category counts. The forest averages predictions from 64 trees trained on samples drawn with replacement.
+
+\heading{Validation and held-out test}
+We pick settings by validation macro F1 and use validation ROC-AUC to break ties. We refit each chosen setting on all 99,607 eligible training rows and then evaluate the 82,332 test flows.
+
+{\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+Model & Val. F1 & Accuracy & Attack P & Attack R & Attack F1 & Spec. & Macro F1 & ROC-AUC \\
+\midrule
+Majority & 0.3402 & 0.4494 & 0.0000 & 0.0000 & 0.0000 & 1.0000 & 0.3101 & 0.5000 \\
+Gini tree & 0.9192 & 0.8737 & 0.8249 & 0.9782 & 0.8951 & 0.7457 & 0.8683 & 0.9584 \\
+Entropy tree & 0.9212 & 0.8778 & 0.8379 & 0.9647 & 0.8968 & 0.7713 & 0.8735 & 0.9357 \\
+Mixed NB & 0.8823 & 0.7793 & 0.7173 & 0.9889 & 0.8315 & 0.5225 & 0.7559 & 0.8652 \\
+Random Forest & 0.9319 & 0.8712 & 0.8170 & 0.9873 & 0.8941 & 0.7290 & 0.8649 & 0.9814 \\
+\bottomrule
+\end{tabular*}}
+
+Attack is the positive class. Attack P is precision and Attack R is recall. Specificity (Spec.) measures the share of normal flows correctly classified. Macro F1 gives the two classes equal weight. The validation column shows macro F1 on the validation split. All other scores use the main test split.
+
+Validation selected \textbf{Random Forest} with macro F1 of 0.9319. On test it reached 87.12\% accuracy, 0.8649 macro F1 and the highest observed test ROC-AUC (0.9814). The entropy tree had the highest observed test macro F1 (0.8735).
+
+The forest detected 44,757 attacks and raised 10,027 false alarms. The entropy tree detected 43,733 attacks and raised 8,461 false alarms. These counts explain why the forest had higher attack recall and the entropy tree had higher normal-flow specificity.
+
+\clearpage
+\section{Confusion matrices}
+\begin{center}
+\includegraphics[trim={273.581595bp 508.547607bp 272.927094bp 4.581510bp},clip,width=0.72\linewidth]{images/figure_05.png}\\[4pt]
+\includegraphics[trim={0.000000bp 252.637550bp 568.107236bp 26.180057bp},clip,width=0.455\linewidth]{images/figure_05.png}\hfill \includegraphics[trim={284.053618bp 252.637550bp 284.053618bp 26.180057bp},clip,width=0.455\linewidth]{images/figure_05.png}\\[5pt]
+\includegraphics[trim={568.107236bp 252.637550bp 0.000000bp 26.180057bp},clip,width=0.455\linewidth]{images/figure_05.png}\hfill \includegraphics[trim={0.000000bp 0.000000bp 568.107236bp 277.508604bp},clip,width=0.455\linewidth]{images/figure_05.png}\\[5pt]
+\includegraphics[trim={284.053618bp 0.000000bp 284.053618bp 277.508604bp},clip,width=0.455\linewidth]{images/figure_05.png}
+\captionof{figure}{Confusion matrices for the original five classifiers, from the current run. Rows are true classes and columns are predictions. A false positive flags a normal flow. A false negative misses an attack.}
+\end{center}
+
+\clearpage
+\section{ROC and repeated test flows}
+\begin{center}
+\includegraphics[trim={0.000000bp 0.000000bp 420.844416bp 0.000000bp},clip,width=0.66\linewidth]{images/figure_06.png}\\[3pt]
+\includegraphics[trim={425.425926bp 0.000000bp 0.000000bp 0.000000bp},clip,width=0.66\linewidth]{images/figure_06.png}
+\captionof{figure}{ROC curves and threshold scores for the original five classifiers. The curve shows how attack detection and false alarms change as the threshold moves.}
+\end{center}
+
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Model & Main macro F1 & Unique-row macro F1 & Unique attack recall & Unique specificity \\
+\midrule
+Majority & 0.3101 & 0.3880 & 0.0000 & 1.0000 \\
+Gini tree & 0.8683 & 0.8262 & 0.9632 & 0.7513 \\
+Entropy tree & 0.8735 & 0.8306 & 0.9300 & 0.7796 \\
+Mixed NB & 0.7559 & 0.6968 & 0.9789 & 0.5341 \\
+Random Forest & 0.8649 & 0.8208 & 0.9768 & 0.7341 \\
+\bottomrule
+\end{tabular*}}
+
+For this extra check, we keep the first occurrence of each predictor identity and score the same predictions on 53,946 test rows. The main result retains all valid rows.
+
+\clearpage
+\section{Baseline running times and model interpretation}
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Model & Fit (s) & Predict (s) & Probability (s) & Average precision \\
+\midrule
+Majority & 0.0022 & 0.0010 & 0.0008 & 0.5506 \\
+Gini tree & 6.2098 & 0.2028 & 0.2228 & 0.9474 \\
+Entropy tree & 7.1293 & 0.1914 & 0.1909 & 0.9148 \\
+Mixed NB & 0.7208 & 0.1790 & 0.1939 & 0.8903 \\
+Random Forest & 56.5960 & 0.6779 & 0.6657 & 0.9855 \\
+\bottomrule
+\end{tabular*}}
+
+Fit time includes preprocessing and model training. Predict time measures how long it takes to return class labels. Probability time measures how long it takes to return attack scores. Each call includes preprocessing. Average precision summarizes the precision-recall curve.
+
+\heading{What the Random Forest used}
+We group the split importance of each encoded column under its original feature name. This shows which feature groups were most useful when the forest separated the training classes.
+
+\chart{0.79}{figure_07.png}{Grouped impurity importance for Random Forest. The three largest values belong to \texttt{ct\_state\_ttl}, \texttt{sttl} and \texttt{dttl}.}
+
+\clearpage
+\part{End-Semester Version}
+We kept the same data and evaluation split. This part shows the new mining algorithms, classification models, clustering experiments and PySpark runs.
+
+\section{Pruning, partitioning and concise itemsets}
+\heading{Direct Hashing and Pruning and Partition Apriori}
+DHP counts candidates at one level while hashing possible combinations for the next. To prepare the next pass, it removes items that occur in too few frequent subsets and drops transactions that are then too short. Counts still use the original sample size. Partition Apriori mines five parts separately, combines their candidates and counts them in one global pass.
+
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Support & Matching sets & Partition candidates & DHP (s) & Partition (s) \\
+\midrule
+0.20 & 66 & 80 & 0.6026 & 0.1674 \\
+0.30 & 18 & 21 & 0.5146 & 0.1341 \\
+0.40 & 13 & 13 & 0.3555 & 0.1435 \\
+\bottomrule
+\end{tabular*}}
+
+At support .20, DHP reduced the candidate list at length two from 190 to 32. The pruning reduced the input for length three from 5,000 to 3,911 transactions. Partition Apriori collected 80 candidates at this support. Its global count kept 66. A pattern that is frequent across the full sample must be frequent in at least one part, so the separate passes give a candidate list for the final check. Both methods matched Apriori's counts at all three support levels.
+
+\heading{Closed and maximal patterns}
+A closed set has no larger set with the same count. A maximal frequent set has no larger frequent set. A-Close finds closed sets by taking the closure of minimal generators. Pincer Search counts both small candidates and possible maximal supersets. Confirmed maximal sets and infrequent subsets help it prune the search.
+
+We projected 1,000 traffic flows onto 12 frequent training items and searched every length in that vocabulary. The table compares both algorithms with exhaustive counts on the same projection.
+
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Support & Frequent & Closed & Maximal & Longest set \\
+\midrule
+0.08 & 155 & 101 & 22 & 5 \\
+0.20 & 46 & 33 & 11 & 4 \\
+\bottomrule
+\end{tabular*}}
+
+At support .08, one maximal set contained \texttt{proto=tcp}, \texttt{sbytes=B3}, \texttt{service=-}, \texttt{state=FIN}, \texttt{sttl=B1} and appeared in 84 flows. The notebook also passed 448 individual comparisons on small datasets, including empty transactions and items shared by every row.
+
+\clearpage
+\section{Genetic search and neural networks}
+\heading{Selecting traffic features with a genetic algorithm}
+Each bit selects one of 42 raw predictors. A selected category keeps all of its encoded columns. We use roulette-wheel selection, one-point crossover and bit mutation to search the masks. A fixed Gini tree scores each mask within the training-fit partition using 8,000 fit rows and 2,000 scoring rows. Fitness subtracts a small feature-count penalty from macro F1. Random search tried the same number of distinct masks.
+
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Search & Masks & Features & Inner macro F1 & Fitness \\
+\midrule
+All features & 1 & 42 & 0.9020 & 0.8870 \\
+Random search & 85 & 17 & 0.9110 & 0.9049 \\
+Genetic search & 85 & 23 & 0.9144 & 0.9062 \\
+\bottomrule
+\end{tabular*}}
+
+\chart{0.91}{endsem_ga.png}{Change in fitness, schema matches and diversity during genetic search. The schema keeps both duration and source bytes. Diversity is the mean number of bits that differ between two masks.}
+
+\heading{One-generation schema bound}
+The schema fixes the \texttt{dur} and \texttt{sbytes} bits to 1 and leaves the other bits free. We use the first transition from generation 0 to 1. Parents are sampled independently with the recorded roulette weights. A crossover cut is uniform across the gaps, and bits mutate independently. One elite mask is copied unchanged.
+\[
+\text{Expected lower bound} = I_H + (N-1)q_H\left(1-p_c\frac{d}{L-1}\right)(1-p_m)^o .
+\]
+Here $I_H$ is 1 if the copied elite matches, and $q_H$ is the total selection probability of masks that match. This run has $N=12$, $L=42$, $d=6$, $o=2$, $p_c=0.80$, $p_m=1/42$, $q_H=0.3329$ and $I_H=0$.
+
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrr@{}}
+\toprule
+Matches in generation 0 & Expected lower bound & Observed in generation 1 \\
+\midrule
+4 & 3.0812 & 2 \\
+\bottomrule
+\end{tabular*}}
+
+The crossover factor is 0.8829 for keeping the fixed bits together. The mutation factor is 0.9529 for leaving both bits unchanged. These factors count ways a matching parent can pass on the schema. The bound applies to the average over repeated runs. A single transition can have fewer matches.
+
+\heading{Rule credit and backpropagation}
+The toy Bucket Brigade trace uses three rules and a final reward of 50. One sigmoid neuron reproduces AND and OR, and two hidden units reproduce XOR. One backpropagation update lowered binary cross-entropy from 0.680824 to 0.680579. The gradient agrees with a numerical derivative.
+
+\clearpage
+\section{Bucket Brigade learning on traffic}
+We chose 12 binary flags by information gain using 12,000 training-fit flows. The tests use training quartiles and common categories. For example, the first flag checks if \texttt{sttl} is at most 31. A wildcard (\texttt{\#}) matches either bit value.
+
+The highest-bidding relay sends a two-bit message. The winning action reads the flags and message to predict Normal or Attack. Bids depend on rule strength and the number of fixed bits. In training, the relay pays the input, the action pays the relay and a correct action earns one unit.
+
+Selection, crossover and mutation evolve 28 relay rules and 72 action rules. A separate set of 3,000 training-fit flows selected generation 8 (macro F1 of 0.8874). We froze the flags, rules and strengths before testing and checked them again after scoring.
+
+\chart{0.90}{lecture_brigade.png}{Training scores and rule credit. The dashed line marks the generation we froze.}
+
+\heading{A worked prediction}
+\chart{0.96}{notebook_prediction.png}{Screenshot of the monitoring prediction in the saved notebook (Section 8.5).}
+
+The relay checks its fixed bits and accepts either value at wildcard positions. It wins with a bid of 0.9835 and sends \texttt{00}. The action reads the same flags with \texttt{00} added at the end. Its winning bid is 0.9955. It predicts Attack, which matches the recorded label.
+
+\heading{Held-out results}
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Test flows & Macro F1 & Attack recall & Accuracy & Fit time (s) \\
+\midrule
+82,332 & 0.7486 & 0.9887 & 0.7736 & 0.6742 \\
+\bottomrule
+\end{tabular*}}
+
+The model detected 44,822 of 45,332 actual attacks and missed 510. It also flagged 18,134 of the 37,000 normal flows as attacks. These false alarms help explain why macro F1, which includes both classes, is lower than attack recall.
+
+\clearpage
+\section{Added classification models}
+The MLP is a feedforward neural network that learns by backpropagation. It uses standardized log-transformed numbers and one-hot categories. It tried a hidden layer of 24 units and two hidden layers of 32 and 16 units. Validation selected the 24-unit layout. We also train two depth-12 Gini trees under the same settings. One uses all raw predictors and the other uses the 23 features chosen by genetic search.
+
+In a separate comparison of possible root splits, the highest information gain came from \texttt{sttl}. The highest gain ratio came from \texttt{sttl}. Gain ratio divides information gain by the entropy of the split, accounting for how the rows are spread across its branches.
+
+\heading{Validation and held-out test}
+We selected the MLP layout by validation macro F1, using ROC-AUC to break ties. Both Gini trees used fixed settings. We fitted all three models on the 99,607 eligible training rows and evaluated them on the same 82,332 test flows as in Part I.
+
+{\footnotesize
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+Model & Val. F1 & Accuracy & Attack P & Attack R & Attack F1 & Spec. & Macro F1 & ROC-AUC \\
+\midrule
+Fixed Gini (all) & 0.9169 & 0.8703 & 0.8190 & 0.9812 & 0.8928 & 0.7343 & 0.8643 & 0.9796 \\
+Gini (GA mask) & 0.9186 & 0.8533 & 0.8029 & 0.9724 & 0.8795 & 0.7075 & 0.8461 & 0.9698 \\
+MLP & 0.9201 & 0.8593 & 0.8031 & 0.9864 & 0.8853 & 0.7036 & 0.8517 & 0.9798 \\
+\bottomrule
+\end{tabular*}}
+
+The full-feature and GA-mask trees obtained test macro F1 values of 0.8643 and 0.8461. The GA-mask tree trained faster. The MLP scored 0.8517 macro F1 and 0.9798 ROC-AUC. Random Forest from Part I remained the model chosen by validation.
+
+\heading{Repeated test flows}
+We applied the same one-row-per-identity check as in Part I for the added models.
+
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Model & Main macro F1 & Unique-row macro F1 & Unique attack recall & Unique specificity \\
+\midrule
+Fixed Gini (all) & 0.8643 & 0.8220 & 0.9687 & 0.7411 \\
+Gini (GA mask) & 0.8461 & 0.7967 & 0.9489 & 0.7123 \\
+MLP & 0.8517 & 0.8069 & 0.9719 & 0.7146 \\
+\bottomrule
+\end{tabular*}}
+
+\clearpage
+\section{Model times and attack detection}
+\chart{0.98}{endsem_evaluation.png}{Precision-recall curves for selected models and the final MLP training loss. The horizontal dashed line is the attack share in the test data.}
+
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Model & Fit (s) & Predict (s) & Probability (s) & Average precision \\
+\midrule
+Fixed Gini (all) & 3.6553 & 0.2013 & 0.1860 & 0.9816 \\
+Gini (GA mask) & 1.9551 & 0.1114 & 0.1064 & 0.9744 \\
+MLP & 4.6817 & 0.1636 & 0.1566 & 0.9846 \\
+\bottomrule
+\end{tabular*}}
+
+The timing columns have the same meaning as in Part I. The precision-recall plot and attack-family table also show selected mid-semester models for comparison. The final MLP ran for 28 iterations. Its training loss fell from 0.3047 at the first plotted iteration to 0.1675.
+
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Largest attack families & Test flows & Entropy tree recall & Forest recall & MLP recall \\
+\midrule
+Generic & 18,871 & 0.999 & 1.000 & 1.000 \\
+Exploits & 11,132 & 0.986 & 0.996 & 0.996 \\
+Fuzzers & 6,062 & 0.784 & 0.914 & 0.910 \\
+DoS & 4,089 & 0.986 & 0.999 & 0.997 \\
+\bottomrule
+\end{tabular*}}
+
+We group test predictions by their recorded attack family after scoring. Among these four families, Fuzzers had the lowest recall for each of the three models. The predictors exclude the attack family column.
+
+\clearpage
+\section{Grouping traffic flows}
+We standardized six numerical features and clustered 1,400 training-fit flows. We selected the K-means group count by silhouette. Higher silhouette means a point tends to be closer to its own group than to its nearest other group. The hierarchical methods use the same group count. DBSCAN uses density, with a radius of 0.4559 and at least 10 neighbours including the point itself.
+
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Method & Groups & Silhouette & Coverage & Time (s) \\
+\midrule
+K-means & 2 & 0.4233 & 100.0\% & 0.1036 \\
+Bisecting K-means & 2 & 0.4233 & 100.0\% & 0.0343 \\
+Hierarchical (single) & 2 & 0.6143 & 100.0\% & 0.1305 \\
+Hierarchical (complete) & 2 & 0.4208 & 100.0\% & 0.0850 \\
+Hierarchical (average) & 2 & 0.6143 & 100.0\% & 0.0903 \\
+DBSCAN & 14 & 0.4013 & 66.6\% & 0.0132 \\
+\bottomrule
+\end{tabular*}}
+
+\chart{0.96}{endsem_clusters.png}{K-means and DBSCAN shown on source and destination byte axes. Group assignments use all six clustering features. The legend labels the largest groups.}
+\chart{0.96}{endsem_structure.png}{The average-linkage dendrogram shows where branches merge. The K-means curve compares six values of $k$.}
+
+DBSCAN found 770 core points, 162 border points and 468 noise points. Its silhouette uses clustered rows. We add labels after fitting. Of the noise points, 51.1\% were labelled Attack. The largest K-means group contained 1,228 flows, with 45.8\% labelled Attack and 9.1\% matching the short UDP pattern.
+
+\clearpage
+\section{Explicit divisive clustering}
+We used 24 flows from the same training-fit clustering sample and the same six standardized features. Starting with one group, we split the group whose farthest pair is most distant. The point with the largest mean distance to the group starts the new branch. Other points join that branch when they are closer to it on average than to their old group. The trace ends at singletons after 23 splits.
+
+\chart{0.95}{lecture_divisive.png}{Two dendrograms on the same traffic flows. Read the divisive tree from the root down and the average-linkage tree from the leaves up. Their heights measure different quantities.}
+
+\heading{First splits and comparison}
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrl@{}}
+\toprule
+Split & Parent rows & Left rows & Right rows & Diameter & New branch starts at \\
+\midrule
+1 & 24 & 22 & 2 & 5.6294 & T06 \\
+2 & 22 & 18 & 4 & 4.7653 & T11 \\
+3 & 18 & 17 & 1 & 4.0957 & T22 \\
+4 & 17 & 13 & 4 & 3.9432 & T21 \\
+\bottomrule
+\end{tabular*}}
+
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rl l rrr@{}}
+\toprule
+Groups & Divisive sizes & Average-link sizes & Divisive silhouette & Average silhouette & ARI \\
+\midrule
+2 & 22/2 & 22/2 & 0.2962 & 0.3249 & -0.0815 \\
+3 & 18/4/2 & 20/2/2 & 0.3136 & 0.2955 & 0.6909 \\
+\bottomrule
+\end{tabular*}}
+
+In the first split, T06 started the new branch and T13 joined it. The next split divided the remaining 22 flows into groups of 18 and 4.
+
+We reran average linkage on the same rows. An adjusted Rand index (ARI) of 1 means identical assignments. At two groups, both methods produced sizes of 22 and 2, with different flows in the smaller group. At three groups, the assignments were closer, with ARI 0.6909. The divisive groups also had a slightly higher silhouette at this cut.
+
+
+\clearpage
+\section{Similar flows and local processing}
+\heading{What changes when the distance changes?}
+We compare one reference flow with 239 other training-fit flows. Euclidean, Manhattan and Chebyshev use standardized numerical features. Angular cosine measures the angle between vectors. Jaccard uses the sets of traffic items. Gower combines numerical range differences with categorical mismatches.
+
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrll@{}}
+\toprule
+Measure & Closest sample row & Distance & Protocol & Service \\
+\midrule
+Euclidean & 17 & 0.9879 & tcp & - \\
+Manhattan & 85 & 1.8588 & tcp & ssh \\
+Chebyshev & 177 & 0.5965 & tcp & ssh \\
+Angular cosine & 210 & 0.3465 & tcp & smtp \\
+Jaccard & 85 & 0.0000 & tcp & ssh \\
+Gower & 177 & 0.0434 & tcp & ssh \\
+\bottomrule
+\end{tabular*}}
+
+The distance values are on different scales. The neighbour ranks show which flows each definition considers most alike. Hamming distance counts 18 bits that differ between the best GA and random-search masks. A short ordered-token example needs one edit to insert a retry event.
+
+\heading{Local Spark experiments}
+We ran Spark 4.1.1 with two task slots on one machine. Both FP-Growth versions used support .20 and returned the same counts. Spark SQL and the serial DBSCAN version both check distances between point pairs. The Spark and serial groups match exactly (adjusted Rand index of 1.00), including core and noise points. Times are medians of three runs. Startup took 7.03 s and warm-up took 3.20 s.
+
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+FP-Growth flows & Itemsets & Local (s) & Spark (s) \\
+\midrule
+1,200 & 68 & 0.0187 & 0.7910 \\
+3,600 & 67 & 0.0605 & 0.9766 \\
+\bottomrule
+\end{tabular*}}
+
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+DBSCAN flows & Groups & ARI & Library (s) & Serial pairs (s) & Spark (s) \\
+\midrule
+500 & 7 & 1.00 & 0.0069 & 0.0082 & 0.4982 \\
+1,400 & 14 & 1.00 & 0.0203 & 0.0486 & 1.4032 \\
+\bottomrule
+\end{tabular*}}
+
+Local processing took less time at both sample sizes. The Spark times in the tables exclude the separate startup and warm-up costs. Each Spark run still has to schedule tasks and collect their results. This adds work even when the itemset counts and cluster assignments agree.
+
+\clearpage
+\section{Comparing model scores}
+We grouped the classifiers by their standardized validation macro F1, attack F1 and ROC-AUC. The closest scores belonged to MLP and Gini (GA mask).
+
+\chart{0.67}{endsem_profiles.png}{Ward dendrogram of validation score profiles.}
+
+\heading{Lecture, notebook section and output}
+{\small
+\begin{tabularx}{\linewidth}{@{}l p{.27\linewidth} Y@{}}
+\toprule
+Lecture & Notebook section & Output \\
+\midrule
+L16 & 8.2.1 Schema theorem check & Expected bound 3.0812 and 2 observed schema matches. \\
+L17 & 8.3, 8.5 and 9.2 Bucket Brigade & Toy credit trace, learned traffic rules, and held-out macro F1 and attack recall. \\
+L21 & 10.1 Explicit top-down splits & Split trace and paired dendrograms on 24 flows. \\
+\bottomrule
+\end{tabularx}}
+
+\section{Conclusion}
+Apriori, FP-Growth and the other miners gave matching counts under the same settings. The model chosen on validation was Random Forest. It had the highest test ROC-AUC (0.9814), and the entropy tree had the highest test macro F1 (0.8735). The frozen Bucket Brigade found 98.87\% of attacks and scored 0.7486 macro F1.
+
+Genetic search kept 23 of the 42 predictors. The divisive trace showed which flows moved at each split. Its three-group assignments had an adjusted Rand index of 0.6909 with average linkage. The complete notebook run took 303.2 seconds.
+
+{\small\raggedright
+\begin{thebibliography}{2}
+\setlength{\itemsep}{4pt}
+\setlength{\parskip}{0pt}
+\bibitem{unsw} UNSW Research. \emph{The UNSW-NB15 Dataset}. Official dataset documentation. \url{https://research.unsw.edu.au/projects/unsw-nb15-dataset}.
+\bibitem{mirror} Mireu-Lab. \emph{UNSW-NB15 mirror}. CSV download source. \href{https://huggingface.co/datasets/Mireu-Lab/UNSW-NB15}{Hugging Face dataset}.
+\end{thebibliography}}
+\end{document}

@@ -1,0 +1,50 @@
+# Local environments and downloaded raw data
+/.venv/
+/venv/
+/env/
+/data/
+
+# Python / notebook caches
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+
+# Report-generation helpers and temporary downloads
+/tmp/
+/temp/
+/.tmp*
+*.part
+*.tmp
+
+# LaTeX build products (editable sources and original figures stay available)
+/report/build/
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.xdv
+
+# User-provided course/reference materials
+/sources/
+/attachments/
+*.pdf
+!/network-traffic-report.pdf
+*.zip
+*.ppt
+*.pptx
+*.doc
+*.docx
+*.txt
+!/requirements.txt
+
+# Local editor and OS state
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store
