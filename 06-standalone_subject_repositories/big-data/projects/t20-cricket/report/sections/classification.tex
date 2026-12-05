@@ -1,0 +1,70 @@
+\section{Decision Tree classification}
+\subsection{Chase-win target and evaluation split}
+
+The model predicts whether the team batting second will win, using information available at the first-innings break. A chase win is class 1, and a defending win is class 0. The four numerical inputs are first-innings runs, wickets lost, legal balls and boundary percentage. The five nominal inputs are batting and chasing team, venue country, toss choice and whether the toss winner was the chaser or the setter. Match ID and date organize the rows. The final winner supplies the target. The final margin, second-innings scores and end-of-match details are excluded from the predictor list.
+
+The notebook sorted the matches by date and split them at about 60\% and 80\%. Matches from the same day stayed together, and each match ID appears in just one split.
+
+\input{sections/results/split}
+
+The grid compared entropy and Gini with maximum depths of 2, 3 and 4 and minimum leaf sizes of 15, 30 and 60. It ranked settings by validation F1, then validation accuracy, shallower depth and larger leaf size. At depth 3 and minimum leaf size 15, both criteria gave validation F1 of 0.7484 and accuracy of 73.64\%. The predefined tie-break chose entropy. The settings were fixed before the final fits on 1,836 training and validation matches. Both trees and the majority baseline were evaluated on the same 460 later matches \citep{sklearn}.
+
+\subsection{Impurity measures and worked split}
+
+If \(p_c\) is the fraction of class \(c\) in a node, entropy and Gini impurity are
+\[
+H=-\sum_c p_c\log_2 p_c,\qquad G=1-\sum_c p_c^2.
+\]
+For impurity \(I\), a split from parent \(S\) to child nodes \(S_j\) has decrease
+\[
+I(S)-\sum_j\frac{|S_j|}{|S|} I(S_j).
+\]
+With entropy, this decrease is information gain. In the notebook's example the left child has labels \(0,0,0,1\) and the right child has \(1,1,1,1\).
+
+\begin{center}
+\small
+\captionof{table}{Impurity before and after the example split.}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Node & Entropy & Gini \\
+\midrule
+Parent & 0.9544 & 0.4688 \\
+Left child & 0.8113 & 0.3750 \\
+Right child & 0.0000 & 0.0000 \\
+Weighted children & 0.4056 & 0.1875 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The two children have equal weight. The information gain is about 0.549 bits, and the Gini decrease is about 0.281. The pure right child has zero impurity.
+
+\clearpage
+\subsection{Test results}
+
+\input{sections/results/models}
+
+Precision, recall and F1 treat a chase win as positive. The majority baseline predicts a chase win for every row, giving 54.35\% test accuracy and AUC 0.5000. The selected entropy tree achieved 73.70\% accuracy and AUC 0.8158. Gini's 75.00\% test accuracy is a comparison result. Selection was already fixed by validation.
+
+\reportfigure[66mm]{13_tree_confusion_matrix}{Confusion matrix for the selected entropy tree.}{
+The tree correctly predicted 165 of 250 chase wins and 174 of 210 defending wins. It missed 85 chase wins and issued 36 false chase-win predictions.
+}
+
+\reportfigure[72mm]{14_tree_roc}{ROC curves for the local trees and majority baseline.}{
+Entropy achieved AUC 0.8158 and Gini achieved 0.8047. AUC describes ranking across thresholds. At the fitted thresholds, the selected tree had precision 0.8209 and recall 0.6600.
+}
+
+\begin{landscape}
+\subsection{Fitted tree and classification rules}
+
+\reportfigure[113mm]{15_decision_tree}{Selected entropy Decision Tree fitted on training and validation matches.}{
+The root split is at 157.5 first-innings runs. The tree has eight leaves and depth three. For example, when first-innings runs are at most 157.5 and greater than 114.5, and the rare chasing team flag is at most 0.5, the tree predicts a chase win. That leaf contains 555 fit matches and a chase-win proportion of 67.93\%.
+}
+
+The rare chasing team flag is the one-hot indicator for the pooled infrequent category fitted during preprocessing. Appendix~\ref{app:trees} gives all leaf conditions and predicted classes, including the Gini and Spark trees.
+\end{landscape}
+
+\reportfigure[67mm]{16_tree_feature_importance}{Feature importance for the selected entropy tree.}{
+First-innings runs account for about 91.0\% of the fitted tree's impurity reduction. Fit accuracy was 74.67\%, compared with 73.70\% on test. This importance describes the fitted split decisions.
+}
+
+The inputs are known when the first innings ends. The evaluation used both innings and the final result to select standard decisive matches after play. A match with a live prediction may later be shortened, tied or abandoned. The reported accuracy applies to the selected matches.

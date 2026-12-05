@@ -1,0 +1,16 @@
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\centering\small
+\captionof{table}{Original data files and their roles.}\label{tab:dataset}
+\begin{tabularx}{\linewidth}{@{}P{50mm}rrYY@{}}
+\toprule
+CSV file & Rows & Cols. & Important attributes & Purpose \\
+\midrule
+\term{t20i\_Matches\_Data.csv} & 2,592 & 33 & Match ID, date, teams, runs, wickets, venue, toss, result & Match-level totals, outcome and chase labels \\
+\term{t20i\_Batting\_Card.csv} & 56,357 & 13 & Match ID, innings, batter ID, runs, balls, fours, sixes, dismissal & Batting scores, boundary values and player profiles \\
+\term{t20i\_Bowling\_Card.csv} & 30,648 & 16 & Match ID, innings, bowler ID, opposition, overs, balls, conceded runs & Legal-ball totals and bowling economy \\
+\term{t20i\_Partnership\_Card.csv} & 36,799 & 13 & Match ID, innings, wicket number, players, partnership runs and balls & Mean stands and largest stand per innings \\
+\term{t20i\_Fow\_Card.csv} & 33,093 & 7 & Match ID, innings, player, wicket number, over, score & Score and ball position at confirmed dismissals \\
+\term{players\_info.csv} & 6,701 & 11 & Player ID, name, batting style, bowling style & Names and styles for player-level outputs \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip

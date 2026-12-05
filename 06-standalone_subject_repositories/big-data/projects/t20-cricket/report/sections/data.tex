@@ -1,0 +1,68 @@
+\section{Problem statement and objective}
+
+This practical studies the assigned T20 International cricket scorecards. The aim is to explain batting, bowling and match outcomes, find frequent patterns in innings, predict the result of a chase at the first-innings break, and group players by batting profile.
+
+The notebook cleans, selects and transforms the data, then produces 16 descriptive plots. It uses Dynamic Itemset Counting (DIC) for association rules, CHARM for closed itemsets, a Decision Tree for classification and hierarchical AGNES for clustering. It also runs DIC and the Decision Tree in PySpark and compares the original Spark RDD counter with the revised Spark SQL counter.
+
+\section{Dataset description}
+
+The assigned Kaggle dataset contains six CSV files \citep{kaggle}. The original URL ends in 2023. In the downloaded files, the dated matches run from 15 June 2006 through 7 May 2024. The six files contain 166,190 rows at different levels of detail.
+
+\input{sections/results/dataset}
+
+The match identifier links match records to cards. The analysis aggregates cards at match, innings number and batting team before joining them. This prevents several batter or bowler records from multiplying a match row. The bowling card is matched through the opposition batting team. Player IDs connect card records with player names and styles when a corresponding player record is available.
+
+The descriptive analysis uses up to 2,592 match records, 5,121 consolidated innings and 41,872 batting appearances with a score. The standard decisive cohort contains 2,305 matches. DIC and CHARM use 4,608 innings from 2,304 of these matches. The chase model uses 2,296 dated matches from the standard cohort. AGNES works at player level and uses 934 batting profiles.
+
+\clearpage
+\section{Data preprocessing}
+\subsection{Data cleaning}
+
+The initial audit counted missing values and exact duplicate rows. It found zero exact duplicates in all six CSVs. The notebook renamed columns, trimmed team names, standardized aliases such as Swaziland to Eswatini and parsed match dates. Eleven match dates were missing. Those rows could contribute to analyses that did not need dates.
+
+The notebook dropped empty scorecard placeholders with missing identifiers. It checked numerical fields for impossible values, such as negative runs or wickets outside their valid range. Thirteen partnership values failed the integer checks and were set to missing. Wicket numbers can repeat when the card includes a retirement, so the fall-of-wicket analysis uses confirmed dismissals.
+
+\input{sections/results/cleaning}
+
+The cleaned batting card contains 14,459 did-not-bat records. These retain missing runs and balls because the batter did not appear. A recorded zero from a batting appearance is a valid score. The numerical batting plots use the 41,872 appearances with observed statistics.
+
+Overs use cricket notation. For an entry \(o.b\), the legal-ball count is \(6o+b\). For example, \(4.5\) overs give \(4(6)+5=29\) legal balls. The bowling card's overs agreed with its ball totals. The fall-of-wicket parser also allows the sixth ball, so a position of \(19.6\) is ball 120. Three match innings failed the check that the team total equals batter runs plus extras. For Afghanistan, the saved score was 116 but the card and extras gave \(106+9=115\). These cases were excluded from the standard cohort.
+
+Outlier flags were calculated using the limits \(Q_1-1.5\,\mathrm{IQR}\) and \(Q_3+1.5\,\mathrm{IQR}\), and with \(\lvert z\rvert>3\). For batter runs, 2,364 scores were flagged by IQR and 821 by the Z-score check. The score of 172 from 76 balls was retained because it is a valid performance. The flags help identify values to inspect.
+
+The standard cohort required consistent scores and a decisive result. A first innings had to reach 120 legal balls or lose ten wickets. A losing chase had to meet one of those completion conditions. A successful chase could end early. The excluded groups were 98 tied, abandoned, no-result or unresolved matches, 93 rain-adjusted results, 91 likely shortened or incomplete innings, three failed score or ball checks, and two matches with incomplete innings tables.
+
+\clearpage
+\subsection{Data selection}
+
+Each method uses a different unit of analysis and set of attributes.
+
+\begin{center}
+\small
+\captionof{table}{Attributes selected for each analysis.}
+\begin{tabularx}{\linewidth}{@{}P{31mm}YY@{}}
+\toprule
+Task & Unit and selected attributes & Reason for selection \\
+\midrule
+Descriptive plots & Matches, batters, bowlers, innings and stands. Results, runs, balls, wickets, economy and partnership size. & Retains the detail needed to compare different parts of a match. \\
+DIC and CHARM & One batting team per innings. Batting order, toss, result, scoring pace, wickets lost and boundary share. & Each item has a cricket meaning and can be counted across games. \\
+Decision Tree & One dated match. First-innings runs, wickets, legal balls and boundary percentage, plus teams, venue country, toss choice and toss side. & All nine original predictors are known at the first-innings break. \\
+AGNES & One batter. Runs per innings, strike rate, boundary-run percentage and dismissal percentage. & Describes batting output, pace, reliance on boundaries and dismissal frequency. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Match and player identifiers were used for joins and audits. The transactions use run rate to represent scoring pace. In the training data, first-innings runs and the initial required rate for a 20-over chase had a Pearson correlation of \(1.00\). The model kept the score, plus wickets and balls to describe how the innings ended.
+
+\subsection{Data transformation}
+
+Innings scoring pace is \(6\,(\text{team runs})/(\text{legal balls})\). The boundary share is \(100(4n_4+6n_6)/(\text{team runs})\), where \(n_4,n_6\) count the fours and sixes recorded for the batting team. For example, 179 runs from 120 balls give 8.95 runs per over. Assigning each continuous value to a median-based bin creates the discrete items described in Section~\ref{sec:dic}.
+
+The tree uses one-hot encoding for the categorical fields. Categories that occur fewer than 15 times in the fitting data share an infrequent category. The imputers mark missing categories as unrecorded and fill missing numbers with medians from the fitting data. The encoder and imputers use the training rows for validation and both training and validation rows for the final fit.
+
+For AGNES, the notebook standardizes each numerical feature as \(z=(x-\mu)/\sigma\) using the eligible player sample. Scaling keeps runs, percentages and strike rate on comparable scales when Euclidean distances are calculated.
+
+\input{sections/results/descriptive}
+
+Batter runs are positively skewed (1.91), with a mean of 15.69 and a median of 9. Consolidated innings totals are much less skewed (\(-0.11\)). The correlation between team total and run rate was 0.66, while that between team total and largest stand was 0.65. Both describe related parts of a scoring performance.
+\clearpage

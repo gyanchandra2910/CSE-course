@@ -1,0 +1,73 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{array,booktabs,longtable,tabularx}
+\usepackage{amsmath,amssymb}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{microtype}
+\usepackage{pdflscape}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={T20 International Cricket Data Analysis Using Data Mining Techniques and PySpark},
+  pdfauthor={Gyan Chandra},
+  pdfsubject={CS5004 Big Data Lab End Semester},
+  pdfkeywords={T20 cricket, DIC, CHARM, decision tree, AGNES, PySpark}
+}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.14}
+\setlength{\bibsep}{2pt}
+\renewcommand{\bibfont}{\small}
+\renewcommand{\bibsection}{%
+  \section*{References}%
+  \addcontentsline{toc}{section}{References}%
+}
+\newcommand{\reflink}[2]{\href{#1}{\underline{#2}}}
+\providecommand{\doi}[1]{\reflink{https://doi.org/#1}{DOI~#1}}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\captionsetup{skip=5pt,labelsep=period,hypcap=false}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\term}[1]{\texttt{#1}}
+
+\newcommand{\reportfigure}[4][92mm]{%
+  \par\smallskip\noindent
+  \begin{minipage}{\linewidth}
+    \centering
+    \includegraphics[width=\linewidth,height=#1,keepaspectratio]{../outputs/figures/#2.png}
+    \captionof{figure}{#3}\label{fig:#2}
+    \raggedright\small #4
+  \end{minipage}\par\medskip
+}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\input{sections/cover}
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+\input{sections/data}
+\input{sections/visualizations}
+\input{sections/mining}
+\input{sections/classification}
+\input{sections/clustering}
+\input{sections/spark}
+\input{sections/discussion}
+
+\clearpage
+\appendix
+\input{sections/appendix}
+
+\clearpage
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\end{document}

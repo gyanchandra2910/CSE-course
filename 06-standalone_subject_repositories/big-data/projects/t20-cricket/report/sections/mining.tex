@@ -1,0 +1,135 @@
+\section{Association rule mining with DIC}
+\label{sec:dic}
+\subsection{Transaction preparation}
+
+A transaction describes one batting team's innings and the outcome for that team. Both innings from a match are kept together, giving one win and one loss per match. Removing transactions with missing required fields left 4,608 innings from 2,304 matches.
+
+Each transaction contains six of 12 possible items. Batting order, toss outcome and match outcome have two categories each. Scoring pace was split at 7.4503 runs per over, wickets lost at seven, and boundary share at 50.4854\%. Values at or below a median go in the lower category. The report shows rounded cutoffs. The notebook uses the calculated medians.
+
+\input{sections/results/transactions}
+
+\subsection{Checkpoint counting}
+
+DIC can start a larger itemset while a smaller one is still being counted \citep{brin}. A candidate's state records whether its count has reached the threshold and whether it has seen a full cycle.
+
+An active candidate is a dashed circle (DC) before it reaches the threshold and a dashed square (DS) after it reaches it. After a complete cycle, a below-threshold candidate is a solid circle (SC) and a frequent candidate is a solid square (SS).
+
+\begin{quote}\small
+\textbf{Pseudocode}\\
+Activate each singleton as DC with count and rows seen both zero.\\
+\textbf{While} a dashed candidate remains, read the next circular block.\\
+\quad Count matches and rows seen for each dashed candidate.\\
+\quad Promote DC to DS when the count reaches minimum support.\\
+\quad After \(N\) rows for a candidate, make DS into SS or DC into SC.\\
+\quad Activate a new superset as DC when all immediate subsets are DS or SS.\\
+\textbf{Return} all SS itemsets and their exact support counts.
+\end{quote}
+
+Apriori generates and verifies candidates one size at a time. DIC can count several sizes during the same pass. A candidate activated partway through still sees each transaction once, because counting wraps around to its starting position.
+
+\subsection{Support and rule scores}
+
+Let \(C(X)\) be the number of transactions containing every item in \(X\), and let \(N\) be the number of transactions. The rule \(X\Rightarrow Y\) uses disjoint itemsets \(X\) and \(Y\). Its scores are
+\begin{align*}
+C(X) &= \sum_{t=1}^{N}\mathbf{1}\{X\subseteq T_t\}, &
+\operatorname{support}(X) &= C(X)/N,\\
+\operatorname{support}(X\Rightarrow Y) &= C(X\cup Y)/N, &
+\operatorname{confidence}(X\Rightarrow Y) &= C(X\cup Y)/C(X),\\
+\operatorname{lift}(X\Rightarrow Y) &=
+  \frac{\operatorname{confidence}(X\Rightarrow Y)}{C(Y)/N}.
+\end{align*}
+
+The default settings are 20\% support and 70\% confidence. Minimum support requires \(\lceil 0.20(4{,}608)\rceil=922\) transactions. With 1,152 rows per checkpoint, the run used 15 checkpoints and visited 17,280 rows across its circular passes. It counted 168 candidates and found 74 frequent itemsets. Of the 54 qualifying rules, 15 have a match outcome as the only item on the right-hand side.
+
+\clearpage
+\subsection{Worked example}
+
+The notebook uses eight transactions in order \(ABCD, ABCD, AB, AC, B, CE, AB, BC\). Adjacent letters denote items in one transaction. A block holds two transactions and minimum support is \(3/8\), so the threshold count is 3.
+
+\begin{center}
+\small
+\captionof{table}{Selected state transitions from the notebook's DIC trace.}
+\begin{tabular}{@{}rlrrl@{}}
+\toprule
+Checkpoint & Candidate & Count & Rows seen & Event \\
+\midrule
+0 & \(A,D\) & 0 & 0 & Activate as DC \\
+2 & \(A\) & 4 & 4 & DC becomes DS \\
+2 & \(AB\) & 0 & 0 & Activate when both parents are frequent so far \\
+4 & \(A\) & 5 & 8 & DS becomes SS \\
+4 & \(D\) & 2 & 8 & DC becomes SC \\
+5 & \(AB\) & 3 & 6 & DC becomes DS after wrapping to block 1 \\
+6 & \(AB\) & 4 & 8 & DS becomes SS \\
+6 & \(ABC\) & 0 & 0 & Activate as DC after its pairs qualify \\
+10 & \(ABC\) & 2 & 8 & DC becomes SC \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Results and sensitivity}
+
+\input{sections/results/itemsets}
+\input{sections/results/outcome_rules}
+
+The first loss rule applies to 1,069 innings, of which 953 ended in a loss. Its confidence is 89.15\% and its lift is 1.783 against the 50\% base loss rate. For high pace, high boundary share and few wickets lost, the observed win rate was 81.81\%. Pace, boundaries and wickets are observed during the completed innings, so these are descriptive associations. A successful chase can stop before using all its wickets or balls.
+
+\input{sections/results/sensitivity}
+
+Increasing minimum support reduces the number of qualifying itemsets. Increasing confidence reduces the rules retained from those itemsets. The standalone Python DIC scan at the default cutoff took 0.0447 seconds, or 0.0504 seconds including mask encoding. It matched independent exhaustive counting on the notebook's small examples and Apriori at the three cricket support thresholds. The saved rules were checked by recounting their antecedents, consequents and unions. The complete list is in Appendix~\ref{app:association}.
+
+\clearpage
+\section{Closed association rule mining with CHARM}
+
+A frequent itemset is closed when no proper superset occurs in exactly the same transactions. CHARM searches for these patterns with a vertical representation. A pair \((X,t(X))\) stores the items and their transaction IDs (TIDs). The support count is \(|t(X)|\), and the count for a union is obtained from the intersection of the two TID sets \citep{zaki}.
+
+\begin{center}
+\small
+\captionof{table}{CHARM operations for the four TID-set relations.}
+\begin{tabularx}{\linewidth}{@{}P{40mm}Y@{}}
+\toprule
+TID relation & Operation when the intersection meets minimum support \\
+\midrule
+\(t(X)=t(Y)\) & Merge the itemsets into the current node and remove the sibling. \\
+\(t(X)\subsetneq t(Y)\) & Add the sibling's items to the current node. Keep the sibling. \\
+\(t(X)\supsetneq t(Y)\) & Add the union to the child class and remove the sibling from this class. \\
+Incomparable & Add the union and its intersection to the child class. Keep the sibling. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{quote}\small
+\textbf{Pseudocode}\\
+Build the vertical index and start with frequent singleton pairs.\\
+\textbf{For each} node, intersect TIDs, prune low counts and apply the relation in the table.\\
+\quad Propagate absorbed items into children and search the child class.\\
+\quad Retain maximal itemsets for each exact TID set. \textbf{Return} these sets and counts.
+\end{quote}
+
+\subsection{Worked example and cricket results}
+
+The notebook uses \(ABCE, ABCDE, ADE, AE, DEF, EF, F\) with IDs 0 through 6 and minimum count 2. The vertical pairs have \(t(A)=\{0,1,2,3\}\), \(t(B)=t(C)=\{0,1\}\), \(t(D)=\{1,2,4\}\), \(t(E)=\{0,1,2,3,4,5\}\), and \(t(F)=\{4,5,6\}\).
+
+\begin{center}
+\small
+\captionof{table}{Selected operations from the notebook's CHARM trace.}
+\begin{tabularx}{\linewidth}{@{}lP{29mm}lY@{}}
+\toprule
+Depth & Pair & Intersection & Action \\
+\midrule
+0 & \(A,B\) & \(\{0,1\}\) & Proper superset. Add child \(AB\) and remove sibling \(B\). \\
+0 & \(A,D\) & \(\{1,2\}\) & Incomparable. Add child \(AD\) and keep \(D\). \\
+0 & \(A,E\) & \(\{0,1,2,3\}\) & Proper subset. Merge into \(AE\) and keep \(E\). \\
+1 & \(ABE,ACE\) & \(\{0,1\}\) & Equal. Merge into \(ABCE\). \\
+1 & \(ABCE,ADE\) & \(\{1\}\) & Prune. The intersection count is below 2. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The closed itemsets from the example are \(E\) (6), \(F\) (3), \(AE\) (4), \(DE\) (3), \(EF\) (2), \(ADE\) (2) and \(ABCE\) (2). For instance, \(B\) implies \(A,C,E\) with confidence 1 because both transactions containing \(B\) have all four items.
+
+\input{sections/results/closure}
+
+An independent check recovered all frequent supports from the closures. Every frequent itemset was closed at each cutoff, giving 0\% compression for these transactions. At 20\% support, CHARM took 0.0151 seconds including its vertical index. DIC took 0.0504 seconds including encoding.
+
+All 54 default rules have closed unions, so both exported rule tables agree. Rules with closed unions can still be redundant. A non-redundant rule basis requires further checks. The minimal-generator check found no exact rules in the cricket data at the default settings.
+\clearpage

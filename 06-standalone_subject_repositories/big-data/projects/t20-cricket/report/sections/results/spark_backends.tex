@@ -1,0 +1,18 @@
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\centering\small
+\captionof{table}{Same-session comparison of the Spark counters at 20 percent support.}\label{tab:spark_backends}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Measure & Original RDD & Spark SQL \\
+\midrule
+Transactions & 4,608 & 4,608 \\
+Cached records & 4,608 & 244 \\
+Checkpoint actions & 15 & 15 \\
+Explicit Python broadcasts & 15 & 0 \\
+Input preparation (s) & 14.86 & 3.95 \\
+Warm counting (s) & 49.69 & 2.88 \\
+End to end (s) & 64.55 & 6.83 \\
+Runs & 1 & 2 \\
+\bottomrule
+\end{tabular}
+\end{minipage}\par\medskip

@@ -1,0 +1,14 @@
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\centering\small
+\captionof{table}{DIC benchmark medians for Python and Spark SQL.}\label{tab:bench_dic}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Size & Transactions & \shortstack{Python\\warm (s)} & \shortstack{Spark\\warm (s)} & \shortstack{Python\\total (s)} & \shortstack{Spark\\total (s)} & \shortstack{Warm\\speedup} & \shortstack{Total\\speedup} \\
+\midrule
+\(0.5\times\) & 2,304 & 0.0268 & 3.3544 & 0.0306 & 7.4350 & 0.0080 & 0.0041 \\
+\(1\times\) & 4,608 & 0.0482 & 2.8794 & 0.0545 & 6.8281 & 0.0167 & 0.0080 \\
+\(4\times\) & 18,432 & 0.1786 & 2.3989 & 0.2043 & 6.2004 & 0.0745 & 0.0329 \\
+\(16\times\) & 73,728 & 0.7281 & 2.3476 & 0.7999 & 6.3845 & 0.3101 & 0.1253 \\
+\bottomrule
+\end{tabular}
+\end{minipage}\par\medskip

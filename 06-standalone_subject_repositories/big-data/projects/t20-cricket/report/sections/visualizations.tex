@@ -1,0 +1,75 @@
+\section{Data visualization and key inferences}
+
+The plots summarize match, batting, bowling and partnership records. The quantile plots follow Han, Kamber and Pei \citep{han}.
+
+\reportfigure[88mm]{01_bar_team_wins}{Bar chart of decisive wins by team.}{
+India led with 140 wins, two more than Pakistan. Teams played different numbers of matches, so win rates help compare their records.
+}
+
+\reportfigure[88mm]{02_pie_match_outcomes}{Pie chart of match outcomes.}{
+There were 2,494 decisive regulation results out of 2,592 matches (96.2\%). Another 34 matches were tied at the end of regulation, including games with a later tiebreak. The binary chase analysis uses decisive outcomes.
+}
+
+\clearpage
+\reportfigure{03_histogram_batter_runs}{Histogram of individual batting scores.}{
+Of the 41,872 batting appearances, 71.2\% scored under 20 and 147 reached 100 runs. The few high scores explain the long right tail and help raise the mean above the median.
+}
+
+\reportfigure{04_line_annual_matches}{Line plot of dated matches by year.}{
+The dataset has the most matches in 2022, with 531. The 166 matches shown in 2024 cover only the period through 7 May.
+}
+
+\clearpage
+\reportfigure{05_scatter_balls_and_runs}{Scatter plot of balls faced and batter runs.}{
+Runs and balls faced have Pearson correlation 0.906. Aaron Finch's 172 from 76 balls is the highest score shown. The spread at a given ball count reflects differences in scoring pace.
+}
+
+\reportfigure{06_box_first_innings_by_team}{Boxplots of first-innings totals for eight frequently observed teams.}{
+India had the highest median in these eight teams at 174 runs. Sri Lanka's median was 153.5. The observed team distributions also reflect the opposition, venue and innings length.
+}
+
+\clearpage
+\reportfigure{07_stacked_bar_team_outcomes}{Stacked bars of team match outcomes.}{
+Among the eight busiest teams, India had the highest decisive win rate at 67.3\%. New Zealand recorded 17 appearances with other outcomes. The bars show how each team's wins and losses relate to the number of matches it played.
+}
+
+\reportfigure{08_heatmap_innings_correlations}{Pearson correlation heatmap for innings variables.}{
+Team total correlated 0.66 with run rate and 0.65 with the largest stand. Pace and long partnerships capture parts of the same performance. Their associations help guide feature selection.
+}
+
+\clearpage
+\reportfigure{09_dot_fall_of_wicket}{Dot plot of the median score at each wicket.}{
+The first wicket fell at a median of 17 runs across 2,569 first innings. The tenth fell at a median of 107 in 408 innings. The dots summarize a different set of innings at each wicket, because fewer innings reached the later wickets.
+}
+
+\reportfigure{10_violin_bowling_economy}{Violin plots of economy by bowling innings.}{
+Among 30,346 spells of at least six legal balls, median economy was 7.33 runs per over in the first innings and 7.20 in the second. The violins show that the two distributions overlap despite the small median difference.
+}
+
+\clearpage
+\reportfigure{11_bubble_partnership_profiles}{Bubble chart of partnership runs, balls and number of stands.}{
+For teams with at least 300 recorded stands, India had the highest mean at 26.8 runs per partnership. Pakistan had the largest bubble with 1,597 stands. The bubble size shows how many stands contribute to each team's average.
+}
+
+\reportfigure{12_frequency_polygon_innings_totals}{Frequency polygons of totals in standard decisive matches.}{
+The first-innings peak was 140--159 runs (20.2\%). The second-innings peak was 120--139 (22.7\%). A successful chase stops at its target, which helps explain the shift toward lower recorded second-innings totals.
+}
+
+\clearpage
+\reportfigure{23_stem_leaf_india_pakistan}{Stem-and-leaf plot of first-innings totals in India--Pakistan matches.}{
+In the ten standard decisive matches in the sample, totals ranged from 83 to 192 runs. The median was 149 and five innings reached 150. Each last digit is retained, as in the key \(8\,|\,3=83\).
+}
+
+\reportfigure{24_quantile_first_innings_totals}{Quantile plot of 2,305 first-innings totals in the standard cohort.}{
+The sorted totals are plotted at positions \((i-0.5)/n\). The median was 150 runs, the middle half lay between 125 and 176, and the 90th percentile was 199. These values give practical markers for typical and high totals.
+}
+
+\clearpage
+\reportfigure[96mm]{25_qq_innings_totals}{Q--Q plot of first- and second-innings totals at matching percentiles.}{
+The first-innings median was 150 runs and the second-innings median was 132. Their 90th percentiles were 199 and 173. Each point compares the same rank in two separately sorted samples. The points below the diagonal show lower second-innings totals at those ranks.
+}
+
+\reportfigure[90mm]{26_frequency_dot_wickets_lost}{Stacked frequency dot plot for first-innings wickets at the 2022 Men's T20 World Cup.}{
+Each dot is one of 38 standard decisive matches. The tallest stack contains 11 matches at eight wickets. In all, 15 innings lost at least eight wickets.
+}
+\clearpage

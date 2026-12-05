@@ -1,0 +1,42 @@
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}P{25mm}rP{98mm}P{26mm}@{}}
+\caption{All leaf rules exported by the four fitted Decision Trees.}\label{tab:classification_rules}\\
+\toprule
+Model & Leaf & If all conditions hold & Then \\
+\midrule
+\endfirsthead
+\multicolumn{4}{@{}l}{\small Table \thetable{} (continued)}\\
+\toprule
+Model & Leaf & If all conditions hold & Then \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r@{}}{\small Continued on the next page}\\
+\endfoot
+\bottomrule
+\endlastfoot
+Python entropy & 3 & First-innings runs \(\le 157.5\) \textbf{and} First-innings runs \(\le 114.5\) \textbf{and} First-innings runs \(\le 89.5\) & Chase win \\
+Python entropy & 4 & First-innings runs \(\le 157.5\) \textbf{and} First-innings runs \(\le 114.5\) \textbf{and} First-innings runs \(> 89.5\) & Chase win \\
+Python entropy & 6 & First-innings runs \(\le 157.5\) \textbf{and} First-innings runs \(> 114.5\) \textbf{and} Rare chasing team flag \(\le 0.5\) & Chase win \\
+Python entropy & 7 & First-innings runs \(\le 157.5\) \textbf{and} First-innings runs \(> 114.5\) \textbf{and} Rare chasing team flag \(> 0.5\) & Defending win \\
+Python entropy & 10 & First-innings runs \(> 157.5\) \textbf{and} Rare chasing team flag \(\le 0.5\) \textbf{and} First-innings runs \(\le 177.5\) & Defending win \\
+Python entropy & 11 & First-innings runs \(> 157.5\) \textbf{and} Rare chasing team flag \(\le 0.5\) \textbf{and} First-innings runs \(> 177.5\) & Defending win \\
+Python entropy & 13 & First-innings runs \(> 157.5\) \textbf{and} Rare chasing team flag \(> 0.5\) \textbf{and} First-innings runs \(\le 196.5\) & Defending win \\
+Python entropy & 14 & First-innings runs \(> 157.5\) \textbf{and} Rare chasing team flag \(> 0.5\) \textbf{and} First-innings runs \(> 196.5\) & Defending win \\
+Python Gini & 3 & First-innings runs \(\le 157.5\) \textbf{and} First-innings runs \(\le 130.5\) \textbf{and} First-innings runs \(\le 109.5\) & Chase win \\
+Python Gini & 4 & First-innings runs \(\le 157.5\) \textbf{and} First-innings runs \(\le 130.5\) \textbf{and} First-innings runs \(> 109.5\) & Chase win \\
+Python Gini & 6 & First-innings runs \(\le 157.5\) \textbf{and} First-innings runs \(> 130.5\) \textbf{and} Rare chasing team flag \(\le 0.5\) & Chase win \\
+Python Gini & 7 & First-innings runs \(\le 157.5\) \textbf{and} First-innings runs \(> 130.5\) \textbf{and} Rare chasing team flag \(> 0.5\) & Defending win \\
+Python Gini & 10 & First-innings runs \(> 157.5\) \textbf{and} First-innings runs \(\le 177.5\) \textbf{and} Rare chasing team flag \(\le 0.5\) & Defending win \\
+Python Gini & 11 & First-innings runs \(> 157.5\) \textbf{and} First-innings runs \(\le 177.5\) \textbf{and} Rare chasing team flag \(> 0.5\) & Defending win \\
+Python Gini & 13 & First-innings runs \(> 157.5\) \textbf{and} First-innings runs \(> 177.5\) \textbf{and} India chasing flag \(\le 0.5\) & Defending win \\
+Python Gini & 14 & First-innings runs \(> 157.5\) \textbf{and} First-innings runs \(> 177.5\) \textbf{and} India chasing flag \(> 0.5\) & Defending win \\
+Spark entropy & 1 & First-innings runs \(\le 146.5\) \textbf{and} First-innings runs \(\le 113.5\) & Chase win \\
+Spark entropy & 2 & First-innings runs \(\le 146.5\) \textbf{and} First-innings runs \(> 113.5\) \textbf{and} Rare chasing team flag \(\le 0.5\) & Chase win \\
+Spark entropy & 3 & First-innings runs \(\le 146.5\) \textbf{and} First-innings runs \(> 113.5\) \textbf{and} Rare chasing team flag \(> 0.5\) & Defending win \\
+Spark entropy & 4 & First-innings runs \(> 146.5\) & Defending win \\
+Spark Gini & 1 & First-innings runs \(\le 146.5\) \textbf{and} First-innings runs \(\le 113.5\) & Chase win \\
+Spark Gini & 2 & First-innings runs \(\le 146.5\) \textbf{and} First-innings runs \(> 113.5\) \textbf{and} Rare chasing team flag \(\le 0.5\) & Chase win \\
+Spark Gini & 3 & First-innings runs \(\le 146.5\) \textbf{and} First-innings runs \(> 113.5\) \textbf{and} Rare chasing team flag \(> 0.5\) & Defending win \\
+Spark Gini & 4 & First-innings runs \(> 146.5\) & Defending win \\
+\end{longtable}\endgroup

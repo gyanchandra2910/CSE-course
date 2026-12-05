@@ -1,0 +1,67 @@
+\section{Hierarchical AGNES clustering}
+\subsection{Player profiles and linkage rules}
+
+AGNES groups players with similar batting profiles. Players needed at least 12 recorded batting innings, at least 120 balls faced and a positive run total. Each appearance used in the profiles had to record whether the batter was dismissed. This left 934 players. For each player, \(I\) is the number of batting innings, \(B\) the total balls, \(R\) the total runs, \(R_b\) the boundary runs and \(D\) the number of dismissals. The profile is
+\[
+\left(R/I,\quad 100R/B,\quad 100R_b/R,\quad 100D/I\right).
+\]
+The four values represent runs per innings, strike rate, boundary percentage and dismissal percentage. They were standardized with the Z-score transformation before calculating Euclidean distances. Strike rate and boundary percentage had correlation 0.76. They were both kept because one measures pace and the other describes how runs were scored.
+
+AGNES starts with one cluster per player and repeatedly merges the closest pair under the chosen linkage. For clusters \(A\) and \(B\), the first three methods use the smallest, largest and mean pairwise Euclidean distances \citep{scipy}.
+\begin{align*}
+d_{\text{single}}(A,B)&=\min_{a\in A,b\in B}d(a,b),\\
+d_{\text{complete}}(A,B)&=\max_{a\in A,b\in B}d(a,b),\\
+d_{\text{average}}(A,B)&=\frac{1}{|A||B|}\sum_{a\in A,b\in B}d(a,b).
+\end{align*}
+Ward linkage selects the merge that gives the smallest increase in within-cluster squared error. With Euclidean distances, the increase is \(\frac{|A||B|}{|A|+|B|}\lVert\bar A-\bar B\rVert^2\), where \(\bar A,\bar B\) are the cluster means.
+
+\clearpage
+\subsection{Worked merge example}
+
+The notebook's four points are \(A=(0,0)\), \(B=(1,0)\), \(C=(3,2)\) and \(D=(3,3)\). Its Euclidean distance matrix is shown below.
+
+\begin{center}
+\small
+\captionof{table}{Euclidean distance matrix for the four-point example.}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Point & \(A\) & \(B\) & \(C\) & \(D\) \\
+\midrule
+\(A\) & 0 & 1 & 3.6056 & 4.2426 \\
+\(B\) & 1 & 0 & 2.8284 & 3.6056 \\
+\(C\) & 3.6056 & 2.8284 & 0 & 1 \\
+\(D\) & 4.2426 & 3.6056 & 1 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Single linkage merges \(A,B\) and \(C,D\) at distance 1. The two pairs then merge at 2.8284, the distance between \(B\) and \(C\).
+
+\subsection{Linkage comparison and selected cut}
+
+Cuts with two to seven clusters were compared using the mean silhouette. For one player, let \(a\) be the mean distance to players in the same cluster and \(b\) the smallest mean distance to another cluster. The score is \((b-a)/\max(a,b)\). The notebook required each group to have at least 15 players and at least 5\% of the sample, giving a minimum of 47.
+
+\input{sections/results/silhouettes}
+
+\reportfigure[73mm]{17_agnes_silhouette}{Silhouettes for the four linkages and six candidate cuts.}{
+Complete linkage at three clusters gave the best eligible silhouette, 0.267. Average linkage at two clusters scored 0.518 with a one-player group, which failed the size requirement. The selected cut has moderate separation.
+}
+
+\clearpage
+\reportfigure[80mm]{18_agnes_dendrogram}{Truncated dendrogram for complete linkage.}{
+The horizontal cut at 8.02 lies between merge heights 7.26 and 8.78 and gives three branches. The lower labels summarize the last 24 branch groups.
+}
+
+\subsection{Batting profiles}
+
+\input{sections/results/profiles}
+\input{sections/results/representatives}
+
+Cluster 1 (71 players) scored about 11.0 runs per innings and had the lowest dismissal percentage, 53.71\%. Cluster 2 (232 players) averaged 12.0 runs with the lowest strike rate, 90.88, and the smallest boundary share, 40.37\%. Cluster 3 (631 players) had the highest average runs per innings, 19.94, and the highest strike rate, 125.55.
+
+\clearpage
+\reportfigure[74mm]{19_agnes_player_clusters}{Player clusters displayed using the first two principal components.}{
+The two axes explain 82.8\% of standardized variance. Some groups overlap in this view. The four standardized features determine the actual clusters.
+}
+
+The profiles summarize recorded appearances. Batting roles, playing eras and opponents can affect the groups. The number of distances to store grows quadratically with the number of players. The 934 players already give 435,711 pairwise distances, which limits the approach for much larger groups \citep{scipy}.

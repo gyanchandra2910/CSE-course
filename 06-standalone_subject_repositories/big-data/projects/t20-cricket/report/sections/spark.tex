@@ -1,0 +1,51 @@
+\section{PySpark implementation and performance}
+
+The recorded run used a Windows machine with an AMD64 processor, six physical cores, 12 logical processors and 15.19 GiB of RAM. The environment used Python 3.11.14, PySpark 3.5.8 with OpenJDK 17.0.21.1, pandas 2.2.3, NumPy 1.26.4, SciPy 1.15.3 and scikit-learn 1.6.1. Spark used \term{local[4]}, with four local task slots and four configured shuffle partitions.
+
+\subsection{DIC using RDDs and Spark SQL}
+
+The original Spark implementation cached one partitioned RDD per block. The driver maintained each candidate's state, count and scan position. At every checkpoint it broadcast the active masks, ran \term{mapPartitions} to count matches, and combined the partial counts. For these small blocks, creating broadcasts, starting Python tasks and moving results between Python and the JVM made each action costly.
+
+The revised implementation represents each transaction and candidate by a bitmask. A candidate \(c\) is contained in transaction mask \(m\) when \(m\mathbin{\&}c=c\), where \(\&\) is bitwise AND. Spark SQL groups repeated masks within each block and caches their counts. At each checkpoint, built-in SQL expressions filter to the current block and add each mask's count to the active candidates it contains. A mask seen eight times contributes eight to each of those candidates \citep{sparksql}.
+
+The driver still sends only the candidates active at that checkpoint. Both paths use the same block order, candidate activation rules and stopping condition. Spark SQL performs the counting in the JVM and returns the support totals to the driver, avoiding the explicit Python broadcast and per-partition Python counter. Each checkpoint still needs a Spark action because the next candidate states depend on those counts.
+
+\input{sections/results/spark_backends}
+
+Within Spark, warm counting fell from 49.69 to 2.88 seconds. The RDD counter took 17.26 times as long as SQL, which reduced the time by 94.2\%. The RDD result is one replay, and the SQL result is the median of two runs in the same session. Both returned identical support counts at the default setting. Spark SQL also matched Python's counts and checkpoint statistics at 10\%, 20\% and 30\% support.
+
+\subsection{Decision Tree with MLlib}
+
+The encoded rows were loaded into Spark DataFrames. A \term{VectorAssembler} built the 111-element feature vector and MLlib's \term{DecisionTreeClassifier} was fit with entropy and Gini. Both used maximum depth 3, at least 15 instances per leaf, seed 42 and up to 32 bins for split search. The training and test match IDs match the local experiments. Spark's binned split search can produce different thresholds from scikit-learn's split search \citep{sparkml}.
+
+Both Spark criteria gave test accuracy 74.13\%, precision 0.8659, recall 0.6200, F1 0.7226 and AUC 0.7884. Table~\ref{tab:models} gives fit and prediction times. The exported Spark leaf rules appear in Appendix~\ref{app:trees}.
+
+\subsection{Python and PySpark timing by workload size}
+
+The timing inputs are the same for both engines at each size. Warm timing starts after input preparation and after Spark has filled its cache. End-to-end time includes preparation, computation and output collection. For the tree, computation includes fitting and prediction. Spark session creation took 13.17 seconds and the first action took 4.75 seconds. These are reported separately.
+
+\[
+\text{Speedup}=\frac{\text{Python runtime}}{\text{Spark runtime}}.
+\]
+
+The tables report medians of two runs. A seeded sample supplies the half-size workload. The 4-, 16- and 32-times workloads repeat existing records for timing. They represent no additional cricket matches. The tree copies stay in their respective fit and prediction partitions, and the reported classifier metrics use the original test set.
+
+\clearpage
+\input{sections/results/bench_dic}
+\input{sections/results/bench_tree}
+
+\reportfigure[72mm]{20_runtime_dic}{DIC runtimes on four workload sizes.}{
+For 73,728 transactions, warm time was 0.728 seconds in Python and 2.348 seconds in Spark SQL. End-to-end times were 0.800 and 6.385 seconds. On replicas, the distinct masks per block change little while the counts attached to them grow.
+}
+
+\clearpage
+\reportfigure[78mm]{21_runtime_decision_tree}{Decision Tree fit and prediction runtimes.}{
+At 58,752 fit rows and 14,720 prediction rows, warm time was 0.258 seconds in scikit-learn and 1.146 in Spark. End-to-end times were 0.712 and 12.981 seconds. Spark spent 11.83 seconds preparing the input for its largest workload.
+}
+
+\reportfigure[79mm]{22_python_spark_speedup}{Measured Spark speedup relative to Python.}{
+Warm speedup rose from 0.0167 to 0.3101 for DIC from the original to the largest size, and from 0.0110 to 0.2249 for the tree. Every measured ratio stayed below 1, so local Python took less time on these workloads.
+}
+
+Spark spends time converting and serializing inputs, scheduling tasks and collecting partial results. As the data grows, computation takes more time and fixed overhead makes up a smaller share of Spark's runtime. Repeating the same masks keeps the DIC cache small in these tests. More varied masks can take more work to count. The runs share one computer's CPU and memory, so the measured ratios apply to that local setup.
+\clearpage

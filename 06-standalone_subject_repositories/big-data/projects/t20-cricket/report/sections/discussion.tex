@@ -1,0 +1,28 @@
+\section{Overall results and discussion}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.05}
+\captionof{table}{Overall results for the practical.}
+\begin{tabularx}{\linewidth}{@{}P{28mm}P{31mm}YY@{}}
+\toprule
+Technique & Purpose & Main observation & Scope or limitation \\
+\midrule
+Preprocessing & Reconcile scorecards. & 2,305 standard decisive matches. & Each cohort needs complete, consistent data. \\
+Descriptive analysis & Summarize the scorecards. & First-innings median of 150 in the standard cohort. & Counts depend on match coverage. \\
+DIC & Count innings patterns. & 74 itemsets and 54 rules by default. & Items describe completed innings. \\
+CHARM & Find closed patterns. & Zero compression at all three cutoffs. & Closure depends on the chosen items. \\
+Decision Tree & Predict the chase result. & Entropy accuracy 73.70\%, AUC 0.8158. & Eligibility was checked after the match. \\
+AGNES & Group batting profiles. & Three groups, silhouette 0.267. & Moderate separation and quadratic storage. \\
+PySpark DIC & Count candidates in Spark. & Exact counts match Python at all three cutoffs. & Every checkpoint needs a Spark action. \\
+PySpark tree & Train and test on the same split. & Both criteria reached 74.13\% test accuracy. & Split search uses bins. \\
+Optimization & Lower Spark overhead. & RDD warm time was 17.26 times the SQL time. & Local Python took less time at every size. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+First-innings runs mattered most in the tree's splits. Losses often combined slow scoring, a low boundary share and many wickets lost. Successful chases end at the target, which affects their totals and wickets lost. The batting groups differ in scoring pace and dismissal frequency.
+
+\section{Conclusion}
+
+The entropy tree chosen on validation beat the majority baseline on the test set. Match eligibility depended on completed games, which limits how far the result generalizes to live chases. The timing results apply to the workloads measured on one machine.
