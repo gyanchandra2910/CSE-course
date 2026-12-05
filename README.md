@@ -40,7 +40,10 @@ Follow the numbered subjects in each track. Open a subject for its lecture order
 
 ## Standalone subject repositories
 
+Local checkouts are grouped in `06-standalone_subject_repositories/`.
+
 - [Interactive Computer Graphics](https://github.com/gyanchandra2910/Interactive-computer-graphics)
 - [Big Data](https://github.com/gyanchandra2910/Big-Data)
 - [Computer Vision](https://github.com/gyanchandra2910/Computer-vision)
 - [Computer Architecture](https://github.com/gyanchandra2910/Computer-Architecture)
+- [Information Security](https://github.com/gyanchandra2910/Information-Security)

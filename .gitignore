@@ -16,3 +16,6 @@ __pycache__/
 ~$*
 .env
 .env.*
+
+# Independent subject checkouts
+/06-standalone_subject_repositories/
