@@ -1,0 +1,21 @@
+# Local references, drafts, dependencies, and generated previews
+/.local/
+
+# Compiler output
+/build/
+*.exe
+*.dll
+*.a
+*.lib
+*.o
+*.obj
+*.pdb
+
+# Local caches and temporary files
+__pycache__/
+*.py[cod]
+.vs/
+.DS_Store
+Thumbs.db
+Desktop.ini
+~$*
