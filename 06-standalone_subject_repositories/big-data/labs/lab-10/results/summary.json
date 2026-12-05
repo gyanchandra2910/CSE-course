@@ -1,0 +1,231 @@
+{
+  "seed": 42,
+  "audit": [
+    {
+      "dataset": "Bank Marketing",
+      "rows": 45211,
+      "predictors": 16,
+      "missing_cells": 0,
+      "exact_duplicate_rows": 0,
+      "positive_class": "yes",
+      "positive_n": 5289
+    },
+    {
+      "dataset": "Chess",
+      "rows": 3196,
+      "predictors": 36,
+      "missing_cells": 0,
+      "exact_duplicate_rows": 0,
+      "positive_class": "won",
+      "positive_n": 1669
+    }
+  ],
+  "cv": {
+    "Bank": {
+      "best_f1": 0.5005384130071137,
+      "best_params": {
+        "alpha": 1.0,
+        "var_smoothing": 1e-09
+      }
+    },
+    "Bank_without_duration": {
+      "best_f1": 0.37336932190595523,
+      "best_params": {
+        "alpha": 1.0,
+        "var_smoothing": 1e-09
+      }
+    },
+    "Chess": {
+      "best_f1": 0.8810228226863753,
+      "best_params": {
+        "nb__alpha": 0.1
+      }
+    }
+  },
+  "classification": [
+    {
+      "dataset": "Bank",
+      "model": "Bank_majority",
+      "test_n": 9043,
+      "accuracy": 0.8830034280659074,
+      "precision": 0.0,
+      "recall": 0.0,
+      "specificity": 1.0,
+      "f1": 0.0,
+      "macro_f1": 0.46893352125910265,
+      "weighted_f1": 0.8281398136136093,
+      "balanced_accuracy": 0.5,
+      "roc_auc": 0.5,
+      "average_precision": 0.11699657193409267,
+      "log_loss": 4.216983886507348,
+      "TN": 7985,
+      "FP": 0,
+      "FN": 1058,
+      "TP": 0
+    },
+    {
+      "dataset": "Bank",
+      "model": "Bank_NB",
+      "test_n": 9043,
+      "accuracy": 0.8790224483025545,
+      "precision": 0.48412698412698413,
+      "recall": 0.5189035916824196,
+      "specificity": 0.9267376330619912,
+      "f1": 0.5009124087591241,
+      "macro_f1": 0.7160407016741386,
+      "weighted_f1": 0.880830448994973,
+      "balanced_accuracy": 0.7228206123722054,
+      "roc_auc": 0.8594086501983278,
+      "average_precision": 0.42277724248511667,
+      "log_loss": 0.45408629164062375,
+      "TN": 7400,
+      "FP": 585,
+      "FN": 509,
+      "TP": 549
+    },
+    {
+      "dataset": "Chess",
+      "model": "Chess_majority",
+      "test_n": 640,
+      "accuracy": 0.521875,
+      "precision": 0.521875,
+      "recall": 1.0,
+      "specificity": 0.0,
+      "f1": 0.6858316221765913,
+      "macro_f1": 0.34291581108829566,
+      "weighted_f1": 0.35791837782340863,
+      "balanced_accuracy": 0.5,
+      "roc_auc": 0.5,
+      "average_precision": 0.521875,
+      "log_loss": 17.23337177667164,
+      "TN": 0,
+      "FP": 306,
+      "FN": 0,
+      "TP": 334
+    },
+    {
+      "dataset": "Chess",
+      "model": "Chess_NB",
+      "test_n": 640,
+      "accuracy": 0.8609375,
+      "precision": 0.8510028653295129,
+      "recall": 0.8892215568862275,
+      "specificity": 0.8300653594771242,
+      "f1": 0.8696925329428989,
+      "macro_f1": 0.8603069029873623,
+      "weighted_f1": 0.860717524297917,
+      "balanced_accuracy": 0.8596434581816759,
+      "roc_auc": 0.951254354037024,
+      "average_precision": 0.9611155734707431,
+      "log_loss": 0.2858172164356131,
+      "TN": 254,
+      "FP": 52,
+      "FN": 37,
+      "TP": 297
+    },
+    {
+      "dataset": "Bank",
+      "model": "Bank_NB_without_duration",
+      "test_n": 9043,
+      "accuracy": 0.8520402521287184,
+      "precision": 0.374326750448833,
+      "recall": 0.3941398865784499,
+      "specificity": 0.9127113337507827,
+      "f1": 0.3839779005524862,
+      "macro_f1": 0.6499504935714548,
+      "weighted_f1": 0.8536873233671417,
+      "balanced_accuracy": 0.6534256101646163,
+      "roc_auc": 0.7487791972898146,
+      "average_precision": 0.3058543746668978,
+      "log_loss": 0.4705469761200618,
+      "TN": 7288,
+      "FP": 697,
+      "FN": 641,
+      "TP": 417
+    }
+  ],
+  "selected_k": 4,
+  "clustering": [
+    {
+      "method": "K-means",
+      "k": 4,
+      "silhouette": 0.8207378617058034,
+      "davies_bouldin": 0.2605421581409121,
+      "calinski_harabasz": 2110.406960731606,
+      "adjusted_rand": 1.0
+    },
+    {
+      "method": "Hierarchical ward",
+      "k": 4,
+      "silhouette": 0.8207378617058034,
+      "davies_bouldin": 0.2605421581409121,
+      "calinski_harabasz": 2110.406960731606,
+      "adjusted_rand": 1.0
+    },
+    {
+      "method": "Hierarchical complete",
+      "k": 4,
+      "silhouette": 0.8207378617058034,
+      "davies_bouldin": 0.2605421581409121,
+      "calinski_harabasz": 2110.406960731606,
+      "adjusted_rand": 1.0
+    },
+    {
+      "method": "Hierarchical average",
+      "k": 4,
+      "silhouette": 0.8207378617058034,
+      "davies_bouldin": 0.2605421581409121,
+      "calinski_harabasz": 2110.406960731606,
+      "adjusted_rand": 1.0
+    },
+    {
+      "method": "Hierarchical single",
+      "k": 4,
+      "silhouette": 0.8207378617058034,
+      "davies_bouldin": 0.2605421581409121,
+      "calinski_harabasz": 2110.406960731606,
+      "adjusted_rand": 1.0
+    }
+  ],
+  "moons": [
+    {
+      "method": "K-means",
+      "silhouette": 0.4932909746730601,
+      "adjusted_rand": 0.49964271135541805
+    },
+    {
+      "method": "Hierarchical ward",
+      "silhouette": 0.4386515246320806,
+      "adjusted_rand": 0.499821346536675
+    },
+    {
+      "method": "Hierarchical complete",
+      "silhouette": 0.4901188552461651,
+      "adjusted_rand": 0.573287134635164
+    },
+    {
+      "method": "Hierarchical average",
+      "silhouette": 0.4386515246320806,
+      "adjusted_rand": 0.499821346536675
+    },
+    {
+      "method": "Hierarchical single",
+      "silhouette": 0.377147630443094,
+      "adjusted_rand": 1.0
+    }
+  ],
+  "dendrogram_cut_heights": {
+    "ward": 8.591960182930682,
+    "complete": 2.0803363664438232,
+    "average": 1.3533874920935234,
+    "single": 0.657677760460752
+  },
+  "versions": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "sklearn": "1.8.0",
+    "matplotlib": "3.10.8"
+  }
+}

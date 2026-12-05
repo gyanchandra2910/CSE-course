@@ -1,0 +1,8 @@
+              precision    recall  f1-score   support
+
+       nowin       0.87      0.83      0.85       306
+         won       0.85      0.89      0.87       334
+
+    accuracy                           0.86       640
+   macro avg       0.86      0.86      0.86       640
+weighted avg       0.86      0.86      0.86       640
